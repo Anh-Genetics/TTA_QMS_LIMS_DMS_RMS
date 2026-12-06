@@ -7627,14 +7627,14 @@
       <!-- PHÂN HỆ 7B: QUẢN LÝ TÀI LIỆU, VĂN BẢN & HỒ SƠ (DMS / RMS)                -->
       <!-- ========================================================================= -->
       <section id="tab-dms_rms" class="tab-pane">
-        <!-- Compact Professional Top Bar -->
-        <div class="dms-topbar">
-          <div class="dms-topbar-title">
-            <h2>Quản lý Tài liệu, Văn bản &amp; Hồ sơ</h2>
-            <div class="dms-topbar-sub">Bệnh viện Nhi Hà Nội • Khoa Xét nghiệm &amp; 5 Bộ phận Chuyên môn • ISO 15189:2022 &amp; QĐ 2429/QĐ-BYT</div>
+        <!-- Unified Gradient Module Header (Synced with Sample Archive & System UX) -->
+        <div class="section-banner" style="background:linear-gradient(135deg,#0f172a 0%,#0f4c81 55%,#0d9488 100%);color:#fff;border:none;box-shadow:0 8px 20px rgba(15,76,129,0.22);margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0 0 3px;color:#ffffff;">QUẢN LÝ TÀI LIỆU, VĂN BẢN &amp; HỒ SƠ</h2>
+            <div style="font-size:12px;color:rgba(255,255,255,0.86);">Bệnh viện Nhi Hà Nội • Khoa Xét nghiệm &amp; 5 Bộ phận Chuyên môn • Chuẩn ISO 15189:2022 &amp; QĐ 2429/QĐ-BYT</div>
           </div>
-          <div class="dms-topbar-controls">
-            <select id="dmsDeptScopeSelect" class="dms-scope-select" onchange="dmsSetDeptFilter(this.value)" title="Lọc theo tầng đơn vị">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <select id="dmsDeptScopeSelect" class="dms-scope-select" style="background:rgba(255,255,255,0.96);color:#0f172a;border:none;font-weight:700;" onchange="dmsSetDeptFilter(this.value)" title="Lọc theo tầng đơn vị">
               <option value="ALL">Phạm vi: Tất cả 3 tầng</option>
               <option value="BVNHN">Tầng 1: Bệnh viện Nhi Hà Nội</option>
               <option value="KXN">Tầng 2: Khoa Xét nghiệm (Chung)</option>
@@ -7644,8 +7644,8 @@
               <option value="VS">Tầng 3: Vi sinh</option>
               <option value="GPB">Tầng 3: Giải phẫu bệnh</option>
             </select>
-            <button type="button" class="btn btn-outline" style="font-size:12.5px;padding:7px 11px;" onclick="dmsSyncFromServer(true)">Đồng bộ CSDL</button>
-            <button type="button" id="dmsPrimaryCtaBtn" class="btn btn-primary" style="font-size:12.5px;padding:7px 13px;" onclick="dmsRunContextualCta()">+ Tạo Tài liệu</button>
+            <button type="button" class="btn" style="background:rgba(255,255,255,0.16);color:#ffffff;border:1px solid rgba(255,255,255,0.36);font-weight:700;font-size:12.5px;padding:7px 11px;" onclick="dmsSyncFromServer(true)">↻ Đồng bộ CSDL</button>
+            <button type="button" id="dmsPrimaryCtaBtn" class="btn" style="background:#ffffff;color:#0f4c81;border:none;font-weight:800;font-size:12.5px;padding:7px 13px;" onclick="dmsRunContextualCta()">+ Tạo Tài liệu</button>
           </div>
         </div>
 
@@ -10889,6 +10889,28 @@ function jsonResponse(obj) {
         else if (dept === "Vi sinh" || dept === "Giải phẫu bệnh") selectUnifiedIqcHub("QUAL_DEPT");
         else if (dept === "Di truyền & SHPT") selectUnifiedIqcHub("SHPT_QUANT");
       }
+      // Sync top breadcrumb <select>
+      const bcSel = document.getElementById("ttaBcDeptChip");
+      if (bcSel && bcSel.tagName === "SELECT") bcSel.value = dept || "ALL";
+
+      // Propagate to 3. Sample Archive module
+      if (typeof window.setArchiveDeptFilter === "function") {
+        window.setArchiveDeptFilter(dept || "ALL");
+      }
+
+      // Propagate to 9. DMS/RMS module
+      if (typeof window.dmsSetDeptFilter === "function") {
+        const dmsDeptMap = {
+          "ALL": "ALL",
+          "Di truyền & SHPT": "SHPT",
+          "Hóa sinh": "HSMD",
+          "Huyết học": "HHDM",
+          "Vi sinh": "VS",
+          "Giải phẫu bệnh": "GPB"
+        };
+        window.dmsSetDeptFilter(dmsDeptMap[dept] || "ALL");
+      }
+
       if (typeof applyStrictRbacPolicy === "function") applyStrictRbacPolicy();
       showToast(`Đã lọc dữ liệu theo: <strong>${dept === 'ALL' ? 'Toàn Khoa Xét nghiệm (5 Bộ phận)' : dept}</strong>`, "#0284c7");
     }
@@ -14939,7 +14961,7 @@ function jsonResponse(obj) {
 
     function initCommercialLimsSuite() {
       renderLimsLisOrdersTable();
-      if (typeof loadEmbeddedNhnExcelSample === 'function' && stagedLisReconItems.length === 0) { loadEmbeddedNhnExcelSample(false); }
+      /* Disabled auto sample-file toast on re-render */
       renderLimsExtractionWorkbench();
       renderLimsPcrWaitingAndDetail();
       renderLimsCatalogMappingTable();
@@ -35378,6 +35400,7 @@ function jsonResponse(obj) {
     dashboard: "1. Tổng quan Toàn Khoa",
     lims: "2. LIMS & PCR (SHPT)",
     sample_archive: "3. Quản lý Lưu mẫu",
+    archive: "3. Quản lý Lưu mẫu",
     qc: "4. Nội kiểm XN (IQC)",
     eqa: "5. Ngoại kiểm (EQA)",
     equipment: "6. Quản lý Thiết bị",
@@ -39768,29 +39791,162 @@ function jsonResponse(obj) {
 
     if (newState === "STORED") {
       if (typeof window.isCurrentUserAdmin === "function" && !window.isCurrentUserAdmin()) {
-        showToast("🔒 Chỉ Admin mới được khôi phục trạng thái mẫu đã hết/đã hủy.", "#dc2626");
+        showToast("Chỉ Quản trị viên mới được khôi phục trạng thái mẫu đã hết hoặc đã hủy.", "#dc2626");
         return;
       }
       s.trangThai = "STORED";
       s.thongTinHuyHet = "";
-    } else if (newState === "DEPLETED") {
-      const note = prompt(`Xác nhận mẫu [${s.maLuuMau} — ${s.sid}] ĐÃ DÙNG HẾT (vị trí sẽ giữ khuyết, không dồn mẫu). Nhập ghi chú:`, "Đã dùng hết thể tích mẫu cho xét nghiệm đối chiếu");
-      if (note === null) return;
-      s.trangThai = "DEPLETED";
-      s.thongTinHuyHet = `Hết mẫu ngày ${todayStr} • ${actor} • ${note.trim() || "Đã dùng hết"}`;
-    } else if (newState === "DISPOSED") {
-      if (s.mauDacBiet) {
-        const ok = confirm(`⚠️ CẢNH BÁO: [${s.maLuuMau}] là MẪU ĐẶC BIỆT (${s.luuYDacBiet || "Lưu lâu dài"}). Bạn chắc chắn muốn hủy mẫu này?`);
-        if (!ok) return;
-      }
-      const note = prompt(`Xác nhận HỦY MẪU [${s.maLuuMau} — ${s.sid}] (vị trí sẽ giữ khuyết để truy vết). Nhập lý do & phương pháp hủy:`, "Quá hạn lưu — Hấp khử khuẩn 121°C & hủy rác thải lây nhiễm");
-      if (note === null || !note.trim()) return;
-      s.trangThai = "DISPOSED";
-      s.thongTinHuyHet = `Đã hủy ngày ${todayStr} • ${actor} • ${note.trim()}`;
+      renderArchiveModule();
+      persistArchiveTables(`Khôi phục trạng thái mẫu ${s.maLuuMau} -> STORED`);
+      showToast(`Đã khôi phục trạng thái đang lưu cho mẫu <strong>${s.maLuuMau}</strong>.`, "#059669");
+      return;
     }
+
+    // Open professional ISO 15189 confirmation modal instead of browser prompt()
+    openArchiveLifecycleModal(s, newState, todayStr, actor);
+  };
+
+  function ensureArchiveLifecycleModal() {
+    let modal = document.getElementById("arcLifecycleConfirmModal");
+    if (modal) return modal;
+    modal = document.createElement("div");
+    modal.id = "arcLifecycleConfirmModal";
+    modal.className = "dms-modal-backdrop";
+    modal.onclick = function(e) { if (e.target === modal) closeArchiveLifecycleModal(); };
+    modal.innerHTML = `
+      <div class="dms-modal-card" style="max-width:540px;">
+        <div id="arcLcModalHead" class="dms-modal-head">
+          <h3 id="arcLcModalTitle">Xác nhận Trạng thái Mẫu</h3>
+          <button type="button" style="background:rgba(255,255,255,0.2);border:none;color:#fff;width:28px;height:28px;border-radius:8px;cursor:pointer;font-weight:800;" onclick="closeArchiveLifecycleModal()">&times;</button>
+        </div>
+        <div id="arcLcModalBody" class="dms-modal-body"></div>
+        <div id="arcLcModalFoot" class="dms-modal-foot"></div>
+      </div>`;
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  window.closeArchiveLifecycleModal = function() {
+    const m = document.getElementById("arcLifecycleConfirmModal");
+    if (m) m.classList.remove("open");
+  };
+
+  function openArchiveLifecycleModal(s, newState, todayStr, actor) {
+    const modal = ensureArchiveLifecycleModal();
+    const isDispose = (newState === "DISPOSED");
+    const head = document.getElementById("arcLcModalHead");
+    const title = document.getElementById("arcLcModalTitle");
+    const body = document.getElementById("arcLcModalBody");
+    const foot = document.getElementById("arcLcModalFoot");
+
+    head.style.background = isDispose
+      ? "linear-gradient(135deg,#991b1b 0%,#dc2626 100%)"
+      : "linear-gradient(135deg,#b45309 0%,#d97706 100%)";
+    title.textContent = isDispose
+      ? "Xác nhận Hủy Mẫu Bệnh phẩm (ISO 15189)"
+      : "Xác nhận Báo Hết Mẫu Lưu (ISO 15189)";
+
+    const reasonOpts = isDispose
+      ? [
+          "Quá hạn lưu mẫu theo SOP bảo quản",
+          "Mẫu hỏng / tán huyết / nhiễm tạp không còn giá trị",
+          "Hủy theo quy định an toàn sinh học / hết đề tài",
+          "Lý do khác (ghi rõ bên dưới)"
+        ]
+      : [
+          "Đã sử dụng hết thể tích cho xét nghiệm đối chiếu / kiểm tra lại",
+          "Đã trích hết cho xét nghiệm bổ sung theo chỉ định lâm sàng",
+          "Đã sử dụng hết cho nội kiểm / thẩm định phương pháp",
+          "Lý do khác (ghi rõ bên dưới)"
+        ];
+
+    const methodHtml = isDispose ? `
+      <div class="dms-field">
+        <label>Phương pháp xử lý / Tiêu hủy an toàn sinh học</label>
+        <select id="arcLcMethod" class="dms-select">
+          <option value="Hấp khử khuẩn 121°C &amp; hủy rác thải lây nhiễm">Hấp khử khuẩn 121°C &amp; hủy rác thải lây nhiễm</option>
+          <option value="Ngâm dung dịch khử khuẩn chuẩn ATSH &amp; hủy rác y tế">Ngâm dung dịch khử khuẩn chuẩn ATSH &amp; hủy rác y tế</option>
+          <option value="Bàn giao đơn vị xử lý chất thải y tế nguy hại">Bàn giao đơn vị xử lý chất thải y tế nguy hại</option>
+        </select>
+      </div>` : "";
+
+    const specialWarnHtml = (isDispose && s.mauDacBiet) ? `
+      <div style="background:#fef2f2;border:1px solid #fca5a5;border-left:4px solid #dc2626;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#991b1b;">
+        <div style="font-weight:800;margin-bottom:4px;">CẢNH BÁO MẪU ĐẶC BIỆT</div>
+        <div>Lưu ý đã gắn: <b>${String(s.luuYDacBiet || "Mẫu lưu lâu dài / đối chứng").replace(/</g,"&lt;")}</b></div>
+        <label style="display:flex;align-items:center;gap:7px;margin-top:8px;font-weight:700;cursor:pointer;color:#7f1d1d;">
+          <input type="checkbox" id="arcLcConfirmSpecial" />
+          <span>Tôi đã rà soát lưu ý mẫu đặc biệt và xác nhận hủy mẫu này</span>
+        </label>
+      </div>` : "";
+
+    body.innerHTML = `
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:12.5px;">
+        <div><span style="color:#64748b;">Mã lưu mẫu:</span> <b style="color:#0f4c81;">${String(s.maLuuMau || "").replace(/</g,"&lt;")}</b></div>
+        <div><span style="color:#64748b;">Vị trí trên hộp:</span> <b>${String(s.viTri || "").replace(/</g,"&lt;")}</b></div>
+        <div><span style="color:#64748b;">SID / Labcode:</span> <b>${String(s.sid || "—").replace(/</g,"&lt;")}</b> ${s.labcode ? "• " + String(s.labcode).replace(/</g,"&lt;") : ""}</div>
+        <div><span style="color:#64748b;">Loại bệnh phẩm:</span> <b>${String(s.loaiBenhPham || "—").replace(/</g,"&lt;")}</b></div>
+      </div>
+
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:8px 11px;font-size:12px;color:#1e40af;">
+        Quy tắc truy vết ISO 15189: Vị trí <b>${String(s.viTri || "").replace(/</g,"&lt;")}</b> sẽ được giữ nguyên trạng thái khuyết để truy vết, hệ thống <b>không tự động dồn mẫu khác</b> vào ô này.
+      </div>
+
+      ${specialWarnHtml}
+
+      <div class="dms-field">
+        <label>${isDispose ? "Lý do hủy mẫu" : "Lý do báo hết mẫu"}</label>
+        <select id="arcLcReason" class="dms-select">
+          ${reasonOpts.map(o => `<option value="${o}">${o}</option>`).join("")}
+        </select>
+      </div>
+
+      ${methodHtml}
+
+      <div class="dms-field">
+        <label>Ghi chú chi tiết / Số biên bản (tùy chọn)</label>
+        <textarea id="arcLcNote" class="dms-input" rows="2" placeholder="${isDispose ? "Nhập số biên bản hủy hoặc ghi chú bổ sung..." : "Nhập mã xét nghiệm sử dụng hoặc ghi chú bổ sung..."}"></textarea>
+      </div>
+
+      <div style="font-size:11.5px;color:#64748b;display:flex;justify-content:space-between;">
+        <span>Người thực hiện: <b>${String(actor).replace(/</g,"&lt;")}</b></span>
+        <span>Ngày ghi nhận: <b>${String(todayStr).replace(/</g,"&lt;")}</b></span>
+      </div>`;
+
+    foot.innerHTML = `
+      <button type="button" class="btn btn-outline" onclick="closeArchiveLifecycleModal()">Đóng</button>
+      <button type="button" class="btn" style="background:${isDispose ? "#dc2626" : "#d97706"};color:#ffffff;font-weight:800;border:none;" onclick="commitArchiveLifecycleModal('${newState}')">${isDispose ? "Xác nhận Hủy mẫu" : "Xác nhận Báo Hết mẫu"}</button>`;
+
+    modal.classList.add("open");
+  }
+
+  window.commitArchiveLifecycleModal = function(newState) {
+    const s = window.ARCHIVE_SAMPLES.find(x => x.idHop === SELECTED_ARC_BOX_ID && x.viTri === SELECTED_ARC_POS);
+    if (!s) { closeArchiveLifecycleModal(); return; }
+    const isDispose = (newState === "DISPOSED");
+
+    if (isDispose && s.mauDacBiet) {
+      const cb = document.getElementById("arcLcConfirmSpecial");
+      if (cb && !cb.checked) {
+        showToast("Vui lòng tích xác nhận đã rà soát lưu ý mẫu đặc biệt trước khi hủy.", "#dc2626");
+        return;
+      }
+    }
+
+    const reason = (document.getElementById("arcLcReason")?.value || "").trim();
+    const method = isDispose ? (document.getElementById("arcLcMethod")?.value || "").trim() : "";
+    const extra = (document.getElementById("arcLcNote")?.value || "").trim();
+    const todayStr = (typeof getTodayVnDate === "function") ? getTodayVnDate() : new Date().toLocaleDateString("vi-VN");
+    const actor = getActiveArcActor();
+
+    const detailParts = [reason, method, extra].filter(Boolean).join(" — ");
+    s.trangThai = newState;
+    s.thongTinHuyHet = `${isDispose ? "Đã hủy" : "Hết mẫu"} ngày ${todayStr} • ${actor} • ${detailParts}`;
+
+    closeArchiveLifecycleModal();
     renderArchiveModule();
     persistArchiveTables(`Đổi trạng thái mẫu ${s.maLuuMau} -> ${newState}`);
-    showToast(`Đã cập nhật trạng thái mẫu <strong>${s.maLuuMau}</strong> (giữ nguyên vị trí <strong>${s.viTri}</strong>, không dồn ô khuyết).`, newState === "DISPOSED" ? "#dc2626" : "#d97706");
+    showToast(`Đã cập nhật trạng thái mẫu <strong>${s.maLuuMau}</strong> (giữ nguyên vị trí khuyết <strong>${s.viTri}</strong> để truy vết).`, isDispose ? "#dc2626" : "#d97706");
   };
 
   window.setArchiveDeptFilter = function(dept) {
