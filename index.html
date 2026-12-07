@@ -7257,8 +7257,12 @@
               <div>
                 <div class="card-title">4. Danh mục Quy trình Xét nghiệm, Chứng nội IC &amp; Định mức Hóa chất</div>
               </div>
+              <div id="limsCatalogAdminToolbar" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-primary btn-xs" style="font-weight:700;padding:5px 11px;" onclick="openLimsAssayCrudModal(null)">+ Thêm Định mức</button>
+                <button type="button" class="btn btn-success btn-xs" style="font-weight:700;padding:5px 11px;" onclick="saveLimsAssayCatalogToCloud(true)">Lưu &amp; Đồng bộ CSDL</button>
+              </div>
             </div>
-            <div class="table-wrap" style="max-height:380px;overflow-y:auto;">
+            <div class="table-wrap" style="max-height:430px;overflow-y:auto;">
               <table>
                 <thead>
                   <tr>
@@ -7272,6 +7276,7 @@
                     <th>Tổng Vol</th>
                     <th>Công thức Master Mix</th>
                     <th>Định mức Vật tư</th>
+                    <th id="limsCatalogActionTh" style="text-align:center;min-width:110px;">Thao tác</th>
                   </tr>
                 </thead>
                 <tbody id="limsCatalogMappingTableBody"></tbody>
@@ -10559,7 +10564,10 @@ function jsonResponse(obj) {
           <div class="grid-2" style="gap:10px;">
             <div class="form-group">
               <label>Mã mẻ tách:</label>
-              <input id="newExtBatchIdInput" type="text" class="form-control" value="M-261008-0830-04" required="">
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input id="newExtBatchIdInput" type="text" class="form-control" value="" placeholder="Tự sinh: M-YYMMDD-HHMM-01" required="">
+                <button type="button" class="btn btn-outline btn-xs" style="height:36px;white-space:nowrap;font-weight:700;" onclick="refreshAutoExtBatchId()" title="Tạo mã mẻ tách mới không trùng lặp">↻ Tự sinh</button>
+              </div>
             </div>
             <div class="form-group">
               <label>Người thực hiện:</label>
@@ -10601,7 +10609,10 @@ function jsonResponse(obj) {
           <div class="grid-2" style="gap:10px;">
             <div class="form-group">
               <label>Mã Hồ sơ Mẻ PCR:</label>
-              <input id="newPcrRunIdInput" type="text" class="form-control" value="PCR-261008-1400-04" required="">
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input id="newPcrRunIdInput" type="text" class="form-control" value="" placeholder="Tự sinh: PCR-YYMMDD-HHMM-01" required="">
+                <button type="button" class="btn btn-outline btn-xs" style="height:36px;white-space:nowrap;font-weight:700;" onclick="refreshAutoPcrRunId()" title="Tạo mã mẻ PCR mới không trùng lặp">↻ Tự sinh</button>
+              </div>
             </div>
             <div class="form-group">
               <label>Quy trình Xét nghiệm:</label>
@@ -10700,7 +10711,47 @@ function jsonResponse(obj) {
       setTimeout(() => { item.remove(); }, 4500);
     }
 
+    function generateUniqueExtBatchId() {
+      const d = new Date();
+      const p = n => String(n).padStart(2, "0");
+      const datePart = `${String(d.getFullYear()).slice(-2)}${p(d.getMonth()+1)}${p(d.getDate())}`;
+      const timePart = `${p(d.getHours())}${p(d.getMinutes())}`;
+      const existing = new Set((typeof LIMS_EXT_BATCHES !== "undefined" ? LIMS_EXT_BATCHES : []).map(b => String(b.idMeTach || "").trim().toUpperCase()));
+      let seq = 1;
+      let candidate = "";
+      do {
+        candidate = `M-${datePart}-${timePart}-${p(seq)}`;
+        seq++;
+      } while (existing.has(candidate.toUpperCase()) && seq < 999);
+      return candidate;
+    }
+    window.refreshAutoExtBatchId = function() {
+      const inp = document.getElementById("newExtBatchIdInput");
+      if (inp) { inp.value = generateUniqueExtBatchId(); inp.style.borderColor = ""; }
+    };
+
+    function generateUniquePcrRunId() {
+      const d = new Date();
+      const p = n => String(n).padStart(2, "0");
+      const datePart = `${String(d.getFullYear()).slice(-2)}${p(d.getMonth()+1)}${p(d.getDate())}`;
+      const timePart = `${p(d.getHours())}${p(d.getMinutes())}`;
+      const existing = new Set((typeof LIMS_PCR_RUNS !== "undefined" ? LIMS_PCR_RUNS : []).map(r => String(r.idMePcr || "").trim().toUpperCase()));
+      let seq = 1;
+      let candidate = "";
+      do {
+        candidate = `PCR-${datePart}-${timePart}-${p(seq)}`;
+        seq++;
+      } while (existing.has(candidate.toUpperCase()) && seq < 999);
+      return candidate;
+    }
+    window.refreshAutoPcrRunId = function() {
+      const inp = document.getElementById("newPcrRunIdInput");
+      if (inp) { inp.value = generateUniquePcrRunId(); inp.style.borderColor = ""; }
+    };
+
     function openModal(id) {
+      if (id === "modalCreateExtBatch") refreshAutoExtBatchId();
+      if (id === "modalCreateNewPcrRun") refreshAutoPcrRunId();
       const m = document.getElementById(id);
       if (m) m.classList.add("open");
     }
@@ -14494,25 +14545,208 @@ function jsonResponse(obj) {
       showToast(`Đã chốt mẻ PCR <strong>${curPcr.idMePcr}</strong>, khấu trừ tồn kho &amp; đồng bộ 4 bảng lên CSDL MasterDB!`, "#7c3aed");
     }
 
-    // 4. Render 5A-5F Catalog Mapping Table
+    // 4. Render 5A-5F Catalog Mapping Table (with Admin-only CRUD: Thêm / Sửa / Hủy / Lưu / Xóa)
+    function isLimsCatalogAdmin() {
+      if (typeof window.isCurrentUserAdmin === "function") return window.isCurrentUserAdmin();
+      const u = (typeof getActiveUserAccount === "function") ? getActiveUserAccount() : null;
+      return Boolean(u && (u.scope === "SCOPE_ALL" || u.maNV === "NHIHN000674"));
+    }
+
     function renderLimsCatalogMappingTable() {
       const tbody = document.getElementById("limsCatalogMappingTableBody");
       if (!tbody) return;
-      tbody.innerHTML = LIMS_ASSAY_CATALOG.map(a => `
+      const isAdmin = isLimsCatalogAdmin();
+      const tb = document.getElementById("limsCatalogAdminToolbar");
+      const th = document.getElementById("limsCatalogActionTh");
+      if (tb) tb.style.display = isAdmin ? "flex" : "none";
+      if (th) th.style.display = isAdmin ? "" : "none";
+
+      tbody.innerHTML = (LIMS_ASSAY_CATALOG || []).map((a, idx) => {
+        const volIc = (a.volIc != null && a.volIc !== "") ? Number(a.volIc).toFixed(2) : "10.00";
+        const tot = Number(a.totalVol) || 25;
+        const tpl = Number(a.templateVol) || 8;
+        const mixHtml = Array.isArray(a.mixComponents)
+          ? a.mixComponents.map(c => `${String(c.name || "").replace(/</g,"&lt;")}: <strong>${c.vol1}µL</strong>`).join(" + ")
+          : "";
+        return `
         <tr>
-          <td><code style="font-weight:800;color:#0f4c81;">${a.idQtxn}</code></td>
-          <td style="font-size:11.5px;">${a.lisLinkName}</td>
-          <td style="font-size:11.5px;font-weight:700;">${a.fullSopName}</td>
-          <td><span class="badge ${a.type.includes('Đa mồi') ? 'b-purple' : 'b-info'}">${a.type}</span></td>
-          <td><code>${a.idIc}</code></td>
-          <td><strong>${a.tenIc}</strong></td>
-          <td style="text-align:center;">10.00 µL</td>
-          <td style="text-align:center;"><strong>${a.totalVol} µL</strong> (${a.totalVol - a.templateVol} Mix + ${a.templateVol} Mẫu)</td>
-          <td style="font-size:11px;">${a.mixComponents.map(c => `${c.name}: <strong>${c.vol1}µL</strong>`).join(" + ")}</td>
-          <td style="font-size:11px;">${a.consumables}</td>
-        </tr>
-      `).join("");
+          <td><code style="font-weight:800;color:#0f4c81;">${String(a.idQtxn || "").replace(/</g,"&lt;")}</code></td>
+          <td style="font-size:11.5px;">${String(a.lisLinkName || "").replace(/</g,"&lt;")}</td>
+          <td style="font-size:11.5px;font-weight:700;">${String(a.fullSopName || "").replace(/</g,"&lt;")}</td>
+          <td><span class="badge ${String(a.type || "").includes('Đa mồi') ? 'b-purple' : 'b-info'}">${String(a.type || "Đơn mồi").replace(/</g,"&lt;")}</span></td>
+          <td><code>${String(a.idIc || "").replace(/</g,"&lt;")}</code></td>
+          <td><strong>${String(a.tenIc || "").replace(/</g,"&lt;")}</strong></td>
+          <td style="text-align:center;">${volIc} µL</td>
+          <td style="text-align:center;"><strong>${tot} µL</strong> (${tot - tpl} Mix + ${tpl} Mẫu)</td>
+          <td style="font-size:11px;">${mixHtml}</td>
+          <td style="font-size:11px;">${String(a.consumables || "").replace(/</g,"&lt;")}</td>
+          ${isAdmin ? `<td style="text-align:center;white-space:nowrap;">
+            <button type="button" class="btn btn-outline btn-xs" style="padding:3px 7px;font-size:11px;" onclick="openLimsAssayCrudModal(${idx})">Sửa</button>
+            <button type="button" class="btn btn-outline btn-xs" style="padding:3px 7px;font-size:11px;color:#dc2626;border-color:#fca5a5;" onclick="openLimsAssayDeleteModal(${idx})">Xóa</button>
+          </td>` : ""}
+        </tr>`;
+      }).join("");
     }
+
+    function ensureLimsAssayCrudModal() {
+      let m = document.getElementById("limsAssayCrudModal");
+      if (m) return m;
+      m = document.createElement("div");
+      m.id = "limsAssayCrudModal";
+      m.className = "dms-modal-backdrop";
+      m.onclick = function(e) { if (e.target === m) closeLimsAssayCrudModal(); };
+      m.innerHTML = `
+        <div class="dms-modal-card" style="max-width:680px;">
+          <div class="dms-modal-head">
+            <h3 id="limsAssayModalTitle">Thêm / Sửa Quy trình &amp; Định mức Hóa chất</h3>
+            <button type="button" style="background:rgba(255,255,255,0.2);border:none;color:#fff;width:28px;height:28px;border-radius:8px;cursor:pointer;font-weight:800;" onclick="closeLimsAssayCrudModal()">&times;</button>
+          </div>
+          <div id="limsAssayModalBody" class="dms-modal-body"></div>
+          <div id="limsAssayModalFoot" class="dms-modal-foot"></div>
+        </div>`;
+      document.body.appendChild(m);
+      return m;
+    }
+
+    window.closeLimsAssayCrudModal = function() {
+      const m = document.getElementById("limsAssayCrudModal");
+      if (m) m.classList.remove("open");
+    };
+
+    window.openLimsAssayCrudModal = function(editIdx) {
+      if (!isLimsCatalogAdmin()) {
+        showToast("Chỉ Quản trị viên (Admin) mới có quyền thêm/sửa/xóa Danh mục Định mức.", "#dc2626");
+        return;
+      }
+      const m = ensureLimsAssayCrudModal();
+      const isEdit = (editIdx !== null && editIdx !== undefined && LIMS_ASSAY_CATALOG[editIdx]);
+      const a = isEdit ? LIMS_ASSAY_CATALOG[editIdx] : {
+        idQtxn: "", lisLinkName: "", fullSopName: "", type: "Đa mồi (Real-time PCR)",
+        idIc: "IC-01", tenIc: "RP-A IC", volIc: 10, totalVol: 25, templateVol: 8,
+        mixComponents: [{ name: "RNase-free Water", vol1: 7 }, { name: "5X MOM", vol1: 5 }, { name: "EM2", vol1: 5 }],
+        consumables: "1 Giếng Plate 96 + 3 Đầu côn lọc"
+      };
+      const mixStr = Array.isArray(a.mixComponents)
+        ? a.mixComponents.map(c => `${c.name}: ${c.vol1}`).join("\n")
+        : "";
+      const e = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+
+      document.getElementById("limsAssayModalTitle").textContent = isEdit
+        ? `Chỉnh sửa Định mức Quy trình — ${a.idQtxn}`
+        : "Thêm Mới Quy trình & Định mức Hóa chất (Admin)";
+
+      document.getElementById("limsAssayModalBody").innerHTML = `
+        <div class="dms-form-grid">
+          <div class="dms-field"><label>Mã QTXN (Khóa chính duy nhất)</label><input id="catIdQtxn" class="dms-input" value="${e(a.idQtxn)}" placeholder="VD: RP Panel 5 / EBV / CMV" ${isEdit ? "readonly style='background:#f1f5f9;font-weight:700;'" : ""} /></div>
+          <div class="dms-field"><label>Nhóm Mồi / Loại Xét nghiệm</label><input id="catType" class="dms-input" value="${e(a.type)}" placeholder="VD: Đa mồi (7 VK Hô hấp)" /></div>
+          <div class="dms-field"><label>Mã Chứng nội IC</label><input id="catIdIc" class="dms-input" value="${e(a.idIc)}" placeholder="VD: IC-03" /></div>
+          <div class="dms-field"><label>Tên Chứng nội IC</label><input id="catTenIc" class="dms-input" value="${e(a.tenIc)}" placeholder="VD: RP-B IC" /></div>
+          <div class="dms-field"><label>Thể tích IC / mẫu (µL)</label><input id="catVolIc" class="dms-input" type="number" step="0.5" value="${e(a.volIc != null ? a.volIc : 10)}" /></div>
+          <div class="dms-field"><label>Tổng Vol (µL) / Vol Mẫu (µL)</label>
+            <div style="display:flex;gap:6px;">
+              <input id="catTotalVol" class="dms-input" type="number" step="0.5" value="${e(a.totalVol || 25)}" placeholder="Tổng Vol" title="Tổng thể tích phản ứng (µL)" />
+              <input id="catTplVol" class="dms-input" type="number" step="0.5" value="${e(a.templateVol || 8)}" placeholder="Vol Mẫu" title="Thể tích mẫu DNA/RNA (µL)" />
+            </div>
+          </div>
+        </div>
+        <div class="dms-field"><label>Tên Xét nghiệm Liên kết LIS</label><input id="catLisName" class="dms-input" value="${e(a.lisLinkName)}" placeholder="Tên hiển thị khớp từ file Excel LIS..." /></div>
+        <div class="dms-field"><label>Tên Quy trình chuẩn ISO</label><input id="catSopName" class="dms-input" value="${e(a.fullSopName)}" placeholder="QUY TRÌNH PHÁT HIỆN..." /></div>
+        <div class="dms-field"><label>Công thức Master Mix (mỗi dòng 1 thành phần: <code>Tên thành phần: Thể tích µL</code>)</label><textarea id="catMix" class="dms-input" rows="3" placeholder="RNase-free Water: 7&#10;5X MOM: 5&#10;EM2: 5">${e(mixStr)}</textarea></div>
+        <div class="dms-field"><label>Định mức Vật tư tiêu hao</label><input id="catCons" class="dms-input" value="${e(a.consumables)}" placeholder="1 Giếng Plate 96 + 3 Đầu côn lọc" /></div>`;
+
+      document.getElementById("limsAssayModalFoot").innerHTML = `
+        <button type="button" class="btn btn-outline" onclick="closeLimsAssayCrudModal()">Hủy</button>
+        <button type="button" class="btn btn-primary" onclick="commitLimsAssayCrud(${isEdit ? editIdx : "null"})">Lưu Định mức</button>`;
+      m.classList.add("open");
+    };
+
+    window.commitLimsAssayCrud = function(editIdx) {
+      if (!isLimsCatalogAdmin()) { showToast("Chỉ Admin mới được lưu thay đổi Danh mục Định mức.", "#dc2626"); return; }
+      const idQtxn = (document.getElementById("catIdQtxn")?.value || "").trim();
+      const lisLinkName = (document.getElementById("catLisName")?.value || "").trim();
+      const fullSopName = (document.getElementById("catSopName")?.value || "").trim();
+      if (!idQtxn || !fullSopName) {
+        showToast("Vui lòng nhập đầy đủ Mã QTXN và Tên Quy trình chuẩn ISO.", "#dc2626");
+        return;
+      }
+      const isEdit = (editIdx !== null && editIdx !== undefined && LIMS_ASSAY_CATALOG[editIdx]);
+      if (!isEdit && LIMS_ASSAY_CATALOG.some(x => String(x.idQtxn || "").trim().toUpperCase() === idQtxn.toUpperCase())) {
+        showToast(`Trùng khóa chính: Mã QTXN <strong>${idQtxn}</strong> đã tồn tại trong danh mục!`, "#dc2626");
+        return;
+      }
+
+      const rawMix = (document.getElementById("catMix")?.value || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const mixComponents = rawMix.map(line => {
+        const parts = line.split(":");
+        const name = (parts[0] || "Thành phần").trim();
+        const vol1 = parseFloat((parts[1] || "0").replace(/[^\d.]/g, "")) || 0;
+        return { name, vol1 };
+      });
+
+      const entry = {
+        ...(isEdit ? LIMS_ASSAY_CATALOG[editIdx] : {}),
+        idQtxn,
+        lisLinkName: lisLinkName || fullSopName,
+        fullSopName,
+        type: (document.getElementById("catType")?.value || "Đa mồi").trim(),
+        idIc: (document.getElementById("catIdIc")?.value || "IC-01").trim(),
+        tenIc: (document.getElementById("catTenIc")?.value || "IC").trim(),
+        volIc: parseFloat(document.getElementById("catVolIc")?.value || "10") || 10,
+        totalVol: parseFloat(document.getElementById("catTotalVol")?.value || "25") || 25,
+        templateVol: parseFloat(document.getElementById("catTplVol")?.value || "8") || 8,
+        mixComponents: mixComponents.length ? mixComponents : [{ name: "Master Mix", vol1: 17 }],
+        consumables: (document.getElementById("catCons")?.value || "1 Giếng Plate 96 + 3 Đầu côn lọc").trim()
+      };
+
+      if (isEdit) LIMS_ASSAY_CATALOG[editIdx] = entry;
+      else LIMS_ASSAY_CATALOG.push(entry);
+
+      closeLimsAssayCrudModal();
+      renderLimsCatalogMappingTable();
+      if (typeof populateLimsDynamicDropdowns === "function") populateLimsDynamicDropdowns();
+      saveLimsAssayCatalogToCloud(false);
+      showToast(`${isEdit ? "Đã cập nhật" : "Đã thêm mới"} định mức quy trình <strong>${idQtxn}</strong> &amp; đồng bộ CSDL.`, "#059669");
+    };
+
+    window.openLimsAssayDeleteModal = function(delIdx) {
+      if (!isLimsCatalogAdmin()) { showToast("Chỉ Admin mới có quyền xóa Định mức.", "#dc2626"); return; }
+      const a = LIMS_ASSAY_CATALOG[delIdx];
+      if (!a) return;
+      const m = ensureLimsAssayCrudModal();
+      document.getElementById("limsAssayModalTitle").textContent = "Xác nhận Xóa Quy trình & Định mức (Admin)";
+      document.getElementById("limsAssayModalBody").innerHTML = `
+        <div style="font-size:13px;color:#334155;line-height:1.5;">
+          Bạn chắc chắn muốn xóa quy trình <b>${String(a.idQtxn || "").replace(/</g,"&lt;")}</b> — ${String(a.fullSopName || "").replace(/</g,"&lt;")} khỏi Bảng Định mức?<br/>
+          <span style="font-size:12px;color:#64748b;">Thao tác sẽ cập nhật ngay cấu hình Danh mục trên CSDL MasterDB (không ảnh hưởng các mẻ PCR lịch sử đã chốt).</span>
+        </div>`;
+      document.getElementById("limsAssayModalFoot").innerHTML = `
+        <button type="button" class="btn btn-outline" onclick="closeLimsAssayCrudModal()">Hủy</button>
+        <button type="button" class="btn" style="background:#dc2626;color:#fff;font-weight:700;border:none;" onclick="commitLimsAssayDelete(${delIdx})">Xác nhận Xóa</button>`;
+      m.classList.add("open");
+    };
+
+    window.commitLimsAssayDelete = function(delIdx) {
+      if (!isLimsCatalogAdmin()) return;
+      const removed = LIMS_ASSAY_CATALOG.splice(delIdx, 1)[0];
+      closeLimsAssayCrudModal();
+      renderLimsCatalogMappingTable();
+      if (typeof populateLimsDynamicDropdowns === "function") populateLimsDynamicDropdowns();
+      saveLimsAssayCatalogToCloud(false);
+      showToast(`Đã xóa quy trình <strong>${removed ? removed.idQtxn : ""}</strong> khỏi Danh mục Định mức.`, "#dc2626");
+    };
+
+    window.saveLimsAssayCatalogToCloud = function(showMsg) {
+      if (!isLimsCatalogAdmin()) { showToast("Chỉ Admin mới có quyền lưu cấu hình Danh mục.", "#dc2626"); return; }
+      try {
+        localStorage.setItem("TTA_LIMS_ASSAY_CATALOG_OVERRIDE", JSON.stringify(LIMS_ASSAY_CATALOG));
+      } catch (e) {}
+      if (typeof commitDatabaseTransaction === "function") {
+        commitDatabaseTransaction("SYS_CATALOG_CONFIG", "Cập nhật Danh mục Quy trình & Định mức LIMS (Admin)");
+      } else if (typeof pushSingleTableToMasterDB === "function") {
+        pushSingleTableToMasterDB("SYS_CATALOG_CONFIG");
+      }
+      if (showMsg) showToast(`Đã lưu &amp; đồng bộ <strong>${LIMS_ASSAY_CATALOG.length} quy trình định mức</strong> lên CSDL MasterDB.`, "#059669");
+    };
 
     // Modal handlers for LIMS
     function handleImportLisOrdersSubmit(e) {
@@ -14624,7 +14858,19 @@ function jsonResponse(obj) {
 
     function handleCreateExtBatchSubmit(e) {
       e.preventDefault();
-      const idMeTach = (document.getElementById("newExtBatchIdInput")?.value || "").trim();
+      const inpEl = document.getElementById("newExtBatchIdInput");
+      const idMeTach = (inpEl?.value || "").trim();
+      if (!idMeTach) {
+        if (inpEl) inpEl.style.borderColor = "#dc2626";
+        showToast("Vui lòng nhập hoặc bấm ↻ Tự sinh Mã mẻ tách chiết.", "#dc2626");
+        return;
+      }
+      if ((typeof LIMS_EXT_BATCHES !== "undefined" ? LIMS_EXT_BATCHES : []).some(b => String(b.idMeTach || "").trim().toUpperCase() === idMeTach.toUpperCase())) {
+        if (inpEl) { inpEl.style.borderColor = "#dc2626"; inpEl.focus(); }
+        showToast(`Trùng khóa chính: Mã mẻ tách <strong>${idMeTach}</strong> đã tồn tại! Vui lòng đổi mã hoặc bấm <b>↻ Tự sinh</b>.`, "#dc2626");
+        return;
+      }
+      if (inpEl) inpEl.style.borderColor = "";
       const defaultOp = (window.CURRENT_USER_OBJ && window.CURRENT_USER_OBJ.name) ? `${window.CURRENT_USER_OBJ.name} (${window.CURRENT_USER_OBJ.maNV || ""})` : (window.CURRENT_USER_ID || "");
       const operator = (document.getElementById("newExtOperatorSelect")?.value || "").trim() || defaultOp;
       const machineRaw = (document.getElementById("newExtMachineSelect")?.value || "TTB.KXN.SHPT.02|Máy tách chiết tự động SeePrep32").split("|").map(s => s.trim());
@@ -14679,7 +14925,19 @@ function jsonResponse(obj) {
 
     function handleCreateNewPcrRunModalSubmit(e) {
       e.preventDefault();
-      const idMePcr = (document.getElementById("newPcrRunIdInput")?.value || "").trim();
+      const inpEl = document.getElementById("newPcrRunIdInput");
+      const idMePcr = (inpEl?.value || "").trim();
+      if (!idMePcr) {
+        if (inpEl) inpEl.style.borderColor = "#dc2626";
+        showToast("Vui lòng nhập hoặc bấm ↻ Tự sinh Mã hồ sơ mẻ PCR.", "#dc2626");
+        return;
+      }
+      if ((typeof LIMS_PCR_RUNS !== "undefined" ? LIMS_PCR_RUNS : []).some(r => String(r.idMePcr || "").trim().toUpperCase() === idMePcr.toUpperCase())) {
+        if (inpEl) { inpEl.style.borderColor = "#dc2626"; inpEl.focus(); }
+        showToast(`Trùng khóa chính: Mã mẻ PCR <strong>${idMePcr}</strong> đã tồn tại! Vui lòng đổi mã hoặc bấm <b>↻ Tự sinh</b>.`, "#dc2626");
+        return;
+      }
+      if (inpEl) inpEl.style.borderColor = "";
       const maQtxn = document.getElementById("newPcrRunQtxnSelect")?.value || "";
       const equipRaw = (document.getElementById("newPcrRunEquipSelect")?.value || "TTB.KXN.SHPT.06|Bio-Rad CFX Opus 96 Dx").split("|").map(s => s.trim());
       const startWell = document.getElementById("newPcrRunStartWellSelect")?.value || "A1";
