@@ -8705,7 +8705,7 @@ function doPost(e) {
               <h4>Bước 3: Tích hợp Song song với AppSheet Editor (Nếu muốn dùng song song cả 2 nền tảng)</h4>
               <p style="font-size:12.2px;color:#334155;">
                 • Trong CSDL Trung tâm <a href="https://docs.google.com/spreadsheets/d/1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k/edit" target="_blank" style="font-weight:700;color:#7c3aed;" rel="noopener noreferrer">TTA_QMS_LIMS_ISO15189_2022_MasterDB</a>, chọn <strong>Tiện ích mở rộng (Extensions) → AppSheet → Tạo ứng dụng (Create an App)</strong>.<br>
-                • AppSheet sẽ tự động đọc toàn bộ các sheet đã chuẩn hóa (<code>DM_ThietBi</code>, <code>IQC_NoiKiem_Westgard</code>, <code>EQA_NgoaiKiem</code>, <code>Kho_HoaChat_Lot</code>, <code>SYS_USERS_RBAC</code>, <code>SYS_AUDIT_LOG</code>) với <code>MaNV</code> là khóa chính và <code>Label_HienThi</code> là nhãn hiển thị!
+                • AppSheet sẽ tự động đọc toàn bộ các sheet đã chuẩn hóa (<code>0A_DM_ThietBi</code>, <code>4A_IQC_NoiKiem_Westgard</code>, <code>4E_EQA_NgoaiKiem</code>, <code>3A_Kho_TonTheoLot</code>, <code>9A_SYS_Users_RBAC</code>, <code>9B_SYS_Audit_Log</code>) với <code>MaNV</code> là khóa chính và <code>Label_HienThi</code> là nhãn hiển thị!
               </p>
             </div>
           </div>
@@ -9984,7 +9984,7 @@ function jsonResponse(obj) {
             <input id="ztGasEndpointInput" type="password" class="form-control" style="font-size:11.5px;height:30px;flex:1;" placeholder="Nhập đường dẫn máy chủ xác thực..." autocomplete="off" spellcheck="false">
             <button type="button" class="btn btn-outline btn-xs" style="white-space:nowrap;height:30px;" onclick="saveZtServerEndpoint()">Lưu URL</button>
           </div>
-          <div id="ztServerEndpointHint" style="font-size:10.5px;color:#64748b;margin-top:4px;">Xác thực trực tiếp trên bảng <code>SYS_USERS_RBAC</code> (MasterDB) — đường dẫn được ẩn để đảm bảo bảo mật.</div>
+          <div id="ztServerEndpointHint" style="font-size:10.5px;color:#64748b;margin-top:4px;">Xác thực trực tiếp trên bảng <code>9A_SYS_Users_RBAC</code> (MasterDB) — đường dẫn được ẩn để đảm bảo bảo mật.</div>
         </details>
         <div id="ztServerConnectedStatus" style="display:none;margin-top:10px;text-align:center;font-size:11px;color:#059669;font-weight:600;">
           ● Đã kết nối Máy chủ Xác thực CSDL
@@ -11817,7 +11817,7 @@ function jsonResponse(obj) {
       renderMaintAndEnvTables();
       closeModal("modalMaint");
       commitDatabaseTransaction("5A_TB_BaoTri_HieuChuan", `Thêm hồ sơ bảo trì/hiệu chuẩn ${newId} cho thiết bị ${eqId}`);
-      showToast(`Đã lưu đủ 16 trường hồ sơ <strong>${newId}</strong> (${eqId}) &amp; đồng bộ bảng <code>NhatKy_BaoTri_HieuChuan</code>!`, "#059669");
+      showToast(`Đã lưu đủ 16 trường hồ sơ <strong>${newId}</strong> (${eqId}) &amp; đồng bộ bảng <code>5A_TB_BaoTri_HieuChuan</code>!`, "#059669");
     }
 
     function handleAddEnv(e) {
@@ -11853,7 +11853,7 @@ function jsonResponse(obj) {
       renderMaintAndEnvTables();
       closeModal("modalEnv");
       commitDatabaseTransaction("5B_MT_NhatKy_MoiTruong", `Ghi nhận nhiệt độ (${temp}°C) & độ ẩm (${hum}%) cho ${area} [${newId}]`, newId, "ADD_ENV");
-      showToast(`Đã lưu đủ 9 trường <strong>${newId}</strong> (${area}: ${temp}°C / ${hum}%) &amp; đồng bộ <code>NhatKy_MoiTruong</code>!`, "#059669");
+      showToast(`Đã lưu đủ 9 trường <strong>${newId}</strong> (${area}: ${temp}°C / ${hum}%) &amp; đồng bộ <code>5B_MT_NhatKy_MoiTruong</code>!`, "#059669");
     }
 
     // 3. INVENTORY 5 SUB-MODULES (STOCK, NXT + LOT-TO-LOT, EXPIRY WARNING, STOCKTAKE AUDIT, CHARTS)
@@ -12621,7 +12621,7 @@ function jsonResponse(obj) {
       if (Math.abs(zNum) > 3.0) {
         showToast(`CẢNH BÁO VI PHẠM WESTGARD 1-3s (Z = ${zNum.toFixed(2)} SD) trên máy <strong>${equipCode}</strong>! Đã ghi CSDL — vui lòng lập phiếu CAPA!`, "#dc2626");
       } else {
-        showToast(`Đã lưu điểm Nội kiểm <strong>${newId}</strong> (Z = ${zNum.toFixed(2)} SD) &amp; đồng bộ <code>IQC_NoiKiem_Westgard</code>!`, "#059669");
+        showToast(`Đã lưu điểm Nội kiểm <strong>${newId}</strong> (Z = ${zNum.toFixed(2)} SD) &amp; đồng bộ <code>4A_IQC_NoiKiem_Westgard</code>!`, "#059669");
       }
     }
 
@@ -12895,7 +12895,7 @@ function jsonResponse(obj) {
       if (typeof initCommercialLimsSuite === "function") initCommercialLimsSuite();
       renderEqaSection();
       commitDatabaseTransaction("4E_EQA_NgoaiKiem", `Chuyển tiến trình Ngoại kiểm ${eqaId} sang ${item.stageName}`, eqaId, "STAGE_EQA");
-      showToast(`Đã cập nhật tiến trình <strong>${eqaId}</strong> sang <strong>${item.stageName}</strong> &amp; đồng bộ <code>EQA_NgoaiKiem</code>!`, "#7c3aed");
+      showToast(`Đã cập nhật tiến trình <strong>${eqaId}</strong> sang <strong>${item.stageName}</strong> &amp; đồng bộ <code>4E_EQA_NgoaiKiem</code>!`, "#7c3aed");
     }
 
     function handleAddEqa(e) {
@@ -12957,7 +12957,7 @@ function jsonResponse(obj) {
       renderEqaSection();
       closeModal("modalEqa");
       commitDatabaseTransaction("4E_EQA_NgoaiKiem", `Thêm đợt Ngoại kiểm ${newId} (${org} - ${sampleCode}: SDI=${sdi})`, newId, "ADD_EQA");
-      showToast(`Đã tính SDI = <strong>${sdi.toFixed(2)}</strong> (Bias = ${biasPct.toFixed(2)}%) &amp; lưu đủ 22 trường vào <code>EQA_NgoaiKiem</code>!`, "#059669");
+      showToast(`Đã tính SDI = <strong>${sdi.toFixed(2)}</strong> (Bias = ${biasPct.toFixed(2)}%) &amp; lưu đủ 22 trường vào <code>4E_EQA_NgoaiKiem</code>!`, "#059669");
     }
 
     // 6. HR MASTER-DETAIL (MATCHING image_1ab95b.jpg) & CAPA
@@ -13175,7 +13175,7 @@ function jsonResponse(obj) {
       closeModal("modalAddCompetency");
       commitDatabaseTransaction("5E_NS_UyQuyen_DGNL", `Thêm đánh giá năng lực 6 trụ cột ${newId} cho [${empId}] (${avg.toFixed(2)}/10)`);
       if (st) commitDatabaseTransaction("5D_NS_HoSoNhanSu", `Cập nhật điểm ĐGNL gần nhất cho [${empId}] = ${avg.toFixed(2)}/10`);
-      showToast(`Đã lưu ĐGNL 6 trụ cột (${avg.toFixed(2)}/10) &amp; đồng bộ bảng <code>NS_UyQuyen_DGNL</code> cho <strong>${empId}</strong>!`, "#059669");
+      showToast(`Đã lưu ĐGNL 6 trụ cột (${avg.toFixed(2)}/10) &amp; đồng bộ bảng <code>5E_NS_UyQuyen_DGNL</code> cho <strong>${empId}</strong>!`, "#059669");
     }
 
     function renderCapaTable() {
@@ -13242,7 +13242,7 @@ function jsonResponse(obj) {
       if (typeof renderMolIqcCapaLogTable === "function") renderMolIqcCapaLogTable();
       closeModal("modalCapa");
       commitDatabaseTransaction("5C_QMS_SuCo_CAPA", `Phát hành phiếu CAPA ${newId} (${source})`, newId, "ADD_CAPA");
-      showToast(`Đã lưu đủ 11 trường phiếu <strong>${newId}</strong> &amp; đồng bộ bảng <code>QMS_SuCo_CAPA</code>!`, "#059669");
+      showToast(`Đã lưu đủ 11 trường phiếu <strong>${newId}</strong> &amp; đồng bộ bảng <code>5C_QMS_SuCo_CAPA</code>!`, "#059669");
     }
 
     // 7. LIMS MASTER MIX, 96-WELL PLATE, EXTRACTION & LIS WORKBENCH (TTA-LIMS)
@@ -16524,7 +16524,7 @@ function jsonResponse(obj) {
       const tbody = document.getElementById("allowedUsersCrudTableBody");
       if (!tbody) return;
       if (!ALLOWED_USERS_DB.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:14px;">Danh sách tài khoản được quản lý trực tiếp trên CSDL Trung tâm (<code>SYS_USERS_RBAC</code>). Nhấn <strong>Tải lại từ CSDL</strong> để đồng bộ.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:14px;">Danh sách tài khoản được quản lý trực tiếp trên CSDL Trung tâm (<code>9A_SYS_Users_RBAC</code>). Nhấn <strong>Tải lại từ CSDL</strong> để đồng bộ.</td></tr>`;
         return;
       }
       tbody.innerHTML = ALLOWED_USERS_DB.map(u => `
@@ -17176,7 +17176,7 @@ function jsonResponse(obj) {
       const actor = window.CURRENT_USER_ID || "SYSTEM";
       try { addSecurityAuditEntry(actor, "UPSERT_EQUIPMENT", `Cập nhật lý lịch thiết bị [${id}] ${name} (${opStatus})`); } catch (err) {}
       commitDatabaseTransaction("0A_DM_ThietBi", `Lưu hồ sơ thiết bị [${id}] ${name}`);
-      showToast(`Đã lưu đủ 16 trường cho <strong>[${id}] ${name}</strong> &amp; đồng bộ bảng <code>DM_ThietBi</code>!`, "#059669");
+      showToast(`Đã lưu đủ 16 trường cho <strong>[${id}] ${name}</strong> &amp; đồng bộ bảng <code>0A_DM_ThietBi</code>!`, "#059669");
     }
 
     function openPrintableDossierModal(eqId) {
@@ -19214,7 +19214,7 @@ function jsonResponse(obj) {
         commitDatabaseTransaction("4B_IQC_SHPT_DinhLuong", `Cập nhật Target Log10 (${assayKey}): PC-Low=${lm.toFixed(2)}±${ls.toFixed(2)}, PC-High=${hm.toFixed(2)}±${hs.toFixed(2)}`);
         commitDatabaseTransaction("9C_SYS_Catalog_Config", `Cập nhật cấu hình Target Log10 (${assayKey}) trên MOL_QUANT_ASSAY_CATALOG`);
       }
-      showToast(`Đã cập nhật Target Mean & SD (Log10) cho <strong>${cfg.shortName || assayKey}</strong> và ghi vào <code>IQC_SHPT_DinhLuong_30D</code>!`, "#059669");
+      showToast(`Đã cập nhật Target Mean & SD (Log10) cho <strong>${cfg.shortName || assayKey}</strong> và ghi vào <code>4B_IQC_SHPT_DinhLuong</code>!`, "#059669");
     }
 
     function simulateMolQuantScenario() { showToast("Chế độ kịch bản mô phỏng PCR định lượng đã tắt trên bản vận hành MasterDB.", "#0284c7"); }
@@ -19250,7 +19250,7 @@ function jsonResponse(obj) {
       });
       renderMolQuantIqcAll();
       commitDatabaseTransaction("4B_IQC_SHPT_DinhLuong", `Thêm mẻ chạy IQC định lượng #${nextNo} (${assayKey})`);
-      showToast(`Đã thêm Mẻ chạy #${nextNo} (${assayKey}) &amp; đồng bộ <code>IQC_SHPT_DinhLuong_30D</code>!`, "#059669");
+      showToast(`Đã thêm Mẻ chạy #${nextNo} (${assayKey}) &amp; đồng bộ <code>4B_IQC_SHPT_DinhLuong</code>!`, "#059669");
     }
 
     function exportMolQuant30dCsv() {
@@ -19622,7 +19622,7 @@ function jsonResponse(obj) {
       });
       renderMolMultiplexIqcAll();
       commitDatabaseTransaction("4C_IQC_SHPT_Multiplex", `Thêm mẻ chạy Multiplex #${nextNo} (${assayKey})`);
-      showToast(`Đã thêm Mẻ chạy Multiplex #${nextNo} (${assayKey}) &amp; đồng bộ <code>IQC_SHPT_Multiplex_30D</code>!`, "#059669");
+      showToast(`Đã thêm Mẻ chạy Multiplex #${nextNo} (${assayKey}) &amp; đồng bộ <code>4C_IQC_SHPT_Multiplex</code>!`, "#059669");
     }
 
     function exportMolMultiplex30dCsv() {
@@ -20309,7 +20309,7 @@ function jsonResponse(obj) {
       renderCapaTable();
       if (typeof renderMolIqcCapaLogTable === "function") renderMolIqcCapaLogTable();
       commitDatabaseTransaction("5C_QMS_SuCo_CAPA", `Xóa phiếu NC/CAPA ${capaId}`, capaId, "DEL_CAPA");
-      showToast(`Đã xóa phiếu CAPA <strong>${capaId}</strong> &amp; đồng bộ <code>QMS_SuCo_CAPA</code>!`, "#dc2626");
+      showToast(`Đã xóa phiếu CAPA <strong>${capaId}</strong> &amp; đồng bộ <code>5C_QMS_SuCo_CAPA</code>!`, "#dc2626");
       return true;
     }
 
@@ -20649,7 +20649,7 @@ function jsonResponse(obj) {
           item.stage = nxt;
           item.step = nxt;
           item.stageName = "Bước 3/6: Đã nhận mẫu Đạt — Đang phân tích (BM-09-03)";
-          showToast(`Đã lưu Biên bản Giao nhận Mẫu (BM-09-02) cho <strong>${progId}</strong> &amp; đồng bộ <code>EQA_NgoaiKiem</code>!`, "#059669");
+          showToast(`Đã lưu Biên bản Giao nhận Mẫu (BM-09-02) cho <strong>${progId}</strong> &amp; đồng bộ <code>4E_EQA_NgoaiKiem</code>!`, "#059669");
         }
         SELECTED_EQA_ID = progId;
       }
@@ -22010,7 +22010,7 @@ function jsonResponse(obj) {
       const sheetId = DEFAULT_SPREADSHEET_ID || "1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k";
       showToast(`Đang kết nối Data Access Layer tới CSDL MasterDB (${sheetId.slice(0, 12)}...)...`, "#0284c7");
       try {
-        const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=LIMS_3A_MeChayPCR`;
+        const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=1C_LIMS_MeChayPCR`;
         const resp = await fetch(url, { method: "GET" });
         if (resp.ok) {
           const csvText = await resp.text();
@@ -22927,7 +22927,7 @@ function jsonResponse(obj) {
     pullAllFromCloudMasterDB = async function(silent = false) {
       const sheetId = DEFAULT_SPREADSHEET_ID || "1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k";
       if (!silent) {
-        showToast(`Đang đọc dữ liệu trực tiếp từ bảng <code>IQC_SHPT_DinhLuong_30D</code> trên CSDL MasterDB...`, "#0284c7");
+        showToast(`Đang đọc dữ liệu trực tiếp từ bảng <code>4B_IQC_SHPT_DinhLuong</code> trên CSDL MasterDB...`, "#0284c7");
       }
       try {
         // Channel 1: Native Google Apps Script HtmlService (works on private CSDL Trung tâm without CORS)
@@ -22945,13 +22945,13 @@ function jsonResponse(obj) {
             DB_LAST_SYNC_TIME = getNowVnDateTimeFull();
             renderMolQuantIqcAll();
             if (typeof renderMasterDbLiveInspector === "function") renderMasterDbLiveInspector();
-            if (!silent) showToast(`Đã tải trực tiếp <strong>${nativeRes.rows.length} dòng</strong> từ <code>IQC_SHPT_DinhLuong_30D</code> qua Apps Script!`, "#059669");
+            if (!silent) showToast(`Đã tải trực tiếp <strong>${nativeRes.rows.length} dòng</strong> từ <code>4B_IQC_SHPT_DinhLuong</code> qua Apps Script!`, "#059669");
             return;
           }
         }
-        // Channel 2: Deployed WebApp REST API (?action=READ_TABLE&table=IQC_SHPT_DinhLuong_30D)
+        // Channel 2: Deployed WebApp REST API (?action=READ_TABLE&table=4B_IQC_SHPT_DinhLuong)
         if (isLiveGasWebAppConfigured()) {
-          const resp = await fetch(`${DEFAULT_GAS_API_URL}?action=READ_TABLE&table=IQC_SHPT_DinhLuong_30D`);
+          const resp = await fetch(`${DEFAULT_GAS_API_URL}?action=READ_TABLE&table=4B_IQC_SHPT_DinhLuong`);
           if (resp.ok) {
             const data = await resp.json();
             if (Array.isArray(data.rows) && data.rows.length > 0) {
@@ -22959,13 +22959,13 @@ function jsonResponse(obj) {
               DB_LAST_SYNC_TIME = getNowVnDateTimeFull();
               renderMolQuantIqcAll();
               if (typeof renderMasterDbLiveInspector === "function") renderMasterDbLiveInspector();
-              if (!silent) showToast(`Đã đồng bộ <strong>${data.rows.length} dòng</strong> từ <code>IQC_SHPT_DinhLuong_30D</code> qua WebApp API!`, "#059669");
+              if (!silent) showToast(`Đã đồng bộ <strong>${data.rows.length} dòng</strong> từ <code>4B_IQC_SHPT_DinhLuong</code> qua WebApp API!`, "#059669");
               return;
             }
           }
         }
         // Channel 3: Google Visualization JSON fallback (for shared spreadsheets)
-        const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=IQC_SHPT_DinhLuong_30D`;
+        const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=4B_IQC_SHPT_DinhLuong`;
         const resp2 = await fetch(url);
         if (resp2.ok) {
           const text = await resp2.text();
@@ -22988,7 +22988,7 @@ function jsonResponse(obj) {
               DB_LAST_SYNC_TIME = getNowVnDateTimeFull();
               renderMolQuantIqcAll();
               if (typeof renderMasterDbLiveInspector === "function") renderMasterDbLiveInspector();
-              if (!silent) showToast(`Đã nạp trực tiếp <strong>${parsedObjs.length} bản ghi</strong> từ sheet <code>IQC_SHPT_DinhLuong_30D</code> trên CSDL Trung tâm!`, "#059669");
+              if (!silent) showToast(`Đã nạp trực tiếp <strong>${parsedObjs.length} bản ghi</strong> từ sheet <code>4B_IQC_SHPT_DinhLuong</code> trên CSDL Trung tâm!`, "#059669");
               return;
             }
           }
@@ -23134,7 +23134,7 @@ function jsonResponse(obj) {
       try {
         const sheetId = DEFAULT_SPREADSHEET_ID || "1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k";
         const s = document.createElement("script");
-        s.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=responseHandler:__ttaGvizAuditCallback&sheet=SYS_AUDIT_LOG&t=${Date.now()}`;
+        s.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=responseHandler:__ttaGvizAuditCallback&sheet=9B_SYS_Audit_Log&t=${Date.now()}`;
         s.async = true;
         s.onerror = () => {};
         document.head.appendChild(s);
@@ -23794,7 +23794,7 @@ function jsonResponse(obj) {
       copyTableRowsAsTsvToClipboard(sheetName, rows, false);
 
       if (isAnyCloudWriteChannelReady()) {
-        showToast(`Đã đẩy trực tiếp <strong>${rows.length} dòng</strong> của bảng <code>${sheetName}</code> + <code>SYS_AUDIT_LOG</code> lên CSDL MasterDB!`, "#059669");
+        showToast(`Đã đẩy trực tiếp <strong>${rows.length} dòng</strong> của bảng <code>${sheetName}</code> + <code>9B_SYS_Audit_Log</code> lên CSDL MasterDB!`, "#059669");
       } else {
         openCloudConnectModal(sheetName);
       }
@@ -28086,7 +28086,7 @@ function jsonResponse(obj) {
       SELECTED_HR_EMP = maNV;
       renderHrMasterDetail();
       closeModal("modalEditHrStaff");
-      showToast(`Đã lưu đủ 17 trường cho <strong>[${maNV}] ${fullName}</strong> &amp; đồng bộ bảng <code>NS_HoSoNhanSu</code>!`, "#059669");
+      showToast(`Đã lưu đủ 17 trường cho <strong>[${maNV}] ${fullName}</strong> &amp; đồng bộ bảng <code>5D_NS_HoSoNhanSu</code>!`, "#059669");
     }
 
     // Inline Quick-Add & Edit for Training & Competency
@@ -38297,8 +38297,8 @@ function jsonResponse(obj) {
     if (!tables || typeof tables !== "object") return false;
 
     // 0. SYS_CATALOG_CONFIG -> Hydrate all 7 domain catalogs directly from MasterDB before entity hydration
-    if (Array.isArray(tables.SYS_CATALOG_CONFIG)) {
-      tables.SYS_CATALOG_CONFIG.forEach(row => {
+    if (Array.isArray(tables["9C_SYS_Catalog_Config"])) {
+      tables["9C_SYS_Catalog_Config"].forEach(row => {
         const key = String(row.Config_Key || "").trim();
         const raw = row.Json_Payload;
         if (!key || !raw) return;
@@ -38316,8 +38316,8 @@ function jsonResponse(obj) {
     }
 
     // 1. DM_ThietBi -> EQUIPMENTS (dual-key compatibility for all views & KPIs)
-    if (Array.isArray(tables.DM_ThietBi)) {
-      EQUIPMENTS = tables.DM_ThietBi.map((r, i) => {
+    if (Array.isArray(tables["0A_DM_ThietBi"])) {
+      EQUIPMENTS = tables["0A_DM_ThietBi"].map((r, i) => {
         const st = String(r.TrangThai_VanHanh || "Đang hoạt động");
         const dLeft = parseInt(r.SoNgay_ConLai || 0, 10) || 0;
         const calStr = normDateStr(r.Han_HieuChuan);
@@ -38354,8 +38354,8 @@ function jsonResponse(obj) {
     }
 
     // 2. NS_HoSoNhanSu -> STAFF_LIST
-    if (Array.isArray(tables.NS_HoSoNhanSu)) {
-      STAFF_LIST = tables.NS_HoSoNhanSu.map((r, i) => {
+    if (Array.isArray(tables["5D_NS_HoSoNhanSu"])) {
+      STAFF_LIST = tables["5D_NS_HoSoNhanSu"].map((r, i) => {
         const lastEvalStr = String(r.KetQua_DGNL_GanNhat || "");
         const scoreMatch = lastEvalStr.match(/(\d+(?:\.\d+)?)/);
         const parsedScore = scoreMatch ? parseFloat(scoreMatch[1]) : 9.5;
@@ -38396,8 +38396,8 @@ function jsonResponse(obj) {
     }
 
     // 3. NS_UyQuyen_DGNL -> HR_COMPETENCIES & HR_TRAININGS
-    if (Array.isArray(tables.NS_UyQuyen_DGNL)) {
-      HR_COMPETENCIES = tables.NS_UyQuyen_DGNL.map(r => ({
+    if (Array.isArray(tables["5E_NS_UyQuyen_DGNL"])) {
+      HR_COMPETENCIES = tables["5E_NS_UyQuyen_DGNL"].map(r => ({
         assessId: String(r.ID_UyQuyen || ""),
         empId: String(r.MaNV || ""),
         empName: String(r.Ho_Ten || ""),
@@ -38423,7 +38423,7 @@ function jsonResponse(obj) {
         evaluator: String(r.Nguoi_DanhGia_PheDuyet || ""),
         course: String(r.Khoa_DaoTao_CME || "")
       }));
-      HR_TRAININGS = tables.NS_UyQuyen_DGNL.filter(r => r.Khoa_DaoTao_CME).map((r, i) => {
+      HR_TRAININGS = tables["5E_NS_UyQuyen_DGNL"].filter(r => r.Khoa_DaoTao_CME).map((r, i) => {
         const dStr = normDateStr(r.Ngay_DanhGia);
         return {
           trainId: `TR_${String(i + 1).padStart(4, "0")}`,
@@ -38444,8 +38444,8 @@ function jsonResponse(obj) {
     }
 
     // 4. Kho_HoaChat_Lot -> REAGENT_LOTS (dual-key compatibility for all Inventory & LIMS views)
-    if (Array.isArray(tables.Kho_HoaChat_Lot)) {
-      REAGENT_LOTS = tables.Kho_HoaChat_Lot.map(r => {
+    if (Array.isArray(tables["3A_Kho_TonTheoLot"])) {
+      REAGENT_LOTS = tables["3A_Kho_TonTheoLot"].map(r => {
         const expStr = normDateStr(r.Han_Su_Dung);
         const chan = parseFloat(r.Ton_Kho_Chan) || 0;
         const mo = parseFloat(r.Ton_Kit_DangMo_Rxn) || 0;
@@ -38486,8 +38486,8 @@ function jsonResponse(obj) {
     }
 
     // 5. IQC_NoiKiem_Westgard -> IQC_POINTS
-    if (Array.isArray(tables.IQC_NoiKiem_Westgard)) {
-      IQC_POINTS = tables.IQC_NoiKiem_Westgard.map(r => {
+    if (Array.isArray(tables["4A_IQC_NoiKiem_Westgard"])) {
+      IQC_POINTS = tables["4A_IQC_NoiKiem_Westgard"].map(r => {
         const valNum = parseFloat(r.GiaTri_Do) || 0;
         const meanNum = parseFloat(r.Mean_Dich) || 0;
         const sdNum = parseFloat(r.SD_Dich) || 1;
@@ -38517,8 +38517,8 @@ function jsonResponse(obj) {
     }
 
     // 6. IQC_MucTieu_Sigma_ThongKe_08 -> IQC_SIGMA_GOALS
-    if (Array.isArray(tables.IQC_MucTieu_Sigma_ThongKe_08)) {
-      IQC_SIGMA_GOALS = tables.IQC_MucTieu_Sigma_ThongKe_08.map(r => {
+    if (Array.isArray(tables["4D_IQC_MucTieu_Sigma"])) {
+      IQC_SIGMA_GOALS = tables["4D_IQC_MucTieu_Sigma"].map(r => {
         const tea = parseFloat(r.TEa_ChoPhep_Pct) || 10;
         const cv = parseFloat(r.CV_ThucTe_Pct) || 1.5;
         const bias = parseFloat(r.Bias_ThucTe_Pct) || 0.5;
@@ -38545,19 +38545,19 @@ function jsonResponse(obj) {
     }
 
     // 7. IQC_SHPT_DinhLuong_30D -> MOL_QUANT_30D_DB
-    if (Array.isArray(tables.IQC_SHPT_DinhLuong_30D) && typeof hydrateMolQuantFromSheetRows === "function") {
-      hydrateMolQuantFromSheetRows(tables.IQC_SHPT_DinhLuong_30D);
+    if (Array.isArray(tables["4B_IQC_SHPT_DinhLuong"]) && typeof hydrateMolQuantFromSheetRows === "function") {
+      hydrateMolQuantFromSheetRows(tables["4B_IQC_SHPT_DinhLuong"]);
     }
 
     // 8. IQC_SHPT_Multiplex_30D -> MOL_MULTIPLEX_30D_DB
-    if (Array.isArray(tables.IQC_SHPT_Multiplex_30D)) {
-      hydrateMolMultiplexFromSheetRows(tables.IQC_SHPT_Multiplex_30D);
+    if (Array.isArray(tables["4C_IQC_SHPT_Multiplex"])) {
+      hydrateMolMultiplexFromSheetRows(tables["4C_IQC_SHPT_Multiplex"]);
     }
 
     // 9. EQA_NgoaiKiem -> EQA_PROGRAMS
-    const eqaRows = (Array.isArray(tables.EQA_NgoaiKiem) && tables.EQA_NgoaiKiem.length)
-      ? tables.EQA_NgoaiKiem
-      : (Array.isArray(tables.EQA_NgoaiKiem_SSLP_TTDT09) ? tables.EQA_NgoaiKiem_SSLP_TTDT09 : null);
+    const eqaRows = (Array.isArray(tables["4E_EQA_NgoaiKiem"]) && tables["4E_EQA_NgoaiKiem"].length)
+      ? tables["4E_EQA_NgoaiKiem"]
+      : (Array.isArray(tables["4E_EQA_NgoaiKiem"]) ? tables["4E_EQA_NgoaiKiem"] : null);
     if (eqaRows) {
       EQA_PROGRAMS = eqaRows.map(r => {
         const stageRaw = String(r.Giai_Doan_6Buoc || "Bước 6/6: Hoàn tất Chu trình 6 Bước & Lưu Hồ sơ");
@@ -38611,8 +38611,8 @@ function jsonResponse(obj) {
     }
 
     // 10. NhatKy_BaoTri_HieuChuan -> MAINT_LOGS
-    if (Array.isArray(tables.NhatKy_BaoTri_HieuChuan)) {
-      MAINT_LOGS = tables.NhatKy_BaoTri_HieuChuan.map(r => {
+    if (Array.isArray(tables["5A_TB_BaoTri_HieuChuan"])) {
+      MAINT_LOGS = tables["5A_TB_BaoTri_HieuChuan"].map(r => {
         const wfRaw = String(r.Quy_Trinh_Ap_Dung || "PM_7STEP");
         const isRepair = /9\s*Bước|REPAIR|Sửa chữa|Báo hỏng/i.test(`${wfRaw} ${r.Loai_CongViec || ""} ${r.ID_SuKien_TB || ""}`);
         const wfMode = isRepair ? "REPAIR_9STEP" : "PM_7STEP";
@@ -38654,8 +38654,8 @@ function jsonResponse(obj) {
     }
 
     // 11. NhatKy_MoiTruong -> ENV_LOGS
-    if (Array.isArray(tables.NhatKy_MoiTruong)) {
-      ENV_LOGS = tables.NhatKy_MoiTruong.map(r => ({
+    if (Array.isArray(tables["5B_MT_NhatKy_MoiTruong"])) {
+      ENV_LOGS = tables["5B_MT_NhatKy_MoiTruong"].map(r => ({
         id: String(r.ID_NhatKy_MT || ""),
         labelHienThi: String(r.Label_HienThi || `[${r.KhuVuc_ThietBi || ""}] ${r.NhietDo_ThucTe || ""}°C`),
         time: String(r.ThoiDiem_GhiNhan || ""),
@@ -38669,8 +38669,8 @@ function jsonResponse(obj) {
     }
 
     // 12. QMS_SuCo_CAPA -> CAPA_LIST & MOL_IQC_CAPA_LOGS
-    if (Array.isArray(tables.QMS_SuCo_CAPA)) {
-      CAPA_LIST = tables.QMS_SuCo_CAPA.map(r => ({
+    if (Array.isArray(tables["5C_QMS_SuCo_CAPA"])) {
+      CAPA_LIST = tables["5C_QMS_SuCo_CAPA"].map(r => ({
         id: String(r.ID_CAPA || ""),
         date: normDateStr(r.Ngay_PhatHien),
         source: String(r.Nguon_PhatSinh || ""),
@@ -38687,7 +38687,7 @@ function jsonResponse(obj) {
         owner: String(r.Nguoi_PhuTrach || ""),
         status: String(r.TrangThai_ThamDinh || "Đang xử lý")
       }));
-      MOL_IQC_CAPA_LOGS = tables.QMS_SuCo_CAPA.map(r => ({
+      MOL_IQC_CAPA_LOGS = tables["5C_QMS_SuCo_CAPA"].map(r => ({
         id: String(r.ID_CAPA || ""),
         date: normDateStr(r.Ngay_PhatHien),
         runId: String(r.Ma_Me_LienQuan || ""),
@@ -38703,8 +38703,8 @@ function jsonResponse(obj) {
     }
 
     // 13. LIMS_1_LIS_Data -> LIMS_LIS_ORDERS
-    if (Array.isArray(tables.LIMS_1_LIS_Data)) {
-      LIMS_LIS_ORDERS = tables.LIMS_1_LIS_Data.map(r => {
+    if (Array.isArray(tables["1A_LIMS_LIS_Data"])) {
+      LIMS_LIS_ORDERS = tables["1A_LIMS_LIS_Data"].map(r => {
         const idCd = String(r.ID_ChiDinh || "");
         const sidClean = String(r.SID || "").replace(/\.0$/, "");
         let qtxn = String(r.Ma_QTXN || r.ID_QTXN || "").trim();
@@ -38753,8 +38753,8 @@ function jsonResponse(obj) {
     }
 
     // 14. LIMS_2A_MeTachChiet -> LIMS_EXT_BATCHES
-    if (Array.isArray(tables.LIMS_2A_MeTachChiet)) {
-      LIMS_EXT_BATCHES = tables.LIMS_2A_MeTachChiet.map(r => {
+    if (Array.isArray(tables["1B_LIMS_MeTachChiet"])) {
+      LIMS_EXT_BATCHES = tables["1B_LIMS_MeTachChiet"].map(r => {
         const sw = r.congTacNap;
         const isOn = (sw === true || String(sw).toLowerCase() === "true" || sw === 1);
         return {
@@ -38780,8 +38780,8 @@ function jsonResponse(obj) {
     }
 
     // 15. LIMS_3A_MeChayPCR -> LIMS_PCR_BATCHES
-    if (Array.isArray(tables.LIMS_3A_MeChayPCR)) {
-      LIMS_PCR_BATCHES = tables.LIMS_3A_MeChayPCR.map(r => {
+    if (Array.isArray(tables["1C_LIMS_MeChayPCR"])) {
+      LIMS_PCR_BATCHES = tables["1C_LIMS_MeChayPCR"].map(r => {
         const sw = r.congTacNapPcr;
         const isOn = (sw === true || String(sw).toLowerCase() === "true" || sw === 1);
         return {
@@ -38811,8 +38811,8 @@ function jsonResponse(obj) {
     }
 
     // 16. LIMS_5B_NhatKy_KhauTru_Kho -> LIMS_DEDUCTION_LOGS
-    if (Array.isArray(tables.LIMS_5B_NhatKy_KhauTru_Kho)) {
-      LIMS_DEDUCTION_LOGS = tables.LIMS_5B_NhatKy_KhauTru_Kho.map(r => ({
+    if (Array.isArray(tables["3B_Kho_NhatKy_GiaoDich"])) {
+      LIMS_DEDUCTION_LOGS = tables["3B_Kho_NhatKy_GiaoDich"].map(r => ({
         txId: String(r.txId || ""),
         time: String(r.time || ""),
         batchType: String(r.batchType || ""),
@@ -38837,8 +38837,8 @@ function jsonResponse(obj) {
     }
 
     // 17. SYS_AUDIT_LOG -> SECURITY_AUDIT_LOGS
-    if (Array.isArray(tables.SYS_AUDIT_LOG)) {
-      SECURITY_AUDIT_LOGS = tables.SYS_AUDIT_LOG.map(r => {
+    if (Array.isArray(tables["9B_SYS_Audit_Log"])) {
+      SECURITY_AUDIT_LOGS = tables["9B_SYS_Audit_Log"].map(r => {
         const ma = String(r.MaNV_Thuc_Hien || "").trim();
         const hoTen = String(r.Ho_Ten || ma).trim();
         const rawSt = String(r.Trang_Thai_Kiem_Toan || "VERIFIED").trim();
@@ -38860,8 +38860,8 @@ function jsonResponse(obj) {
     }
 
     // 18. SYS_USERS_RBAC (already sanitized by server) -> ALLOWED_USERS_DB
-    if (Array.isArray(tables.SYS_USERS_RBAC) && tables.SYS_USERS_RBAC.length > 0) {
-      ALLOWED_USERS_DB = tables.SYS_USERS_RBAC.map(r => {
+    if (Array.isArray(tables["9A_SYS_Users_RBAC"]) && tables["9A_SYS_Users_RBAC"].length > 0) {
+      ALLOWED_USERS_DB = tables["9A_SYS_Users_RBAC"].map(r => {
         const maNV = String(r.maNV || r.MaNV || "").trim();
         const name = String(r.name || r.Ho_Va_Ten || "").trim();
         return {
@@ -41461,8 +41461,8 @@ function jsonResponse(obj) {
   // Hydrate ARCHIVE_BOXES & ARCHIVE_SAMPLES whenever MasterDB tables are loaded
   function __ttaHydrateArchiveTables(tables) {
     if (!tables || typeof tables !== "object") return;
-    if (Array.isArray(tables.LIMS_6A_HopLuuMau)) {
-      window.ARCHIVE_BOXES = tables.LIMS_6A_HopLuuMau.map(r => ({
+    if (Array.isArray(tables["2A_LuuMau_Hop"])) {
+      window.ARCHIVE_BOXES = tables["2A_LuuMau_Hop"].map(r => ({
         idHop: String(r.ID_HopLuu || ""),
         boPhan: String(r.Bo_Phan || "Di truyền & SHPT"),
         nhomXn: String(r.Nhom_XN || "SHPT-RP"),
@@ -41478,8 +41478,8 @@ function jsonResponse(obj) {
         nguoiPhuTrach: String(r.Nguoi_PhuTrach || "")
       })).filter(b => b.idHop);
     }
-    if (Array.isArray(tables.LIMS_6B_ViTri_LuuMau)) {
-      window.ARCHIVE_SAMPLES = tables.LIMS_6B_ViTri_LuuMau.map(r => ({
+    if (Array.isArray(tables["2B_LuuMau_ViTri"])) {
+      window.ARCHIVE_SAMPLES = tables["2B_LuuMau_ViTri"].map(r => ({
         maLuuMau: String(r.Ma_LuuMau || ""),
         idHop: String(r.ID_HopLuu || ""),
         viTri: String(r.Vi_Tri || ""),
@@ -41519,8 +41519,8 @@ function jsonResponse(obj) {
     const _origHyd = window.hydrateAllFromMasterDBTables;
     const wrappedHyd = function(tables) {
       const res = _origHyd.apply(this, arguments);
-      if (tables && Array.isArray(tables.LIMS_6A_HopLuuMau)) {
-        window.ARCHIVE_BOXES = tables.LIMS_6A_HopLuuMau.map(r => ({
+      if (tables && Array.isArray(tables["2A_LuuMau_Hop"])) {
+        window.ARCHIVE_BOXES = tables["2A_LuuMau_Hop"].map(r => ({
           idHop: String(r.ID_HopLuu || ""),
           boPhan: String(r.Bo_Phan || "Di truyền & SHPT"),
           nhomXn: String(r.Nhom_XN || "SHPT-VL"),
@@ -41536,8 +41536,8 @@ function jsonResponse(obj) {
           nguoiPhuTrach: String(r.Nguoi_PhuTrach || "")
         })).filter(b => b.idHop);
       }
-      if (tables && Array.isArray(tables.LIMS_6B_ViTri_LuuMau)) {
-        window.ARCHIVE_SAMPLES = tables.LIMS_6B_ViTri_LuuMau.map(r => ({
+      if (tables && Array.isArray(tables["2B_LuuMau_ViTri"])) {
+        window.ARCHIVE_SAMPLES = tables["2B_LuuMau_ViTri"].map(r => ({
           maLuuMau: String(r.Ma_LuuMau || ""),
           idHop: String(r.ID_HopLuu || ""),
           viTri: String(r.Vi_Tri || ""),
@@ -41783,7 +41783,7 @@ function jsonResponse(obj) {
             const r1 = await fetch(apiUrl + sep + "action=DMS_GET_ALL&actor=" + encodeURIComponent(actor.maNV));
             const j1 = await r1.json();
             const t1 = j1 && (j1.tables || j1.data);
-            if (j1 && j1.status === "OK" && t1 && Array.isArray(t1.DMS_DanhMuc_TaiLieu)) {
+            if (j1 && j1.status === "OK" && t1 && Array.isArray(t1["6A_DMS_DanhMuc_TaiLieu"])) {
               window.DMS_STATE.cachedGetMode = "DMS_GET_ALL";
               return { status: "OK", tables: t1 };
             }
@@ -41794,7 +41794,7 @@ function jsonResponse(obj) {
           try {
             const r2 = await fetch(apiUrl + sep + "action=READ_ALL_21");
             const j2 = await r2.json();
-            if (j2 && j2.status === "OK" && j2.tables && Array.isArray(j2.tables.DMS_DanhMuc_TaiLieu)) {
+            if (j2 && j2.status === "OK" && j2.tables && Array.isArray(j2.tables["6A_DMS_DanhMuc_TaiLieu"])) {
               window.DMS_STATE.cachedGetMode = "READ_ALL_21";
               return { status: "OK", tables: j2.tables };
             }
@@ -41853,49 +41853,49 @@ function jsonResponse(obj) {
     const S = window.DMS_STATE;
     const src = tables.tables && typeof tables.tables === "object" ? tables.tables : tables;
 
-    if (Array.isArray(src.DMS_DanhMuc_TaiLieu)) {
-      S.docs = src.DMS_DanhMuc_TaiLieu.map(d => ({
+    if (Array.isArray(src["6A_DMS_DanhMuc_TaiLieu"])) {
+      S.docs = src["6A_DMS_DanhMuc_TaiLieu"].map(d => ({
         ...d,
         tieu_de: d.ten_tai_lieu || d.tieu_de || "",
         ten_tai_lieu: d.ten_tai_lieu || d.tieu_de || ""
       }));
     }
-    if (Array.isArray(src.DMS_PhienBan_TaiLieu)) {
-      S.versions = src.DMS_PhienBan_TaiLieu.map(v => ({
+    if (Array.isArray(src["6B_DMS_PhienBan_TaiLieu"])) {
+      S.versions = src["6B_DMS_PhienBan_TaiLieu"].map(v => ({
         ...v,
         tom_tat_thay_doi: v.tom_tat_phien_ban || v.tom_tat_thay_doi || "",
         file_url: v.file_drive_url || v.file_url || ""
       }));
     }
-    if (Array.isArray(src.DMS_YeuCau_SuaDoi)) {
-      S.changeReqs = src.DMS_YeuCau_SuaDoi.map(c => ({ ...c, cr_id: c.req_id || c.cr_id || "" }));
+    if (Array.isArray(src["6C_DMS_YeuCau_SuaDoi"])) {
+      S.changeReqs = src["6C_DMS_YeuCau_SuaDoi"].map(c => ({ ...c, cr_id: c.req_id || c.cr_id || "" }));
     }
-    if (Array.isArray(src.DMS_PhanTich_TacDong)) {
-      S.impacts = src.DMS_PhanTich_TacDong.map(i => ({ ...i, cr_id: i.req_id || i.cr_id || "" }));
+    if (Array.isArray(src["6D_DMS_PhanTich_TacDong"])) {
+      S.impacts = src["6D_DMS_PhanTich_TacDong"].map(i => ({ ...i, cr_id: i.req_id || i.cr_id || "" }));
     }
-    if (Array.isArray(src.DMS_PhanPhoi_DocHieu)) {
-      S.readAcks = src.DMS_PhanPhoi_DocHieu.map(a => {
+    if (Array.isArray(src["6E_DMS_PhanPhoi_DocHieu"])) {
+      S.readAcks = src["6E_DMS_PhanPhoi_DocHieu"].map(a => {
         const done = String(a.da_doc_hieu || "").toUpperCase() === "TRUE" || String(a.trang_thai || "").toUpperCase() === "DA_DOC_HIEU";
         return { ...a, ma_nv: a.nhan_vien_id || a.ma_nv || "", trang_thai: done ? "DA_DOC_HIEU" : "CHO_XAC_NHAN" };
       });
     }
-    if (Array.isArray(src.DMS_VanBan_HanhChinh)) {
-      S.dispatches = src.DMS_VanBan_HanhChinh.map(v => ({
+    if (Array.isArray(src["6F_DMS_VanBan_HanhChinh"])) {
+      S.dispatches = src["6F_DMS_VanBan_HanhChinh"].map(v => ({
         ...v,
         so_ky_hieu: v.so_ky_hieu_goc || v.so_ky_hieu || v.ma_quan_ly || "",
         luong_vb: v.loai_luong || v.luong_vb || "DEN",
         trang_thai: v.trang_thai_xu_ly || v.trang_thai || "TIEP_NHAN"
       }));
     }
-    if (Array.isArray(src.DMS_HoSo_VatLy_MuonTra)) {
-      S.physicalLogs = src.DMS_HoSo_VatLy_MuonTra.map(p => ({
+    if (Array.isArray(src["6H_DMS_HoSo_VatLy_MuonTra"])) {
+      S.physicalLogs = src["6H_DMS_HoSo_VatLy_MuonTra"].map(p => ({
         ...p,
         han_tra: p.ngay_hen_tra || p.han_tra || "",
         muc_dich: p.ghi_chu || p.muc_dich || p.tinh_trang_ban_giao || "",
         trang_thai: String(p.trang_thai_ban_goc || p.trang_thai || "").toUpperCase().includes("MUON") ? "DANG_MUON" : "DA_TRA"
       }));
     }
-    if (Array.isArray(src.DMS_HoSo_MinhChung)) {
+    if (Array.isArray(src["6G_DMS_HoSo_MinhChung"])) {
       const physByRec = {};
       S.physicalLogs.forEach(p => {
         if (p.rec_id && !physByRec[p.rec_id]) {
@@ -41903,7 +41903,7 @@ function jsonResponse(obj) {
           if (parts.length) physByRec[p.rec_id] = parts.join(" • ");
         }
       });
-      S.records = src.DMS_HoSo_MinhChung.map(r => {
+      S.records = src["6G_DMS_HoSo_MinhChung"].map(r => {
         const rawSt = String(r.trang_thai_luu || r.trang_thai || "DANG_LUU").toUpperCase();
         const normSt = (rawSt === "DA_HUY_CO_BB" || rawSt === "DISPOSED") ? "DISPOSED"
           : (rawSt === "ARCHIVED" || rawSt === "LUU_KHO") ? "ARCHIVED" : "ACTIVE";
@@ -41920,8 +41920,8 @@ function jsonResponse(obj) {
         };
       });
     }
-    if (Array.isArray(src.DMS_LichSu_SuaDoi_HoSo)) {
-      S.amendLogs = src.DMS_LichSu_SuaDoi_HoSo.map(a => ({
+    if (Array.isArray(src["6I_DMS_LichSu_SuaDoi_HoSo"])) {
+      S.amendLogs = src["6I_DMS_LichSu_SuaDoi_HoSo"].map(a => ({
         ...a,
         truong_thong_tin: a.truong_sua || a.truong_thong_tin || "",
         gia_tri_cu: a.gia_tri_truoc || a.gia_tri_cu || "",
@@ -41931,8 +41931,8 @@ function jsonResponse(obj) {
         thoi_gian: a.thoi_gian_sua || a.thoi_gian || ""
       }));
     }
-    if (Array.isArray(src.DMS_NhatKy_TruyCap)) {
-      S.accessLogs = src.DMS_NhatKy_TruyCap.map(l => ({
+    if (Array.isArray(src["6J_DMS_NhatKy_TruyCap"])) {
+      S.accessLogs = src["6J_DMS_NhatKy_TruyCap"].map(l => ({
         ...l,
         ma_nv: l.nhan_vien_id || l.ma_nv || "",
         doi_tuong_id: l.target_id || l.doi_tuong_id || "",
@@ -43393,7 +43393,7 @@ function jsonResponse(obj) {
     const prevHyd21 = window.hydrateAll21TablesFromCloud;
     const wrapped21 = function(tables) {
       const res = prevHyd21.apply(this, arguments);
-      if (tables && Array.isArray(tables.DMS_DanhMuc_TaiLieu)) {
+      if (tables && Array.isArray(tables["6A_DMS_DanhMuc_TaiLieu"])) {
         hydrateDmsFromTables(tables);
         window.renderDmsRmsModule();
       } else {
