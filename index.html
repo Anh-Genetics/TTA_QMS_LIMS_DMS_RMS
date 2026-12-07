@@ -7787,12 +7787,13 @@
                 <div class="dms-filter-row">
                   <select id="dmsDocStatusFilter" class="dms-select-sm" onchange="dmsRenderDocsView()">
                     <option value="ALL">Mọi trạng thái</option>
+                    <option value="IN_FLOW">Đang trong luồng duyệt</option>
                     <option value="DRAFT">1. Dự thảo (DRAFT)</option>
-                    <option value="REVIEW">2. Chờ soát xét (REVIEW)</option>
-                    <option value="APPROVED">3. Đã duyệt (APPROVED)</option>
-                    <option value="EFFECTIVE">4. Hiệu lực (EFFECTIVE)</option>
-                    <option value="OBSOLETE">5. Hết hiệu lực (OBSOLETE)</option>
-                    <option value="ARCHIVED">6. Lưu kho / Đã hủy</option>
+                    <option value="REVIEW_WAIT">2. Chờ QLCL Soát xét</option>
+                    <option value="APPROVE_WAIT">3. Chờ Lãnh đạo Duyệt</option>
+                    <option value="APPROVED">4. Đã duyệt — Chờ Ban hành</option>
+                    <option value="EFFECTIVE">5. Đang Hiệu lực</option>
+                    <option value="OBSOLETE">6. Hết hiệu lực / Lưu kho / Hủy</option>
                   </select>
                   <select id="dmsDocTypeFilter" class="dms-select-sm" onchange="dmsRenderDocsView()">
                     <option value="ALL">Mọi cấp (1–6)</option>
@@ -40602,15 +40603,7 @@ function jsonResponse(obj) {
     BM: "Cấp 5 — Biểu mẫu",
     EXT: "Cấp 6 — Tài liệu ngoài"
   };
-  const STATUS_META = {
-    DRAFT: { label: "1. Dự thảo", short: "Dự thảo", cls: "dms-badge-draft", step: 1 },
-    REVIEW: { label: "2. Chờ soát xét", short: "Soát xét", cls: "dms-badge-rev", step: 2 },
-    APPROVED: { label: "3. Đã phê duyệt", short: "Đã duyệt", cls: "dms-badge-app", step: 3 },
-    EFFECTIVE: { label: "4. Đang hiệu lực", short: "Hiệu lực", cls: "dms-badge-eff", step: 4 },
-    OBSOLETE: { label: "5. Hết hiệu lực", short: "Hết hiệu lực", cls: "dms-badge-obs", step: 5 },
-    ARCHIVED: { label: "6. Đã lưu kho", short: "Lưu kho", cls: "dms-badge-arc", step: 6 },
-    DISPOSED: { label: "6. Đã hủy (BB)", short: "Đã hủy", cls: "dms-badge-obs", step: 6 }
-  };
+  const LEVEL_NUMS = { STCL: 1, QTQL: 2, QTXN: 3, HD: 4, BM: 5, EXT: 6 };
   const VB_STATUS_LABELS = {
     TIEP_NHAN: "Tiếp nhận",
     PHAN_CONG: "Đã phân công",
@@ -40671,6 +40664,13 @@ function jsonResponse(obj) {
     return "KXN";
   }
 
+  function deptToTier(d) {
+    const c = normDept(d);
+    if (c === "BVNHN") return "BVNHN";
+    if (c === "KXN") return "KXN";
+    return "BO_PHAN";
+  }
+
   function deptLabel(d) {
     return DEPT_LABELS[normDept(d)] || d || "Khoa Xét nghiệm";
   }
@@ -40714,6 +40714,20 @@ function jsonResponse(obj) {
     return normDept(rowDept) === f;
   }
 
+  // Exact 6-step workflow phase resolver (distinguishes REVIEW waiting for reviewer vs REVIEW already reviewed waiting for approver!)
+  function getVersionWorkflowPhase(ver) {
+    const st = String((ver && ver.trang_thai) || "DRAFT").toUpperCase();
+    const hasRev = Boolean(ver && String(ver.nguoi_soat_xet || "").trim());
+    if (st === "DRAFT") return { code: "DRAFT", step: 1, short: "1. Dự thảo", cls: "dms-badge-draft", wm: "BẢN NHÁP" };
+    if (st === "REVIEW" && !hasRev) return { code: "REVIEW_WAIT", step: 2, short: "2. Chờ soát xét", cls: "dms-badge-rev", wm: "CHỜ SOÁT XÉT" };
+    if (st === "REVIEW" && hasRev) return { code: "APPROVE_WAIT", step: 3, short: "3. Chờ phê duyệt", cls: "dms-badge-app", wm: "ĐÃ SOÁT XÉT • CHỜ DUYỆT" };
+    if (st === "APPROVED") return { code: "APPROVED", step: 4, short: "4. Chờ ban hành", cls: "dms-badge-app", wm: "ĐÃ PHÊ DUYỆT" };
+    if (st === "EFFECTIVE") return { code: "EFFECTIVE", step: 5, short: "5. Hiệu lực", cls: "dms-badge-eff", wm: "HIỆU LỰC" };
+    if (st === "OBSOLETE") return { code: "OBSOLETE", step: 6, short: "6. Hết hiệu lực", cls: "dms-badge-obs", wm: "HẾT HIỆU LỰC — DẤU ĐỎ" };
+    if (st === "ARCHIVED") return { code: "ARCHIVED", step: 6, short: "6. Lưu kho", cls: "dms-badge-arc", wm: "LƯU KHO LỊCH SỬ" };
+    return { code: "DISPOSED", step: 6, short: "6. Đã hủy (BB)", cls: "dms-badge-obs", wm: "ĐÃ HỦY CÓ BIÊN BẢN" };
+  }
+
   function resolveDmsGasUrl() {
     if (typeof getActiveAuthGasUrl === "function") {
       const u = getActiveAuthGasUrl();
@@ -40733,7 +40747,6 @@ function jsonResponse(obj) {
     const actor = getActor();
     const apiUrl = resolveDmsGasUrl();
 
-    // Channel 1: Native Google Apps Script Host for DMS_GET_ALL
     if (action === "DMS_GET_ALL" && typeof google !== "undefined" && google.script && google.script.run) {
       try {
         const nativeRes = await new Promise((resolve) => {
@@ -40753,7 +40766,6 @@ function jsonResponse(obj) {
     try {
       if (action === "DMS_GET_ALL") {
         const sep = apiUrl.includes("?") ? "&" : "?";
-        // Strategy 1: Direct DMS_GET_ALL endpoint (on updated Code.gs)
         try {
           const r1 = await fetch(apiUrl + sep + "action=DMS_GET_ALL&actor=" + encodeURIComponent(actor.maNV));
           const j1 = await r1.json();
@@ -40763,7 +40775,6 @@ function jsonResponse(obj) {
           }
         } catch (e1) {}
 
-        // Strategy 2: READ_ALL_21 endpoint (returns all 31 tables on updated Code.gs)
         try {
           const r2 = await fetch(apiUrl + sep + "action=READ_ALL_21");
           const j2 = await r2.json();
@@ -40772,7 +40783,6 @@ function jsonResponse(obj) {
           }
         } catch (e2) {}
 
-        // Strategy 3: Universal fallback via READ_TABLE for each of the 10 DMS_* sheets (works on ANY deployed Code.gs!)
         const dmsTableNames = [
           "DMS_DanhMuc_TaiLieu", "DMS_PhienBan_TaiLieu", "DMS_YeuCau_SuaDoi",
           "DMS_PhanTich_TacDong", "DMS_PhanPhoi_DocHieu", "DMS_VanBan_HanhChinh",
@@ -40793,13 +40803,13 @@ function jsonResponse(obj) {
           return { status: "OK", tables: fetchedTables };
         }
       }
+
       const resp = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ action, actor: actor.maNV, pin: pin || "", payload: payload || {} })
       });
-      const json = await resp.json();
-      return json;
+      return await resp.json();
     } catch (err) {
       return { status: "ERROR", message: "Lỗi kết nối máy chủ: " + err.message };
     }
@@ -40870,17 +40880,22 @@ function jsonResponse(obj) {
           if (parts.length) physByRec[p.rec_id] = parts.join(" • ");
         }
       });
-      S.records = src.DMS_HoSo_MinhChung.map(r => ({
-        ...r,
-        tieu_de: r.ten_ho_so || r.tieu_de || "",
-        gia_tri_phap_ly: r.loai_ban_luu || r.gia_tri_phap_ly || "BAN_CHINH_DIEN_TU",
-        ngay_tao: r.ngay_tao_ho_so || r.ngay_tao || "",
-        nguoi_tao: r.nguoi_lap || r.nguoi_tao || "",
-        thoi_han_luu_thang: r.han_luu_tru_thang || r.thoi_han_luu_thang || 36,
-        han_luu_den: r.ngay_den_han_huy || r.han_luu_den || "",
-        trang_thai: r.trang_thai_luu || r.trang_thai || "ACTIVE",
-        vi_tri_ban_goc_giay: r.vi_tri_ban_goc_giay || physByRec[r.rec_id] || ""
-      }));
+      S.records = src.DMS_HoSo_MinhChung.map(r => {
+        const rawSt = String(r.trang_thai_luu || r.trang_thai || "DANG_LUU").toUpperCase();
+        const normSt = (rawSt === "DA_HUY_CO_BB" || rawSt === "DISPOSED") ? "DISPOSED"
+          : (rawSt === "ARCHIVED" || rawSt === "LUU_KHO") ? "ARCHIVED" : "ACTIVE";
+        return {
+          ...r,
+          tieu_de: r.ten_ho_so || r.tieu_de || "",
+          gia_tri_phap_ly: r.loai_ban_luu || r.gia_tri_phap_ly || "BAN_CHINH_DIEN_TU",
+          ngay_tao: r.ngay_tao_ho_so || r.ngay_tao || "",
+          nguoi_tao: r.nguoi_lap || r.nguoi_tao || "",
+          thoi_han_luu_thang: r.han_luu_tru_thang || r.thoi_han_luu_thang || 36,
+          han_luu_den: r.ngay_den_han_huy || r.han_luu_den || "",
+          trang_thai: normSt,
+          vi_tri_ban_goc_giay: r.vi_tri_ban_goc_giay || physByRec[r.rec_id] || ""
+        };
+      });
     }
     if (Array.isArray(src.DMS_LichSu_SuaDoi_HoSo)) {
       S.amendLogs = src.DMS_LichSu_SuaDoi_HoSo.map(a => ({
@@ -40912,7 +40927,7 @@ function jsonResponse(obj) {
     if (res && res.status === "OK" && tbls) {
       hydrateDmsFromTables(tbls);
       window.renderDmsRmsModule();
-      if (showMsg) notify("Đã đồng bộ đủ 10 bảng Tài liệu, Văn bản & Hồ sơ từ CSDL Trung tâm (" + window.DMS_STATE.docs.length + " tài liệu, " + window.DMS_STATE.records.length + " hồ sơ).", "#059669");
+      if (showMsg) notify("Đã đồng bộ đủ 10 bảng Tài liệu, Văn bản & Hồ sơ (" + window.DMS_STATE.docs.length + " tài liệu, " + window.DMS_STATE.records.length + " hồ sơ).", "#059669");
     } else if (showMsg && res && res.message) {
       notify(res.message, "#d97706");
     }
@@ -40942,7 +40957,6 @@ function jsonResponse(obj) {
       if (sb) sb.classList.toggle("active-sub", k === target);
     });
 
-
     const cta = document.getElementById("dmsPrimaryCtaBtn");
     if (cta) {
       if (target === "dispatch") cta.textContent = "+ Tiếp nhận Văn bản";
@@ -40967,7 +40981,7 @@ function jsonResponse(obj) {
   };
 
   // =========================================================================
-  // MASTER RENDERER & SLIM KPI BAR
+  // MASTER RENDERER & COMPACT KPI STRIP
   // =========================================================================
   window.renderDmsRmsModule = function() {
     renderKpiStrip();
@@ -41000,12 +41014,12 @@ function jsonResponse(obj) {
     const holdRecs = recs.filter(r => String(r.legal_hold || "").toUpperCase() === "TRUE").length;
 
     wrap.innerHTML = [
-      { label: "Tài liệu hiệu lực", val: effDocs + "/" + docs.length + " Tài liệu", sub: "Chuẩn 6 cấp ISO 15189", color: "#059669", tab: "docs" },
-      { label: "Đang trong luồng duyệt", val: inFlowVers + " Phiên bản", sub: "Dự thảo • Soát xét • Đã duyệt", color: "#0f4c81", tab: "docs" },
-      { label: "Văn bản đang xử lý", val: openVb + " Văn bản", sub: "Đến / Đi / Chỉ đạo nội bộ", color: "#d97706", tab: "dispatch" },
-      { label: "Hồ sơ cảnh báo / khóa", val: warnRecs + " / " + holdRecs + " Hồ sơ", sub: "Sắp hết hạn (≤90N) • Legal Hold", color: "#dc2626", tab: "records" }
+      { label: "Tài liệu hiệu lực", val: effDocs + "/" + docs.length + " Tài liệu", sub: "Chuẩn 6 cấp ISO 15189", color: "#059669", click: "dmsQuickFilterDocs('EFFECTIVE')" },
+      { label: "Đang trong luồng duyệt", val: inFlowVers + " Phiên bản", sub: "Dự thảo • Soát xét • Chờ duyệt", color: "#0f4c81", click: "dmsQuickFilterDocs('IN_FLOW')" },
+      { label: "Văn bản đang xử lý", val: openVb + " Văn bản", sub: "Đến / Đi / Chỉ đạo nội bộ", color: "#d97706", click: "switchDmsSubTab('dispatch')" },
+      { label: "Hồ sơ cảnh báo / khóa", val: warnRecs + " / " + holdRecs + " Hồ sơ", sub: "Sắp hết hạn (≤90N) • Legal Hold", color: "#dc2626", click: "switchDmsSubTab('records')" }
     ].map(c => `
-      <div class="dms-kpi-card" onclick="switchDmsSubTab('${c.tab}')">
+      <div class="dms-kpi-card" onclick="${c.click}">
         <div class="dms-kpi-label">${esc(c.label)}</div>
         <div class="dms-kpi-val" style="color:${c.color};">${esc(c.val)}</div>
         <div class="dms-kpi-sub">${esc(c.sub)}</div>
@@ -41016,8 +41030,15 @@ function jsonResponse(obj) {
     if (pill) pill.textContent = S.docs.length > 0 ? (S.docs.length + " TL") : "DMS";
   }
 
+  window.dmsQuickFilterDocs = function(statusCode) {
+    window.switchDmsSubTab("docs");
+    const sel = document.getElementById("dmsDocStatusFilter");
+    if (sel) { sel.value = statusCode || "ALL"; }
+    window.dmsRenderDocsView();
+  };
+
   // =========================================================================
-  // 7B.1: DOCUMENT LIFECYCLE WORKSTATION (6 STAGES)
+  // 9.1: DOCUMENT LIFECYCLE WORKSTATION (EXACT 6-STAGE ISO 15189 STATE MACHINE)
   // =========================================================================
   function getDocVersions(docId) {
     return window.DMS_STATE.versions
@@ -41028,7 +41049,6 @@ function jsonResponse(obj) {
   function getDocPrimaryVersion(doc) {
     const vers = getDocVersions(doc.doc_id);
     if (!vers.length) return null;
-    // Prefer active workflow version (DRAFT/REVIEW/APPROVED) or EFFECTIVE, else latest
     return vers.find(v => ["DRAFT", "REVIEW", "APPROVED"].includes(String(v.trang_thai || "").toUpperCase()))
       || vers.find(v => String(v.trang_thai || "").toUpperCase() === "EFFECTIVE")
       || vers[0];
@@ -41049,13 +41069,12 @@ function jsonResponse(obj) {
       if (lvFilter !== "ALL" && String(d.loai_tl || "").toUpperCase() !== lvFilter) return false;
       const vers = getDocVersions(d.doc_id);
       if (stFilter !== "ALL") {
-        if (stFilter === "ARCHIVED") {
-          const ok = vers.some(v => ["ARCHIVED", "DISPOSED"].includes(String(v.trang_thai || "").toUpperCase()));
-          if (!ok) return false;
+        if (stFilter === "IN_FLOW") {
+          if (!vers.some(v => ["DRAFT", "REVIEW", "APPROVED"].includes(String(v.trang_thai || "").toUpperCase()))) return false;
+        } else if (stFilter === "OBSOLETE") {
+          if (!vers.some(v => ["OBSOLETE", "ARCHIVED", "DISPOSED"].includes(String(v.trang_thai || "").toUpperCase()))) return false;
         } else {
-          const ok = vers.some(v => String(v.trang_thai || "").toUpperCase() === stFilter)
-            || String(d.trang_thai_hien_hanh || "").toUpperCase() === stFilter;
-          if (!ok) return false;
+          if (!vers.some(v => getVersionWorkflowPhase(v).code === stFilter)) return false;
         }
       }
       if (q) {
@@ -41068,7 +41087,7 @@ function jsonResponse(obj) {
     if (countBadge) countBadge.textContent = String(filtered.length);
 
     if (!filtered.length) {
-      listWrap.innerHTML = `<div class="dms-empty">Chưa có tài liệu nào khớp bộ lọc.<br/>Bấm <b>Đồng bộ CSDL</b> hoặc <b>+ Tạo Tài liệu</b> để bắt đầu.</div>`;
+      listWrap.innerHTML = `<div class="dms-empty">Chưa có tài liệu nào khớp bộ lọc.<br/>Bấm <b>↻ Đồng bộ</b> hoặc <b>+ Tạo Tài liệu</b> để bắt đầu.</div>`;
       detailWrap.innerHTML = `<div class="dms-empty">Chưa có tài liệu được chọn.</div>`;
       return;
     }
@@ -41081,22 +41100,22 @@ function jsonResponse(obj) {
     listWrap.innerHTML = filtered.map(d => {
       const vers = getDocVersions(d.doc_id);
       const pv = getDocPrimaryVersion(d);
-      const st = String((pv && pv.trang_thai) || d.trang_thai_hien_hanh || "DRAFT").toUpperCase();
-      const sm = STATUS_META[st] || STATUS_META.DRAFT;
+      const ph = pv ? getVersionWorkflowPhase(pv) : { short: "Dự thảo", cls: "dms-badge-draft" };
       const isSel = String(d.doc_id) === String(window.DMS_STATE.selectedDocId);
-      const hasInFlight = vers.some(v => ["DRAFT", "REVIEW", "APPROVED"].includes(String(v.trang_thai || "").toUpperCase()));
+      const revDays = daysUntil(d.ngay_ra_soat_tiep);
+      const reviewSoon = revDays !== null && revDays <= 60 && String(d.trang_thai_hien_hanh || "").toUpperCase() === "EFFECTIVE";
       return `
         <div class="dms-list-item ${isSel ? "selected" : ""}" onclick="dmsSelectDoc('${esc(d.doc_id)}')">
           <div class="dms-item-top">
             <span class="dms-item-code">${esc(d.ma_tai_lieu || d.doc_id)}</span>
-            <span class="dms-badge ${sm.cls}">${esc(sm.short)}</span>
+            <span class="dms-badge ${ph.cls}">${esc(ph.short)}</span>
           </div>
           <div class="dms-item-title">${esc(d.tieu_de)}</div>
           <div class="dms-item-meta">
             <span class="dms-badge dms-badge-lvl">${esc(d.loai_tl || "TL")}</span>
             <span class="dms-badge dms-badge-dept">${esc(deptLabel(d.bo_phan))}</span>
             <span>${pv ? esc(pv.so_phien_ban) : "v1.0"}</span>
-            ${hasInFlight && st === "EFFECTIVE" ? `<span style="color:#0f4c81;font-weight:700;">• Có bản nâng cấp</span>` : ""}
+            ${reviewSoon ? `<span style="color:#d97706;font-weight:700;">• Sắp rà soát (${revDays}N)</span>` : ""}
           </div>
         </div>
       `;
@@ -41126,27 +41145,31 @@ function jsonResponse(obj) {
       S.selectedVerId = String(ver.ver_id);
     }
 
-    const st = String(ver.trang_thai || "DRAFT").toUpperCase();
-    const sm = STATUS_META[st] || STATUS_META.DRAFT;
-    const stepNo = sm.step || 1;
+    const ph = getVersionWorkflowPhase(ver);
+    const stepNo = ph.step;
     const actor = getActor();
+    const actorLower = actor.maNV.toLowerCase();
+    const authorLower = String(ver.nguoi_soan || "").trim().toLowerCase();
+    const reviewerLower = String(ver.nguoi_soat_xet || "").trim().toLowerCase();
 
-    // 6-Stage Stepper matching attached HTML architecture spec
+    // Exact 6-stage ISO 15189 lifecycle stepper
     const stages = [
-      { n: 1, title: "Soạn thảo", sub: "Dự thảo & chỉnh sửa" },
-      { n: 2, title: "Soát xét", sub: "QLCL / Trả lại" },
-      { n: 3, title: "Phê duyệt", sub: "Trưởng khoa (2FA)" },
-      { n: 4, title: "Ban hành", sub: "Hiệu lực & Đọc hiểu" },
-      { n: 5, title: "Hết hiệu lực", sub: "Dấu đỏ • Khóa 12T" },
-      { n: 6, title: "Lưu kho / Hủy", sub: "Biên bản & 2FA" }
+      { n: 1, title: "Soạn thảo", sub: ver.nguoi_soan ? ("Đã soạn: " + ver.nguoi_soan) : "Dự thảo & chỉnh sửa" },
+      { n: 2, title: "Soát xét (2FA)", sub: ver.nguoi_soat_xet ? ("✓ " + ver.nguoi_soat_xet) : "QLCL kiểm tra" },
+      { n: 3, title: "Phê duyệt (2FA)", sub: ver.nguoi_phe_duyet ? ("✓ " + ver.nguoi_phe_duyet) : "Trưởng khoa ký" },
+      { n: 4, title: "Ban hành (2FA)", sub: ver.ngay_ban_hanh ? ("Từ " + ver.ngay_ban_hanh) : "Thu hồi bản cũ" },
+      { n: 5, title: "Hiệu lực & Đọc hiểu", sub: "Áp dụng & Nâng cấp" },
+      { n: 6, title: "Hết HL / Lưu kho", sub: "Dấu đỏ • Khóa 12T" }
     ];
 
     const stepperHtml = `<div class="dms-wf-stepper">` + stages.map(s => {
       let cls = "";
-      if (st === "OBSOLETE") {
-        cls = s.n < 5 ? "done" : (s.n === 5 ? "obsolete" : "");
-      } else if (st === "ARCHIVED" || st === "DISPOSED") {
+      if (ph.code === "OBSOLETE") {
+        cls = s.n < 6 ? "done" : "obsolete";
+      } else if (ph.code === "ARCHIVED" || ph.code === "DISPOSED") {
         cls = s.n < 6 ? "done" : "archived";
+      } else if (ph.code === "EFFECTIVE") {
+        cls = s.n <= 4 ? "done" : (s.n === 5 ? "active" : "");
       } else {
         cls = s.n < stepNo ? "done" : (s.n === stepNo ? "active" : "");
       }
@@ -41155,63 +41178,87 @@ function jsonResponse(obj) {
           <span class="dms-wf-step-num">${cls === "done" ? "✓" : s.n}</span>
           <div class="dms-wf-step-name">${esc(s.title)}</div>
           <div class="dms-wf-step-sub">${esc(s.sub)}</div>
-        </div>
-      `;
+        </div>`;
     }).join("") + `</div>`;
 
-    // Contextual Action Card for the Active Stage
-    let actionCardHtml = "";
     const vid = esc(ver.ver_id);
     const did = esc(doc.doc_id);
-    if (st === "DRAFT") {
+    let actionCardHtml = "";
+
+    if (ph.code === "DRAFT") {
+      const returnNote = ver.ghi_chu_thu_hoi ? `<div style="margin-bottom:8px;padding:7px 10px;border-radius:8px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:12px;"><b>Ghi chú trả lại từ bước soát xét:</b> ${esc(ver.ghi_chu_thu_hoi)}</div>` : "";
       actionCardHtml = `
         <div class="dms-action-box">
-          <div class="dms-action-title">Bước 1/6 — Đang soạn thảo dự thảo (${esc(ver.so_phien_ban)})</div>
-          <div class="dms-action-desc">Hoàn thiện nội dung, liên kết tệp gốc và tóm tắt thay đổi. Khi sẵn sàng, chuyển sang QLCL Khoa soát xét chuyên môn.</div>
+          <div class="dms-action-title">Bước 1/6 — Đang Soạn thảo Dự thảo (${esc(ver.so_phien_ban)})</div>
+          ${returnNote}
+          <div class="dms-action-desc">Hoàn thiện tiêu đề, liên kết tệp gốc Google Drive và tóm tắt nội dung thay đổi. Khi sẵn sàng, chuyển sang QLCL Khoa soát xét chuyên môn.</div>
           <div class="dms-action-btns">
             <button type="button" class="btn btn-outline" style="font-size:12px;" onclick="dmsOpenEditDraftModal('${did}','${vid}')">Chỉnh sửa Dự thảo</button>
-            <button type="button" class="btn btn-primary" style="font-size:12px;" onclick="dmsSubmitForReview('${vid}')">Trình Soát xét &rarr;</button>
+            <button type="button" class="btn btn-primary" style="font-size:12px;" onclick="dmsSubmitForReview('${vid}')">Trình QLCL Soát xét &rarr;</button>
           </div>
         </div>`;
-    } else if (st === "REVIEW") {
+    } else if (ph.code === "REVIEW_WAIT") {
+      const sodBlocked = Boolean(authorLower && actorLower === authorLower);
       actionCardHtml = `
         <div class="dms-action-box warn">
-          <div class="dms-action-title">Bước 2/6 — Đang chờ QLCL Khoa soát xét (${esc(ver.so_phien_ban)})</div>
-          <div class="dms-action-desc">Kiểm tra thể thức ISO 15189, độ chính xác kỹ thuật và phân tích tác động. Có thể ký xác nhận đạt soát xét hoặc trả lại bản dự thảo để chỉnh sửa.</div>
+          <div class="dms-action-title">Bước 2/6 — Đang chờ QLCL Khoa Soát xét (${esc(ver.so_phien_ban)})</div>
+          <div class="dms-action-desc">
+            Kiểm tra thể thức ISO 15189:2022, nội dung kỹ thuật và phân tích tác động.
+            ${sodBlocked ? `<div style="margin-top:5px;color:#b91c1c;font-weight:700;">Tách biệt nhiệm vụ (ISO 8.3.2): Bạn là Người soạn (${esc(ver.nguoi_soan)}) nên không thể tự ký soát xét — vui lòng chuyển tài khoản QLCL/Phụ trách khác ký soát xét.</div>` : ""}
+          </div>
           <div class="dms-action-btns">
-            <button type="button" class="btn btn-primary" style="font-size:12px;" onclick="dmsOpen2faActionModal('REVIEW_PASS','${vid}','Ký Soát xét Đạt (2FA)')">Ký Soát xét Đạt (2FA)</button>
+            <button type="button" class="btn btn-primary" style="font-size:12px;" ${sodBlocked ? 'disabled title="Người soạn không được tự soát xét theo ISO 8.3.2"' : ""} onclick="dmsOpen2faActionModal('REVIEW_PASS','${vid}','Ký Soát xét Đạt (2FA)')">✓ Ký Soát xét Đạt (2FA)</button>
             <button type="button" class="btn btn-outline" style="font-size:12px;color:#b45309;border-color:#f59e0b;" onclick="dmsOpen2faActionModal('RETURN_DRAFT','${vid}','Trả lại Soạn thảo (2FA)')">&larr; Trả lại Chỉnh sửa</button>
           </div>
         </div>`;
-    } else if (st === "APPROVED") {
+    } else if (ph.code === "APPROVE_WAIT") {
+      const sodBlocked = Boolean(actorLower === authorLower || actorLower === reviewerLower);
       actionCardHtml = `
         <div class="dms-action-box">
-          <div class="dms-action-title">Bước 3/6 — Đã phê duyệt (${esc(ver.so_phien_ban)}) — Sẵn sàng Ban hành</div>
-          <div class="dms-action-desc">Đã hoàn tất ký soát xét (${esc(ver.nguoi_soat_xet || "—")}) và ký phê duyệt (${esc(ver.nguoi_phe_duyet || "—")}). Ban hành hiệu lực sẽ tự động thu hồi phiên bản cũ sang dấu đỏ Hết hiệu lực và phát động đọc hiểu.</div>
+          <div class="dms-action-title">Bước 3/6 — Đã Soát xét (${esc(ver.nguoi_soat_xet)} • ${esc(ver.ngay_soat_xet || todayIso())}) — Chờ Lãnh đạo Ký Phê duyệt</div>
+          <div class="dms-action-desc">
+            Tài liệu đã qua bước soát xét chuyên môn. Trưởng khoa / Lãnh đạo Khoa xác thực 2FA để chính thức phê duyệt.
+            ${sodBlocked ? `<div style="margin-top:5px;color:#b91c1c;font-weight:700;">Tách biệt nhiệm vụ (ISO 8.3.2): Người phê duyệt phải khác Người soạn (${esc(ver.nguoi_soan || "—")}) và Người soát xét (${esc(ver.nguoi_soat_xet)}).</div>` : ""}
+          </div>
           <div class="dms-action-btns">
-            <button type="button" class="btn btn-primary" style="font-size:12px;background:#16a34a;border-color:#16a34a;" onclick="dmsOpen2faActionModal('PUBLISH','${vid}','Ban hành Hiệu lực (2FA)')">Ban hành Hiệu lực &amp; Phát động Đọc hiểu (2FA)</button>
-            <button type="button" class="btn btn-outline" style="font-size:12px;" onclick="dmsOpen2faActionModal('RETURN_DRAFT','${vid}','Trả lại Soạn thảo (2FA)')">Trả lại Soạn thảo</button>
+            <button type="button" class="btn btn-primary" style="font-size:12px;background:#1d4ed8;border-color:#1d4ed8;" ${sodBlocked ? 'disabled title="Người phê duyệt phải khác người soạn và người soát xét"' : ""} onclick="dmsOpen2faActionModal('APPROVE','${vid}','Trưởng khoa Ký Phê duyệt (2FA)')">✓ Ký Phê duyệt (2FA)</button>
+            <button type="button" class="btn btn-outline" style="font-size:12px;color:#b45309;border-color:#f59e0b;" onclick="dmsOpen2faActionModal('RETURN_DRAFT','${vid}','Trả lại Soạn thảo (2FA)')">&larr; Trả lại Chỉnh sửa</button>
           </div>
         </div>`;
-    } else if (st === "EFFECTIVE") {
-      const acked = S.readAcks.some(r => String(r.ver_id) === String(ver.ver_id) && String(r.ma_nv || "").toUpperCase() === actor.maNV.toUpperCase() && String(r.trang_thai || "").toUpperCase() === "DA_DOC_HIEU");
+    } else if (ph.code === "APPROVED") {
+      actionCardHtml = `
+        <div class="dms-action-box">
+          <div class="dms-action-title">Bước 4/6 — Đã Phê duyệt (${esc(ver.so_phien_ban)}) — Sẵn sàng Ban hành Hiệu lực</div>
+          <div class="dms-action-desc">Đã đủ chữ ký Soát xét (<b>${esc(ver.nguoi_soat_xet || "—")}</b>) và Phê duyệt (<b>${esc(ver.nguoi_phe_duyet || "—")}</b>). Khi bấm Ban hành, hệ thống tự động thu hồi phiên bản cũ sang dấu đỏ Hết hiệu lực và phát động Đọc hiểu tới bộ phận.</div>
+          <div class="dms-action-btns">
+            <button type="button" class="btn btn-primary" style="font-size:12px;background:#16a34a;border-color:#16a34a;" onclick="dmsOpen2faActionModal('PUBLISH','${vid}','Ban hành Hiệu lực &amp; Phát động Đọc hiểu (2FA)')">Ban hành Hiệu lực (2FA) &rarr;</button>
+            <button type="button" class="btn btn-outline" style="font-size:12px;" onclick="dmsOpen2faActionModal('RETURN_DRAFT','${vid}','Trả lại Soạn thảo (2FA)')">&larr; Trả lại Soạn thảo</button>
+          </div>
+        </div>`;
+    } else if (ph.code === "EFFECTIVE") {
+      const verAcks = S.readAcks.filter(r => String(r.ver_id) === String(ver.ver_id));
+      const ackDoneCount = verAcks.filter(r => String(r.trang_thai || "").toUpperCase() === "DA_DOC_HIEU").length;
+      const myAcked = verAcks.some(r => String(r.ma_nv || "").toUpperCase() === actor.maNV.toUpperCase() && String(r.trang_thai || "").toUpperCase() === "DA_DOC_HIEU");
+      const revDays = daysUntil(doc.ngay_ra_soat_tiep);
       actionCardHtml = `
         <div class="dms-action-box success">
-          <div class="dms-action-title">Bước 4/6 — Phiên bản Đang Hiệu lực (${esc(ver.so_phien_ban)})</div>
-          <div class="dms-action-desc">Hiệu lực từ <b>${esc(ver.ngay_ban_hanh || "—")}</b> • Chu kỳ rà soát ${esc(doc.chu_ky_ra_soat_thang || 12)} tháng. Để thay đổi nội dung, lập Phiếu nâng cấp phiên bản kèm Phân tích tác động; hoặc thu hồi nếu ngừng áp dụng.</div>
+          <div class="dms-action-title">Bước 5/6 — Phiên bản Đang Hiệu lực (${esc(ver.so_phien_ban)})</div>
+          <div class="dms-action-desc">
+            Ban hành từ <b>${esc(ver.ngay_ban_hanh || "—")}</b> • Chu kỳ rà soát ${esc(doc.chu_ky_ra_soat_thang || 12)} tháng (kỳ tới: <b>${esc(doc.ngay_ra_soat_tiep || "—")}</b>${revDays !== null && revDays <= 60 ? ` <span class="dms-badge dms-badge-rev">Còn ${revDays} ngày</span>` : ""}) • Đọc hiểu: <b>${ackDoneCount}/${verAcks.length} nhân sự</b>.
+          </div>
           <div class="dms-action-btns">
-            ${acked ? `<span class="dms-badge dms-badge-eff" style="padding:6px 10px;">✓ Bạn đã xác nhận đọc hiểu</span>` : `<button type="button" class="btn btn-primary" style="font-size:12px;background:#16a34a;border-color:#16a34a;" onclick="dmsAckReadVersion('${vid}')">✓ Xác nhận Đọc hiểu</button>`}
+            ${myAcked ? `<span class="dms-badge dms-badge-eff" style="padding:6px 10px;">✓ Bạn đã xác nhận đọc hiểu</span>` : `<button type="button" class="btn btn-primary" style="font-size:12px;background:#16a34a;border-color:#16a34a;" onclick="dmsAckReadVersion('${vid}','${did}')">✓ Xác nhận Đọc hiểu</button>`}
             <button type="button" class="btn btn-primary" style="font-size:12px;" onclick="dmsOpenUpgradeModal('${did}')">Nâng cấp Phiên bản v(n+1) + Tác động</button>
             <button type="button" class="btn btn-outline" style="font-size:12px;color:#b91c1c;border-color:#fca5a5;" onclick="dmsOpenRetireDisposeModal('${vid}','RETIRE_OBSOLETE')">Thu hồi Hết hiệu lực (2FA)</button>
           </div>
         </div>`;
-    } else if (st === "OBSOLETE") {
+    } else if (ph.code === "OBSOLETE") {
       const lockUntil = String(ver.han_luu_obsolete_den || "").slice(0, 10);
       const rem = daysUntil(lockUntil);
       const locked = rem !== null && rem > 0;
       actionCardHtml = `
         <div class="dms-action-box danger">
-          <div class="dms-action-title">Bước 5/6 — Hết Hiệu lực / Dấu đỏ Thu hồi (${esc(ver.so_phien_ban)})</div>
+          <div class="dms-action-title">Bước 6/6 — Hết Hiệu lực / Dấu đỏ Thu hồi (${esc(ver.so_phien_ban)})</div>
           <div class="dms-action-desc">
             Ngày hết hiệu lực: <b>${esc(ver.ngay_het_hieu_luc || "—")}</b> • Khóa lưu tối thiểu 12 tháng theo QĐ 2429 (2.4h) đến: <b>${esc(lockUntil || "—")}</b>
             ${locked ? ` <span class="dms-badge dms-badge-hold">Còn ${rem} ngày mới được hủy</span>` : ` <span class="dms-badge dms-badge-eff">Đã đủ hạn 12 tháng</span>`}
@@ -41225,40 +41272,27 @@ function jsonResponse(obj) {
     } else {
       actionCardHtml = `
         <div class="dms-action-box">
-          <div class="dms-action-title">Bước 6/6 — ${st === "DISPOSED" ? "Đã Hủy có Biên bản" : "Đã Chuyển Lưu kho Lịch sử"} (${esc(ver.so_phien_ban)})</div>
-          <div class="dms-action-desc">Bản ghi siêu dữ liệu và nhật ký ký số được giữ bất biến để phục vụ truy vết đánh giá. ${ver.ghi_chu_thu_hoi ? "<br/>Ghi chú: " + esc(ver.ghi_chu_thu_hoi) : ""}</div>
+          <div class="dms-action-title">Bước 6/6 — ${ph.code === "DISPOSED" ? "Đã Hủy có Biên bản" : "Đã Chuyển Lưu kho Lịch sử"} (${esc(ver.so_phien_ban)})</div>
+          <div class="dms-action-desc">Siêu dữ liệu và nhật ký ký số được lưu bất biến phục vụ truy vết đánh giá ISO 15189. ${ver.ghi_chu_thu_hoi ? "<br/>Ghi chú: " + esc(ver.ghi_chu_thu_hoi) : ""}</div>
         </div>`;
     }
 
-    // Extra Approve shortcut if REVIEW already has reviewer signed
-    if (st === "REVIEW" && ver.nguoi_soat_xet) {
-      actionCardHtml = actionCardHtml.replace(
-        '</div>\n        </div>',
-        `<button type="button" class="btn btn-primary" style="font-size:12px;background:#1d4ed8;border-color:#1d4ed8;" onclick="dmsOpen2faActionModal('APPROVE','${vid}','Trưởng khoa Ký Phê duyệt (2FA)')">Ký Phê duyệt (2FA)</button></div></div>`
-      );
-    }
+    const wmCls = ph.code === "EFFECTIVE" ? "dms-wm-eff" : (ph.code === "OBSOLETE" || ph.code === "DISPOSED" ? "dms-wm-obs" : "dms-wm-draft");
 
-    // Watermark badge
-    const wmCls = st === "EFFECTIVE" ? "dms-wm-eff" : (st === "OBSOLETE" || st === "DISPOSED" ? "dms-wm-obs" : "dms-wm-draft");
-    const wmText = st === "EFFECTIVE" ? "HIỆU LỰC" : (st === "OBSOLETE" ? "HẾT HIỆU LỰC — DẤU ĐỎ" : (st === "DISPOSED" ? "ĐÃ HỦY CÓ BIÊN BẢN" : sm.short.toUpperCase()));
-
-    // Version Switcher Pills
     const verPillsHtml = `<div class="dms-ver-strip"><span style="font-size:11.5px;font-weight:700;color:#64748b;">Phiên bản:</span>` + vers.map(v => {
-      const vst = String(v.trang_thai || "DRAFT").toUpperCase();
-      const vsm = STATUS_META[vst] || STATUS_META.DRAFT;
+      const vph = getVersionWorkflowPhase(v);
       const isCur = String(v.ver_id) === String(ver.ver_id);
-      return `<button type="button" class="dms-ver-pill ${isCur ? "active" : ""}" onclick="dmsSelectDoc('${did}','${esc(v.ver_id)}')">${esc(v.so_phien_ban)} <span style="opacity:0.85;font-weight:600;">(${esc(vsm.short)})</span></button>`;
+      return `<button type="button" class="dms-ver-pill ${isCur ? "active" : ""}" onclick="dmsSelectDoc('${did}','${esc(v.ver_id)}')">${esc(v.so_phien_ban)} <span style="opacity:0.85;font-weight:600;">(${esc(vph.short)})</span></button>`;
     }).join("") + `</div>`;
 
-    // Linked Change Requests & Impact Analysis
     const docCrs = S.changeReqs.filter(c => String(c.doc_id) === String(doc.doc_id));
     const crIds = new Set(docCrs.map(c => String(c.cr_id)));
-    const docImpacts = S.impacts.filter(i => crIds.has(String(i.cr_id)));
+    const docImpacts = S.impacts.filter(i => crIds.has(String(i.cr_id)) || String(i.doc_id) === String(doc.doc_id));
 
     const crHtml = docCrs.length ? `
       <div class="dms-subcard">
         <div class="dms-subcard-title">
-          <span>Phiếu Yêu cầu Sửa đổi &amp; Phân tích Tác động (${docCrs.length} phiếu • ${docImpacts.length} hạng mục tác động)</span>
+          <span>Phiếu Yêu cầu Sửa đổi &amp; Phân tích Tác động (${docCrs.length} phiếu • ${docImpacts.length} hạng mục)</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:7px;">
           ${docCrs.map(c => {
@@ -41283,10 +41317,11 @@ function jsonResponse(obj) {
             <span class="dms-item-code" style="font-size:13.5px;">${esc(doc.ma_tai_lieu)}</span>
             <span class="dms-badge dms-badge-lvl">${esc(LEVEL_LABELS[doc.loai_tl] || doc.loai_tl)}</span>
             <span class="dms-badge dms-badge-dept">${esc(deptLabel(doc.bo_phan))}</span>
+            ${doc.tieu_chi_iso_2429 ? `<span class="dms-badge dms-badge-lvl">${esc(doc.tieu_chi_iso_2429)}</span>` : ""}
           </div>
-          <h3 style="margin:0;font-size:16px;font-weight:800;color:#0f172a;line-height:1.35;">${esc(doc.tieu_de)}</h3>
+          <h3 style="margin:0;font-size:15.5px;font-weight:800;color:#0f172a;line-height:1.35;">${esc(doc.tieu_de)}</h3>
         </div>
-        <span class="dms-watermark-ribbon ${wmCls}">${esc(wmText)}</span>
+        <span class="dms-watermark-ribbon ${wmCls}">${esc(ph.wm)}</span>
       </div>
 
       ${verPillsHtml}
@@ -41294,11 +41329,11 @@ function jsonResponse(obj) {
       ${actionCardHtml}
 
       <div class="dms-meta-grid">
-        <div class="dms-meta-cell"><div class="dms-meta-k">Người soạn thảo</div><div class="dms-meta-v">${esc(ver.nguoi_soan || "—")}</div></div>
-        <div class="dms-meta-cell"><div class="dms-meta-k">Người soát xét</div><div class="dms-meta-v">${esc(ver.nguoi_soat_xet || "Chưa ký")}</div></div>
-        <div class="dms-meta-cell"><div class="dms-meta-k">Người phê duyệt</div><div class="dms-meta-v">${esc(ver.nguoi_phe_duyet || "Chưa ký")}</div></div>
+        <div class="dms-meta-cell"><div class="dms-meta-k">Người soạn thảo</div><div class="dms-meta-v">${esc(ver.nguoi_soan || "—")}${ver.ngay_soan ? " (" + esc(ver.ngay_soan) + ")" : ""}</div></div>
+        <div class="dms-meta-cell"><div class="dms-meta-k">Người soát xét (2FA)</div><div class="dms-meta-v">${esc(ver.nguoi_soat_xet || "Chưa ký")}${ver.ngay_soat_xet ? " (" + esc(ver.ngay_soat_xet) + ")" : ""}</div></div>
+        <div class="dms-meta-cell"><div class="dms-meta-k">Người phê duyệt (2FA)</div><div class="dms-meta-v">${esc(ver.nguoi_phe_duyet || "Chưa ký")}${ver.ngay_phe_duyet ? " (" + esc(ver.ngay_phe_duyet) + ")" : ""}</div></div>
         <div class="dms-meta-cell"><div class="dms-meta-k">Ngày ban hành</div><div class="dms-meta-v">${esc(ver.ngay_ban_hanh || "Chưa ban hành")}</div></div>
-        <div class="dms-meta-cell"><div class="dms-meta-k">Chu kỳ rà soát</div><div class="dms-meta-v">${esc(doc.chu_ky_ra_soat_thang || 12)} tháng</div></div>
+        <div class="dms-meta-cell"><div class="dms-meta-k">Rà soát định kỳ</div><div class="dms-meta-v">${esc(doc.chu_ky_ra_soat_thang || 12)} tháng • Kỳ tới: ${esc(doc.ngay_ra_soat_tiep || "—")}</div></div>
         <div class="dms-meta-cell"><div class="dms-meta-k">Tệp tài liệu</div><div class="dms-meta-v">${ver.file_url ? `<a href="${esc(ver.file_url)}" target="_blank" rel="noopener" style="color:#0f4c81;text-decoration:underline;">Mở tệp đính kèm &nearr;</a>` : "Chưa gắn liên kết"}</div></div>
       </div>
 
@@ -41308,7 +41343,7 @@ function jsonResponse(obj) {
   }
 
   // =========================================================================
-  // 7B.2: ADMINISTRATIVE DISPATCH (VĂN BẢN ĐẾN / ĐI / NỘI BỘ)
+  // 9.2: ADMINISTRATIVE DISPATCH (VĂN BẢN ĐẾN / ĐI / NỘI BỘ)
   // =========================================================================
   window.dmsRenderDispatchView = function() {
     const wrap = document.getElementById("dmsVbTableWrap");
@@ -41368,7 +41403,7 @@ function jsonResponse(obj) {
   };
 
   // =========================================================================
-  // 7B.3: RECORDS LIFECYCLE WORKSTATION (4 STAGES — ELECTRONIC & PAPER)
+  // 9.3: RECORDS LIFECYCLE WORKSTATION (4 STAGES — ELECTRONIC & PAPER)
   // =========================================================================
   window.dmsRenderRecordsView = function() {
     const listWrap = document.getElementById("dmsRecListContainer");
@@ -41466,26 +41501,25 @@ function jsonResponse(obj) {
     }).join("") + `</div>`;
 
     const boxCls = hold ? "danger" : (isClosed ? "" : (rem !== null && rem <= 90 ? "warn" : "success"));
+    const phys = S.physicalLogs.filter(p => String(p.rec_id) === String(rec.rec_id));
+    const hasPaper = Boolean(rec.vi_tri_ban_goc_giay || phys.length > 0);
     const actionHtml = `
       <div class="dms-action-box ${boxCls}">
         <div class="dms-action-title">${hold ? "Đang bật Khóa pháp lý (Legal Hold) — Chặn mọi thao tác hủy" : (isClosed ? (st === "DISPOSED" ? "Hồ sơ Đã Hủy có Biên bản" : "Hồ sơ Đã Chuyển Lưu kho") : "Hồ sơ Đang lưu giữ có kiểm soát")}</div>
         <div class="dms-action-desc">
           Thời hạn lưu: <b>${esc(rec.thoi_han_luu_thang || 36)} tháng</b> (đến <b>${esc(String(rec.han_luu_den || "—").slice(0, 10))}</b>${rem !== null ? (rem > 0 ? ", còn " + rem + " ngày" : ", đã hết hạn " + Math.abs(rem) + " ngày") : ""}).
-          Mọi chỉnh sửa đều thực hiện theo cơ chế Đính chính bất biến (giữ nguyên giá trị cũ).
+          ${rec.ly_do_legal_hold && hold ? `<br/>Lý do khóa: <b>${esc(rec.ly_do_legal_hold)}</b>` : ""}
         </div>
         <div class="dms-action-btns">
           ${!isClosed ? `<button type="button" class="btn btn-primary" style="font-size:12px;" onclick="dmsOpenAmendRecordModal('${rid}')">Đính chính ISO 8.4.2 (2FA)</button>` : ""}
-          ${rec.vi_tri_ban_goc_giay ? `<button type="button" class="btn btn-outline" style="font-size:12px;" onclick="dmsOpenPhysicalModal('${rid}')">Mượn / Trả Bản gốc Giấy</button>` : ""}
+          ${hasPaper ? `<button type="button" class="btn btn-outline" style="font-size:12px;" onclick="dmsOpenPhysicalModal('${rid}')">Mượn / Trả Bản gốc Giấy</button>` : ""}
           ${!isClosed ? `<button type="button" class="btn btn-outline" style="font-size:12px;${hold ? "color:#0f4c81;" : "color:#b91c1c;border-color:#fca5a5;"}" onclick="dmsToggleLegalHold('${rid}', ${hold ? "false" : "true"})">${hold ? "Gỡ Khóa pháp lý (2FA)" : "Bật Khóa pháp lý (2FA)"}</button>` : ""}
-          ${!isClosed && !hold ? `<button type="button" class="btn btn-outline" style="font-size:12px;" onclick="dmsOpenDisposeRecordModal('${rid}','ARCHIVED')">Chuyển Lưu kho (2FA)</button>` : ""}
           ${!isClosed && !hold && expired ? `<button type="button" class="btn btn-outline" style="font-size:12px;color:#b91c1c;border-color:#fca5a5;" onclick="dmsOpenDisposeRecordModal('${rid}','DISPOSED')">Duyệt Hủy có Biên bản (2FA)</button>` : ""}
         </div>
       </div>`;
 
     const amends = S.amendLogs.filter(a => String(a.rec_id) === String(rec.rec_id));
-    const phys = S.physicalLogs.filter(p => String(p.rec_id) === String(rec.rec_id));
-
-    const legalVal = String(rec.gia_tri_phap_ly || "").toUpperCase() === "BAN_CHINH_DIEN_TU" ? "Bản chính điện tử" : "Bản scan tham khảo (đối chiếu bản giấy)";
+    const legalVal = String(rec.gia_tri_phap_ly || "").toUpperCase().includes("CHINH") ? "Bản chính điện tử" : "Bản scan tham khảo (đối chiếu bản giấy)";
 
     container.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
@@ -41495,7 +41529,7 @@ function jsonResponse(obj) {
             <span class="dms-badge dms-badge-lvl">${esc(REC_GROUP_LABELS[rec.nhom_ho_so] || rec.nhom_ho_so || "Hồ sơ")}</span>
             <span class="dms-badge dms-badge-dept">${esc(deptLabel(rec.bo_phan))}</span>
           </div>
-          <h3 style="margin:0;font-size:16px;font-weight:800;color:#0f172a;line-height:1.35;">${esc(rec.tieu_de)}</h3>
+          <h3 style="margin:0;font-size:15.5px;font-weight:800;color:#0f172a;line-height:1.35;">${esc(rec.tieu_de)}</h3>
         </div>
         ${hold ? `<span class="dms-watermark-ribbon dms-wm-obs">KHÓA PHÁP LÝ</span>` : ""}
       </div>
@@ -41522,15 +41556,15 @@ function jsonResponse(obj) {
         <div class="dms-subcard-title"><span>Sổ Mượn – Trả Bản gốc Giấy</span><span class="dms-badge dms-badge-lvl">${phys.length} lượt</span></div>
         ${phys.length ? phys.map(p => `
           <div style="padding:7px 9px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;margin-bottom:6px;font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <div><b>${esc(p.nguoi_muon || "")}</b> (${esc(p.ngay_muon || "")}) — ${esc(p.muc_dich || "")}</div>
-            <span class="dms-badge ${String(p.trang_thai || "").toUpperCase() === "DA_TRA" ? "dms-badge-eff" : "dms-badge-rev"}">${String(p.trang_thai || "").toUpperCase() === "DA_TRA" ? "Đã trả " + esc(p.ngay_tra_thuc_te || "") : "Đang mượn (hạn " + esc(p.han_tra || "—") + ")"}</span>
+            <div><b>${esc(p.nguoi_muon || "Tại kho")}</b> ${p.ngay_muon ? "(" + esc(p.ngay_muon) + ")" : ""} — ${esc(p.muc_dich || [p.phong_luu, p.tu_ke_vi_tri, p.ma_hop].filter(Boolean).join(" • "))}</div>
+            <span class="dms-badge ${String(p.trang_thai || "").toUpperCase() === "DA_TRA" ? "dms-badge-eff" : "dms-badge-rev"}">${String(p.trang_thai || "").toUpperCase() === "DA_TRA" ? "Tại kho / Đã trả" : "Đang mượn (hạn " + esc(p.han_tra || "—") + ")"}</span>
           </div>`).join("") : `<div style="font-size:12px;color:#64748b;">Chưa có lịch sử mượn bản gốc giấy.</div>`}
       </div>
     `;
   }
 
   // =========================================================================
-  // 7B.4: READ-ACKNOWLEDGE & ACCESS AUDIT LOGS
+  // 9.4: READ-ACKNOWLEDGE & ACCESS AUDIT LOGS
   // =========================================================================
   function renderAckAndLogsView() {
     const ackWrap = document.getElementById("dmsReadAckTableWrap");
@@ -41568,7 +41602,7 @@ function jsonResponse(obj) {
         <tbody>
           ${logs.map(l => `<tr>
             <td style="font-size:11.5px;white-space:nowrap;">${esc(l.thoi_gian || "")}</td>
-            <td><b>${esc(l.ma_nv || "")}</b></td>
+            <td><b>${esc(l.ho_ten || l.ma_nv || "")}</b></td>
             <td><span class="dms-badge dms-badge-lvl">${esc(l.hanh_dong || "")}</span></td>
             <td style="font-size:12px;">${esc(l.ghi_chu || l.doi_tuong_id || "")}</td>
           </tr>`).join("")}
@@ -41577,7 +41611,7 @@ function jsonResponse(obj) {
   }
 
   // =========================================================================
-  // MODAL ENGINE & ALL WORKFLOW ACTIONS
+  // MODAL ENGINE & EXACT CODE.GS PAYLOAD CONTRACTS
   // =========================================================================
   function openModal(title, bodyHtml, footHtml) {
     document.getElementById("dmsModalTitle").textContent = title;
@@ -41589,7 +41623,7 @@ function jsonResponse(obj) {
     document.getElementById("dmsUniversalModal").classList.remove("open");
   };
 
-  // 1. Create New Document (Step 1: DRAFT)
+  // 1. Create New Document (Step 1: DRAFT) — exact Code.gs contract
   window.dmsOpenCreateDocModal = function() {
     openModal(
       "Khởi tạo Tài liệu Mới (Bước 1 — Dự thảo)",
@@ -41630,26 +41664,36 @@ function jsonResponse(obj) {
     const code = (document.getElementById("mDocCode").value || "").trim();
     const title = (document.getElementById("mDocTitle").value || "").trim();
     if (!code || !title) { notify("Vui lòng nhập Mã tài liệu và Tiêu đề.", "#dc2626"); return; }
+    const loaiTl = document.getElementById("mDocLevel").value;
+    const dept = document.getElementById("mDocDept").value;
+    const cycle = Number(document.getElementById("mDocCycle").value || 12);
+    const url = (document.getElementById("mDocUrl").value || "").trim();
+    const summary = (document.getElementById("mDocSummary").value || "").trim();
     const payload = {
       ma_tai_lieu: code,
-      tieu_de: title,
-      loai_tl: document.getElementById("mDocLevel").value,
-      bo_phan: document.getElementById("mDocDept").value,
-      chu_ky_ra_soat_thang: Number(document.getElementById("mDocCycle").value || 12),
-      file_url: (document.getElementById("mDocUrl").value || "").trim(),
-      tom_tat_thay_doi: (document.getElementById("mDocSummary").value || "").trim()
+      ten_tai_lieu: title,
+      tang_quan_ly: deptToTier(dept),
+      bo_phan: dept,
+      level_tl: LEVEL_NUMS[loaiTl] || 3,
+      loai_tl: loaiTl,
+      chu_ky_ra_soat_thang: cycle,
+      ngay_ra_soat_tiep: addMonthsIso(todayIso(), cycle),
+      file_drive_url: url,
+      tom_tat_phien_ban: summary
     };
     const res = await callDmsApi("DMS_CREATE_DOC", payload);
     if (res && res.status === "ERROR") { notify(res.message, "#dc2626"); return; }
     if (res && res.status === "LOCAL_ONLY") {
       const id = "DOC-" + Date.now();
       const vid = "VER-" + Date.now();
-      window.DMS_STATE.docs.unshift({ doc_id: id, ...payload, trang_thai_hien_hanh: "DRAFT" });
-      window.DMS_STATE.versions.unshift({ ver_id: vid, doc_id: id, so_phien_ban: "v1.0", trang_thai: "DRAFT", nguoi_soan: getActor().maNV, file_url: payload.file_url, tom_tat_thay_doi: payload.tom_tat_thay_doi });
+      window.DMS_STATE.docs.unshift({ doc_id: id, ...payload, tieu_de: title, trang_thai_hien_hanh: "DRAFT" });
+      window.DMS_STATE.versions.unshift({ ver_id: vid, doc_id: id, so_phien_ban: "v1.0", trang_thai: "DRAFT", ngay_soan: todayIso(), nguoi_soan: getActor().maNV, file_url: url, tom_tat_thay_doi: summary });
       window.DMS_STATE.selectedDocId = id;
       window.DMS_STATE.selectedVerId = vid;
     } else {
       await window.dmsSyncFromServer(false);
+      if (res && res.doc_id) window.DMS_STATE.selectedDocId = String(res.doc_id);
+      if (res && res.ver_id) window.DMS_STATE.selectedVerId = String(res.ver_id);
     }
     dmsCloseModal();
     notify("Đã khởi tạo bản dự thảo " + code + " (v1.0).", "#059669");
@@ -41675,22 +41719,26 @@ function jsonResponse(obj) {
   };
 
   window.dmsSubmitEditDraft = async function(docId, verId) {
+    const title = (document.getElementById("eDocTitle").value || "").trim();
+    const cycle = Number(document.getElementById("eDocCycle").value || 12);
+    const url = (document.getElementById("eDocUrl").value || "").trim();
+    const summary = (document.getElementById("eDocSummary").value || "").trim();
     const payload = {
       doc_id: docId,
       ver_id: verId,
-      tieu_de: (document.getElementById("eDocTitle").value || "").trim(),
-      chu_ky_ra_soat_thang: Number(document.getElementById("eDocCycle").value || 12),
-      file_url: (document.getElementById("eDocUrl").value || "").trim(),
-      tom_tat_thay_doi: (document.getElementById("eDocSummary").value || "").trim()
+      ten_tai_lieu: title,
+      chu_ky_ra_soat_thang: cycle,
+      file_drive_url: url,
+      tom_tat_phien_ban: summary
     };
     const res = await callDmsApi("DMS_UPDATE_DRAFT", payload);
     if (res && res.status === "ERROR") { notify(res.message, "#dc2626"); return; }
     if (res && res.status === "LOCAL_ONLY") {
       const doc = window.DMS_STATE.docs.find(d => String(d.doc_id) === String(docId));
       const ver = window.DMS_STATE.versions.find(v => String(v.ver_id) === String(verId));
-      if (doc && payload.tieu_de) doc.tieu_de = payload.tieu_de;
-      if (doc) doc.chu_ky_ra_soat_thang = payload.chu_ky_ra_soat_thang;
-      if (ver) { ver.file_url = payload.file_url; ver.tom_tat_thay_doi = payload.tom_tat_thay_doi; }
+      if (doc && title) { doc.tieu_de = title; doc.ten_tai_lieu = title; }
+      if (doc) doc.chu_ky_ra_soat_thang = cycle;
+      if (ver) { ver.file_url = url; ver.tom_tat_thay_doi = summary; }
     } else {
       await window.dmsSyncFromServer(false);
     }
@@ -41709,7 +41757,7 @@ function jsonResponse(obj) {
     } else {
       await window.dmsSyncFromServer(false);
     }
-    notify("Đã chuyển phiên bản sang bước Chờ QLCL Soát xét.", "#0f4c81");
+    notify("Đã chuyển phiên bản sang bước 2: Chờ QLCL Soát xét.", "#0f4c81");
     window.renderDmsRmsModule();
   };
 
@@ -41733,7 +41781,9 @@ function jsonResponse(obj) {
     if (mode === "RETURN_DRAFT" && !reason) { notify("Vui lòng nhập lý do trả lại chỉnh sửa.", "#dc2626"); return; }
 
     const apiAction = (mode === "PUBLISH") ? "DMS_PUBLISH_EFFECTIVE" : "DMS_REVIEW_VERSION";
-    const payload = (mode === "PUBLISH") ? { ver_id: verId, ngay_ban_hanh: todayIso() } : { ver_id: verId, decision: mode, ly_do: reason };
+    const payload = (mode === "PUBLISH")
+      ? { ver_id: verId, ngay_ban_hanh: todayIso() }
+      : { ver_id: verId, decision: mode, ghi_chu: reason };
     const res = await callDmsApi(apiAction, payload, pin);
     if (res && res.status === "ERROR") { notify(res.message, "#dc2626"); return; }
 
@@ -41741,7 +41791,7 @@ function jsonResponse(obj) {
       const v = window.DMS_STATE.versions.find(x => String(x.ver_id) === String(verId));
       const actor = getActor().maNV;
       if (v) {
-        if (mode === "RETURN_DRAFT") { v.trang_thai = "DRAFT"; v.tom_tat_thay_doi = "[Trả lại: " + reason + "] " + (v.tom_tat_thay_doi || ""); }
+        if (mode === "RETURN_DRAFT") { v.trang_thai = "DRAFT"; v.ghi_chu_thu_hoi = reason; }
         else if (mode === "REVIEW_PASS") { v.nguoi_soat_xet = actor; v.ngay_soat_xet = todayIso(); }
         else if (mode === "APPROVE") { v.nguoi_phe_duyet = actor; v.ngay_phe_duyet = todayIso(); v.trang_thai = "APPROVED"; }
         else if (mode === "PUBLISH") {
@@ -41775,7 +41825,7 @@ function jsonResponse(obj) {
       `<div class="dms-field"><label>Lý do sửa đổi / nâng cấp phiên bản</label><textarea id="uCrReason" class="dms-input" rows="2" placeholder="VD: Cập nhật theo khuyến cáo nhà sản xuất / kết quả đánh giá nội bộ..."></textarea></div>
        <div class="dms-field"><label>Tóm tắt nội dung thay đổi dự kiến</label><textarea id="uCrSummary" class="dms-input" rows="2" placeholder="Nêu rõ mục thay đổi so với phiên bản hiện hành..."></textarea></div>
        <div class="dms-form-grid">
-         <div class="dms-field"><label>Hạng mục tác động chính (tùy chọn)</label>
+         <div class="dms-field"><label>Hạng mục tác động chính</label>
            <select id="uImpType" class="dms-select">
              <option value="AUTO">Tự động quét Thiết bị &amp; Nhân sự bộ phận</option>
              <option value="TB">Thiết bị xét nghiệm</option>
@@ -41801,6 +41851,7 @@ function jsonResponse(obj) {
       ly_do_sua_doi: lyDo,
       tom_tat_thay_doi: (document.getElementById("uCrSummary").value || "").trim(),
       auto_scan_impact: impacts.length === 0,
+      open_draft_version: true,
       impacts
     };
     const res = await callDmsApi("DMS_SUBMIT_CHANGE_REQ", payload);
@@ -41809,21 +41860,22 @@ function jsonResponse(obj) {
       const vers = getDocVersions(docId);
       const nextNum = "v" + (vers.length + 1) + ".0";
       const vid = "VER-" + Date.now();
-      window.DMS_STATE.versions.unshift({ ver_id: vid, doc_id: docId, so_phien_ban: nextNum, trang_thai: "DRAFT", nguoi_soan: getActor().maNV, tom_tat_thay_doi: payload.tom_tat_thay_doi || lyDo });
-      window.DMS_STATE.changeReqs.unshift({ cr_id: "CR-" + Date.now(), doc_id: docId, ngay_de_xuat: todayIso(), nguoi_de_xuat: getActor().maNV, ly_do_sua_doi: lyDo });
+      window.DMS_STATE.versions.unshift({ ver_id: vid, doc_id: docId, so_phien_ban: nextNum, trang_thai: "DRAFT", ngay_soan: todayIso(), nguoi_soan: getActor().maNV, tom_tat_thay_doi: payload.tom_tat_thay_doi || lyDo });
+      window.DMS_STATE.changeReqs.unshift({ cr_id: "REQ-" + Date.now(), doc_id: docId, ngay_de_xuat: todayIso(), nguoi_de_xuat: getActor().maNV, ly_do_sua_doi: lyDo });
       window.DMS_STATE.selectedVerId = vid;
     } else {
       await window.dmsSyncFromServer(false);
+      if (res && res.draft_ver_id) window.DMS_STATE.selectedVerId = String(res.draft_ver_id);
     }
     dmsCloseModal();
     notify("Đã tạo phiếu sửa đổi & bản dự thảo phiên bản mới.", "#059669");
     window.renderDmsRmsModule();
   };
 
-  // 6. Retire (OBSOLETE) / Archive / Dispose Version (Steps 5 & 6)
+  // 6. Retire (OBSOLETE) / Archive / Dispose Version (Step 6)
   window.dmsOpenRetireDisposeModal = function(verId, mode) {
     const titles = {
-      RETIRE_OBSOLETE: "Thu hồi Hết Hiệu lực (Chuyển Dấu đỏ & Khóa 12 tháng)",
+      RETIRE_OBSOLETE: "Thu hồi Hết Hiệu lực (Dấu đỏ & Khóa 12 tháng)",
       ARCHIVE_DOC: "Chuyển Lưu kho Lịch sử (2FA)",
       DISPOSE_DOC: "Duyệt Hủy Tài liệu Hết hiệu lực có Biên bản (2FA)"
     };
@@ -41864,12 +41916,12 @@ function jsonResponse(obj) {
   };
 
   // 7. Read-Acknowledge
-  window.dmsAckReadVersion = async function(verId) {
-    const res = await callDmsApi("DMS_ACK_READ", { ver_id: verId });
+  window.dmsAckReadVersion = async function(verId, docId) {
+    const res = await callDmsApi("DMS_ACK_READ", { ver_id: verId, doc_id: docId || "" });
     if (res && res.status === "ERROR") { notify(res.message, "#dc2626"); return; }
     if (res && res.status === "LOCAL_ONLY") {
       const a = getActor();
-      window.DMS_STATE.readAcks.unshift({ ver_id: verId, ma_nv: a.maNV, ho_ten: a.hoTen, bo_phan: a.dept, trang_thai: "DA_DOC_HIEU", thoi_gian_xac_nhan: todayIso() });
+      window.DMS_STATE.readAcks.unshift({ ver_id: verId, doc_id: docId || "", ma_nv: a.maNV, ho_ten: a.hoTen, bo_phan: a.dept, trang_thai: "DA_DOC_HIEU", thoi_gian_xac_nhan: todayIso() });
     } else {
       await window.dmsSyncFromServer(false);
     }
@@ -41877,7 +41929,7 @@ function jsonResponse(obj) {
     window.renderDmsRmsModule();
   };
 
-  // 8. Dispatch Upsert Modal
+  // 8. Dispatch Upsert Modal — exact Code.gs contract
   window.dmsOpenDispatchModal = function(vbId) {
     const vb = vbId ? window.DMS_STATE.dispatches.find(x => String(x.vb_id) === String(vbId)) : null;
     openModal(
@@ -41920,26 +41972,33 @@ function jsonResponse(obj) {
   };
 
   window.dmsSubmitDispatch = async function(vbId) {
+    const soHieu = (document.getElementById("vbSo").value || "").trim();
+    const trichYeu = (document.getElementById("vbTitle").value || "").trim();
+    if (!soHieu || !trichYeu) { notify("Vui lòng nhập Số hiệu và Trích yếu văn bản.", "#dc2626"); return; }
+    const flow = document.getElementById("vbFlow").value;
+    const dept = document.getElementById("vbDept").value;
+    const status = document.getElementById("vbStatus").value;
     const payload = {
       vb_id: vbId || "",
-      so_ky_hieu: (document.getElementById("vbSo").value || "").trim(),
-      luong_vb: document.getElementById("vbFlow").value,
-      bo_phan_chu_tri: document.getElementById("vbDept").value,
-      trang_thai: document.getElementById("vbStatus").value,
+      so_ky_hieu_goc: soHieu,
+      loai_luong: flow,
+      tang_lien_quan: deptToTier(dept),
+      bo_phan_chu_tri: dept,
+      trang_thai_xu_ly: status,
       co_quan_ban_hanh: (document.getElementById("vbOrg").value || "").trim(),
       han_xu_ly: document.getElementById("vbDue").value,
-      trich_yeu: (document.getElementById("vbTitle").value || "").trim(),
+      trich_yeu: trichYeu,
       ngay_ban_hanh: todayIso()
     };
-    if (!payload.so_ky_hieu || !payload.trich_yeu) { notify("Vui lòng nhập Số hiệu và Trích yếu văn bản.", "#dc2626"); return; }
     const res = await callDmsApi("VB_UPSERT_DISPATCH", payload);
     if (res && res.status === "ERROR") { notify(res.message, "#dc2626"); return; }
     if (res && res.status === "LOCAL_ONLY") {
+      const localObj = { ...payload, so_ky_hieu: soHieu, luong_vb: flow, trang_thai: status };
       if (vbId) {
         const idx = window.DMS_STATE.dispatches.findIndex(x => String(x.vb_id) === String(vbId));
-        if (idx >= 0) Object.assign(window.DMS_STATE.dispatches[idx], payload);
+        if (idx >= 0) Object.assign(window.DMS_STATE.dispatches[idx], localObj);
       } else {
-        window.DMS_STATE.dispatches.unshift({ ...payload, vb_id: "VB-" + Date.now() });
+        window.DMS_STATE.dispatches.unshift({ ...localObj, vb_id: "VB-" + Date.now() });
       }
     } else {
       await window.dmsSyncFromServer(false);
@@ -41949,7 +42008,7 @@ function jsonResponse(obj) {
     window.renderDmsRmsModule();
   };
 
-  // 9. Log New Record (Step 1 RMS)
+  // 9. Log New Record (Step 1 RMS) — exact Code.gs contract
   window.dmsOpenRecordModal = function() {
     openModal(
       "Lưu Hồ sơ Minh chứng Mới (Bước 1 RMS)",
@@ -41984,7 +42043,7 @@ function jsonResponse(obj) {
             <option value="SCAN_THAM_KHAO">Bản scan tham khảo (đối chiếu giấy)</option>
           </select>
         </div>
-        <div class="dms-field"><label>Vị trí Bản gốc Giấy (nếu có)</label><input id="rPaper" class="dms-input" placeholder="Phòng / Tủ / Hộp số..." /></div>
+        <div class="dms-field"><label>Phòng / Tủ / Hộp bản gốc (nếu có)</label><input id="rPaper" class="dms-input" placeholder="VD: P.SHPT • Tủ 02 • Hộp 05" /></div>
       </div>
       <div class="dms-field"><label>Tiêu đề Hồ sơ</label><input id="rTitle" class="dms-input" placeholder="Nhập tên hồ sơ minh chứng..." /></div>`,
       `<button type="button" class="btn btn-outline" onclick="dmsCloseModal()">Hủy</button>
@@ -41993,23 +42052,32 @@ function jsonResponse(obj) {
   };
 
   window.dmsSubmitRecord = async function() {
+    const code = (document.getElementById("rCode").value || "").trim();
+    const title = (document.getElementById("rTitle").value || "").trim();
+    if (!code || !title) { notify("Vui lòng nhập Mã hồ sơ và Tiêu đề.", "#dc2626"); return; }
     const ret = Number(document.getElementById("rRet").value || 36);
+    const dept = document.getElementById("rDept").value;
+    const paper = (document.getElementById("rPaper").value || "").trim();
+    const paperParts = paper ? paper.split(/[•|\/,-]/).map(s => s.trim()).filter(Boolean) : [];
     const payload = {
-      ma_ho_so: (document.getElementById("rCode").value || "").trim(),
-      tieu_de: (document.getElementById("rTitle").value || "").trim(),
+      ma_ho_so: code,
+      ten_ho_so: title,
+      tang_quan_ly: deptToTier(dept),
       nhom_ho_so: document.getElementById("rGroup").value,
-      bo_phan: document.getElementById("rDept").value,
-      thoi_han_luu_thang: ret,
-      han_luu_den: addMonthsIso(todayIso(), ret),
-      gia_tri_phap_ly: document.getElementById("rLegal").value,
-      vi_tri_ban_goc_giay: (document.getElementById("rPaper").value || "").trim()
+      bo_phan: dept,
+      han_luu_tru_thang: ret,
+      ngay_den_han_huy: addMonthsIso(todayIso(), ret),
+      ngay_tao_ho_so: todayIso(),
+      loai_ban_luu: document.getElementById("rLegal").value,
+      phong_luu: paperParts[0] || "",
+      tu_ke_vi_tri: paperParts[1] || "",
+      ma_hop: paperParts[2] || ""
     };
-    if (!payload.ma_ho_so || !payload.tieu_de) { notify("Vui lòng nhập Mã hồ sơ và Tiêu đề.", "#dc2626"); return; }
     const res = await callDmsApi("RMS_LOG_RECORD", payload);
     if (res && res.status === "ERROR") { notify(res.message, "#dc2626"); return; }
     if (res && res.status === "LOCAL_ONLY") {
       const id = "REC-" + Date.now();
-      window.DMS_STATE.records.unshift({ ...payload, rec_id: id, trang_thai: "ACTIVE", legal_hold: "FALSE", ngay_tao: todayIso(), nguoi_tao: getActor().maNV });
+      window.DMS_STATE.records.unshift({ ...payload, rec_id: id, tieu_de: title, thoi_han_luu_thang: ret, han_luu_den: payload.ngay_den_han_huy, gia_tri_phap_ly: payload.loai_ban_luu, vi_tri_ban_goc_giay: paper, trang_thai: "ACTIVE", legal_hold: "FALSE", ngay_tao: todayIso(), nguoi_tao: getActor().maNV });
       window.DMS_STATE.selectedRecId = id;
     } else {
       await window.dmsSyncFromServer(false);
@@ -42019,16 +42087,15 @@ function jsonResponse(obj) {
     window.renderDmsRmsModule();
   };
 
-  // 10. Amend Record (ISO 8.4.2 Append-Only + 2FA)
+  // 10. Amend Record (ISO 8.4.2 Append-Only + 2FA) — exact Code.gs contract
   window.dmsOpenAmendRecordModal = function(recId) {
     openModal(
       "Đính chính Hồ sơ Bất biến (ISO 8.4.2 — 2FA)",
       `<div class="dms-form-grid">
-        <div class="dms-field"><label>Trường thông tin đính chính</label><input id="amField" class="dms-input" placeholder="VD: Kết quả định lượng / Vị trí hộp..." /></div>
+        <div class="dms-field"><label>Trường thông tin đính chính</label><input id="amField" class="dms-input" placeholder="VD: ten_ho_so / ghi_chu / vi_tri..." /></div>
         <div class="dms-field"><label>Mã PIN 2FA (5 số)</label><input id="amPin" class="dms-input" type="password" inputmode="numeric" maxlength="6" /></div>
-        <div class="dms-field"><label>Giá trị cũ (giữ nguyên truy vết)</label><input id="amOld" class="dms-input" /></div>
-        <div class="dms-field"><label>Giá trị đính chính mới</label><input id="amNew" class="dms-input" /></div>
       </div>
+      <div class="dms-field"><label>Giá trị đính chính mới (giá trị cũ tự động lưu vết)</label><input id="amNew" class="dms-input" /></div>
       <div class="dms-field"><label>Lý do đính chính</label><textarea id="amReason" class="dms-input" rows="2"></textarea></div>`,
       `<button type="button" class="btn btn-outline" onclick="dmsCloseModal()">Hủy</button>
        <button type="button" class="btn btn-primary" onclick="dmsSubmitAmendRecord('${esc(recId)}')">Ký 2FA &amp; Ghi Đính chính</button>`
@@ -42036,21 +42103,18 @@ function jsonResponse(obj) {
   };
 
   window.dmsSubmitAmendRecord = async function(recId) {
-    const payload = {
-      rec_id: recId,
-      truong_thong_tin: (document.getElementById("amField").value || "").trim(),
-      gia_tri_cu: (document.getElementById("amOld").value || "").trim(),
-      gia_tri_moi: (document.getElementById("amNew").value || "").trim(),
-      ly_do_dinh_chinh: (document.getElementById("amReason").value || "").trim()
-    };
+    const field = (document.getElementById("amField").value || "").trim();
+    const valNew = (document.getElementById("amNew").value || "").trim();
+    const reason = (document.getElementById("amReason").value || "").trim();
     const pin = (document.getElementById("amPin").value || "").trim();
-    if (!payload.truong_thong_tin || !payload.gia_tri_moi || !payload.ly_do_dinh_chinh || !pin) {
-      notify("Vui lòng nhập đầy đủ thông tin đính chính và mã PIN 2FA.", "#dc2626"); return;
+    if (!field || !valNew || !reason || !pin) {
+      notify("Vui lòng nhập đầy đủ trường đính chính, giá trị mới, lý do và mã PIN 2FA.", "#dc2626"); return;
     }
+    const payload = { rec_id: recId, truong_sua: field, gia_tri_sau: valNew, ly_do_sua: reason };
     const res = await callDmsApi("RMS_AMEND_RECORD", payload, pin);
     if (res && res.status === "ERROR") { notify(res.message, "#dc2626"); return; }
     if (res && res.status === "LOCAL_ONLY") {
-      window.DMS_STATE.amendLogs.unshift({ ...payload, nguoi_dinh_chinh: getActor().maNV, thoi_gian: todayIso() });
+      window.DMS_STATE.amendLogs.unshift({ rec_id: recId, truong_thong_tin: field, gia_tri_cu: "(giá trị gốc)", gia_tri_moi: valNew, ly_do_dinh_chinh: reason, nguoi_dinh_chinh: getActor().maNV, thoi_gian: todayIso() });
     } else {
       await window.dmsSyncFromServer(false);
     }
@@ -42059,8 +42123,10 @@ function jsonResponse(obj) {
     window.renderDmsRmsModule();
   };
 
-  // 11. Physical Checkout / Return
+  // 11. Physical Checkout / Return — exact Code.gs contract (resolves phy_id)
   window.dmsOpenPhysicalModal = function(recId) {
+    const phys = window.DMS_STATE.physicalLogs.find(p => String(p.rec_id) === String(recId));
+    const phyId = phys ? String(phys.phy_id || "") : "";
     openModal(
       "Mượn / Trả Bản gốc Giấy",
       `<div class="dms-form-grid">
@@ -42072,21 +42138,22 @@ function jsonResponse(obj) {
         </div>
         <div class="dms-field"><label>Người mượn / trả</label><input id="phUser" class="dms-input" value="${esc(getActor().hoTen)}" /></div>
         <div class="dms-field"><label>Hạn trả dự kiến</label><input id="phDue" class="dms-input" type="date" /></div>
-        <div class="dms-field"><label>Mục đích</label><input id="phReason" class="dms-input" placeholder="Đoàn đánh giá / Kiểm tra chuyên môn..." /></div>
+        <div class="dms-field"><label>Tình trạng bàn giao / Mục đích</label><input id="phReason" class="dms-input" placeholder="Nguyên vẹn • Đoàn đánh giá..." /></div>
       </div>`,
       `<button type="button" class="btn btn-outline" onclick="dmsCloseModal()">Hủy</button>
-       <button type="button" class="btn btn-primary" onclick="dmsSubmitPhysical('${esc(recId)}')">Lưu Sổ Mượn–Trả</button>`
+       <button type="button" class="btn btn-primary" onclick="dmsSubmitPhysical('${esc(recId)}','${esc(phyId)}')">Lưu Sổ Mượn–Trả</button>`
     );
   };
 
-  window.dmsSubmitPhysical = async function(recId) {
+  window.dmsSubmitPhysical = async function(recId, phyId) {
     const mode = document.getElementById("phAct").value;
     const payload = {
+      phy_id: phyId,
       rec_id: recId,
       mode,
       nguoi_muon: (document.getElementById("phUser").value || "").trim(),
-      han_tra: document.getElementById("phDue").value,
-      muc_dich: (document.getElementById("phReason").value || "").trim()
+      ngay_hen_tra: document.getElementById("phDue").value,
+      tinh_trang_ban_giao: (document.getElementById("phReason").value || "").trim()
     };
     const res = await callDmsApi("RMS_PHYSICAL_CHECKOUT", payload);
     if (res && res.status === "ERROR") { notify(res.message, "#dc2626"); return; }
@@ -42095,7 +42162,7 @@ function jsonResponse(obj) {
         const openLog = window.DMS_STATE.physicalLogs.find(p => String(p.rec_id) === String(recId) && String(p.trang_thai || "").toUpperCase() !== "DA_TRA");
         if (openLog) { openLog.trang_thai = "DA_TRA"; openLog.ngay_tra_thuc_te = todayIso(); }
       } else {
-        window.DMS_STATE.physicalLogs.unshift({ ...payload, ngay_muon: todayIso(), trang_thai: "DANG_MUON" });
+        window.DMS_STATE.physicalLogs.unshift({ ...payload, han_tra: payload.ngay_hen_tra, muc_dich: payload.tinh_trang_ban_giao, ngay_muon: todayIso(), trang_thai: "DANG_MUON" });
       }
     } else {
       await window.dmsSyncFromServer(false);
@@ -42105,7 +42172,7 @@ function jsonResponse(obj) {
     window.renderDmsRmsModule();
   };
 
-  // 12. Toggle Legal Hold (2FA)
+  // 12. Toggle Legal Hold (2FA) — exact Code.gs contract
   window.dmsToggleLegalHold = function(recId, enableHold) {
     openModal(
       enableHold ? "Bật Khóa Pháp lý (Legal Hold — 2FA)" : "Gỡ Khóa Pháp lý (2FA)",
@@ -42120,11 +42187,11 @@ function jsonResponse(obj) {
     const reason = (document.getElementById("lhReason").value || "").trim();
     const pin = (document.getElementById("lhPin").value || "").trim();
     if (!reason || !pin) { notify("Vui lòng nhập lý do và mã PIN 2FA.", "#dc2626"); return; }
-    const res = await callDmsApi("RMS_TOGGLE_LEGAL_HOLD", { rec_id: recId, legal_hold: enableHold, ly_do: reason }, pin);
+    const res = await callDmsApi("RMS_TOGGLE_LEGAL_HOLD", { rec_id: recId, legal_hold: enableHold, ly_do_legal_hold: reason }, pin);
     if (res && res.status === "ERROR") { notify(res.message, "#dc2626"); return; }
     if (res && res.status === "LOCAL_ONLY") {
       const r = window.DMS_STATE.records.find(x => String(x.rec_id) === String(recId));
-      if (r) r.legal_hold = enableHold ? "TRUE" : "FALSE";
+      if (r) { r.legal_hold = enableHold ? "TRUE" : "FALSE"; r.ly_do_legal_hold = reason; }
     } else {
       await window.dmsSyncFromServer(false);
     }
@@ -42133,11 +42200,11 @@ function jsonResponse(obj) {
     window.renderDmsRmsModule();
   };
 
-  // 13. Archive or Dispose Record (2FA)
+  // 13. Dispose Record (2FA) — exact Code.gs contract
   window.dmsOpenDisposeRecordModal = function(recId, targetState) {
     openModal(
-      targetState === "DISPOSED" ? "Duyệt Hủy Hồ sơ có Biên bản (2FA)" : "Chuyển Lưu kho Lịch sử (2FA)",
-      `<div class="dms-field"><label>${targetState === "DISPOSED" ? "Số Biên bản Hội đồng hủy & Lý do" : "Ghi chú chuyển lưu kho"}</label><textarea id="dpReason" class="dms-input" rows="2"></textarea></div>
+      "Duyệt Hủy Hồ sơ có Biên bản (2FA)",
+      `<div class="dms-field"><label>Số Biên bản Hội đồng hủy &amp; Lý do</label><textarea id="dpReason" class="dms-input" rows="2" placeholder="VD: BB-HUY-2026-01 — Hết thời hạn lưu theo quy định"></textarea></div>
        <div class="dms-field"><label>Mã PIN 2FA (5 số)</label><input id="dpPin" class="dms-input" type="password" inputmode="numeric" maxlength="6" /></div>`,
       `<button type="button" class="btn btn-outline" onclick="dmsCloseModal()">Hủy</button>
        <button type="button" class="btn btn-primary" onclick="dmsSubmitDisposeRecord('${esc(recId)}','${esc(targetState)}')">Xác nhận Ký 2FA</button>`
@@ -42147,17 +42214,17 @@ function jsonResponse(obj) {
   window.dmsSubmitDisposeRecord = async function(recId, targetState) {
     const reason = (document.getElementById("dpReason").value || "").trim();
     const pin = (document.getElementById("dpPin").value || "").trim();
-    if (!reason || !pin) { notify("Vui lòng nhập số biên bản/ghi chú và mã PIN 2FA.", "#dc2626"); return; }
-    const res = await callDmsApi("RMS_ARCHIVE_DISPOSE", { rec_id: recId, target_state: targetState, bien_ban_huy: reason }, pin);
+    if (!reason || !pin) { notify("Vui lòng nhập số biên bản hủy và mã PIN 2FA.", "#dc2626"); return; }
+    const res = await callDmsApi("RMS_ARCHIVE_DISPOSE", { target_type: "RMS", rec_id: recId, ma_bien_ban_huy: reason }, pin);
     if (res && res.status === "ERROR") { notify(res.message, "#dc2626"); return; }
     if (res && res.status === "LOCAL_ONLY") {
       const r = window.DMS_STATE.records.find(x => String(x.rec_id) === String(recId));
-      if (r) r.trang_thai = targetState;
+      if (r) r.trang_thai = "DISPOSED";
     } else {
       await window.dmsSyncFromServer(false);
     }
     dmsCloseModal();
-    notify("Đã hoàn tất chuyển trạng thái hồ sơ (giữ nguyên siêu dữ liệu truy vết).", "#059669");
+    notify("Đã hoàn tất duyệt hủy hồ sơ có biên bản (giữ nguyên siêu dữ liệu truy vết).", "#059669");
     window.renderDmsRmsModule();
   };
 
@@ -42170,7 +42237,6 @@ function jsonResponse(obj) {
         hydrateDmsFromTables(tables);
         window.renderDmsRmsModule();
       } else {
-        // Fallback: fetch all 10 DMS_* sheets directly via READ_TABLE in background
         setTimeout(() => { window.dmsSyncFromServer(false); }, 150);
       }
       return res;
@@ -42191,7 +42257,6 @@ function jsonResponse(obj) {
     wrapped.__ttaDmsWrapped = true;
     window.hydrateAllFromMasterDBTables = wrapped;
   }
-  // Auto-sync DMS tables on startup if MasterDB was already hydrated
   setTimeout(() => {
     if (window.DMS_STATE.docs.length === 0 && resolveDmsGasUrl()) {
       window.dmsSyncFromServer(false);
