@@ -41692,8 +41692,10 @@ function jsonResponse(obj) {
       window.DMS_STATE.selectedVerId = vid;
     } else {
       await window.dmsSyncFromServer(false);
-      if (res && res.doc_id) window.DMS_STATE.selectedDocId = String(res.doc_id);
-      if (res && res.ver_id) window.DMS_STATE.selectedVerId = String(res.ver_id);
+      const newDid = (res && res.doc && res.doc.doc_id) || (res && res.doc_id);
+      const newVid = (res && res.version && res.version.ver_id) || (res && res.ver_id);
+      if (newDid) window.DMS_STATE.selectedDocId = String(newDid);
+      if (newVid) window.DMS_STATE.selectedVerId = String(newVid);
     }
     dmsCloseModal();
     notify("Đã khởi tạo bản dự thảo " + code + " (v1.0).", "#059669");
@@ -41865,7 +41867,8 @@ function jsonResponse(obj) {
       window.DMS_STATE.selectedVerId = vid;
     } else {
       await window.dmsSyncFromServer(false);
-      if (res && res.draft_ver_id) window.DMS_STATE.selectedVerId = String(res.draft_ver_id);
+      const newDraftVid = (res && res.draftVersion && res.draftVersion.ver_id) || (res && res.draft_ver_id);
+      if (newDraftVid) window.DMS_STATE.selectedVerId = String(newDraftVid);
     }
     dmsCloseModal();
     notify("Đã tạo phiếu sửa đổi & bản dự thảo phiên bản mới.", "#059669");
@@ -41965,7 +41968,8 @@ function jsonResponse(obj) {
         <div class="dms-field"><label>Cơ quan ban hành / Nơi nhận</label><input id="vbOrg" class="dms-input" value="${esc(vb ? vb.co_quan_ban_hanh : "")}" placeholder="Sở Y tế Hà Nội / Ban Giám đốc..." /></div>
         <div class="dms-field"><label>Hạn xử lý</label><input id="vbDue" class="dms-input" type="date" value="${esc(vb ? String(vb.han_xu_ly || "").slice(0, 10) : "")}" /></div>
       </div>
-      <div class="dms-field"><label>Trích yếu nội dung</label><textarea id="vbTitle" class="dms-input" rows="2">${esc(vb ? vb.trich_yeu : "")}</textarea></div>`,
+      <div class="dms-field"><label>Trích yếu nội dung</label><textarea id="vbTitle" class="dms-input" rows="2">${esc(vb ? vb.trich_yeu : "")}</textarea></div>
+      <div class="dms-field"><label>Kết quả xử lý (bắt buộc khi chuyển Hoàn tất)</label><textarea id="vbResult" class="dms-input" rows="2" placeholder="Nhập tóm tắt kết quả xử lý / công văn phúc đáp...">${esc(vb ? (vb.ket_qua_xu_ly || "") : "")}</textarea></div>`,
       `<button type="button" class="btn btn-outline" onclick="dmsCloseModal()">Hủy</button>
        <button type="button" class="btn btn-primary" onclick="dmsSubmitDispatch('${esc(vbId || "")}')">Lưu Văn bản</button>`
     );
@@ -41988,6 +41992,7 @@ function jsonResponse(obj) {
       co_quan_ban_hanh: (document.getElementById("vbOrg").value || "").trim(),
       han_xu_ly: document.getElementById("vbDue").value,
       trich_yeu: trichYeu,
+      ket_qua_xu_ly: (document.getElementById("vbResult") ? document.getElementById("vbResult").value : "").trim(),
       ngay_ban_hanh: todayIso()
     };
     const res = await callDmsApi("VB_UPSERT_DISPATCH", payload);
