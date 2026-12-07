@@ -2943,6 +2943,88 @@
 
   
     /* === MODULE 10: DMS / VĂN BẢN / RMS UI STYLES === */
+    /* === V41.7 SPACE-OPTIMIZED OPERATIONAL UX (ALL MODULES EXCEPT DASHBOARD) === */
+    section.tab-pane:not(#tab-dashboard) .section-banner {
+      padding: 9px 15px !important;
+      margin-bottom: 8px !important;
+      border-radius: 11px !important;
+      min-height: 0 !important;
+      gap: 10px !important;
+    }
+    section.tab-pane:not(#tab-dashboard) .section-banner h2 {
+      font-size: 14.5px !important;
+      line-height: 1.25 !important;
+      margin: 0 !important;
+      letter-spacing: 0.01em;
+    }
+    section.tab-pane:not(#tab-dashboard) .section-banner .btn {
+      padding: 5px 10px !important;
+      font-size: 11.8px !important;
+      border-radius: 8px !important;
+      line-height: 1.25 !important;
+    }
+    .hdr-dept-select {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.96);
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 205px;
+      height: 30px;
+    }
+    section.tab-pane:not(#tab-dashboard) .equip-kpi-strip,
+    section.tab-pane:not(#tab-dashboard) .dms-kpi-strip,
+    section.tab-pane:not(#tab-dashboard) .lims-kpi-strip,
+    section.tab-pane:not(#tab-dashboard) .reagent-exec-kpi-strip {
+      gap: 8px !important;
+      margin-bottom: 8px !important;
+    }
+    section.tab-pane:not(#tab-dashboard) .equip-kpi-card,
+    section.tab-pane:not(#tab-dashboard) .dms-kpi-card,
+    section.tab-pane:not(#tab-dashboard) .lims-kpi-card,
+    section.tab-pane:not(#tab-dashboard) .reagent-exec-kpi-card {
+      padding: 7px 11px !important;
+      border-radius: 10px !important;
+      min-height: 0 !important;
+    }
+    section.tab-pane:not(#tab-dashboard) .ek-label,
+    section.tab-pane:not(#tab-dashboard) .dms-kpi-label,
+    section.tab-pane:not(#tab-dashboard) .lims-kpi-label {
+      font-size: 10px !important;
+      line-height: 1.2 !important;
+      margin-bottom: 1px !important;
+    }
+    section.tab-pane:not(#tab-dashboard) .ek-val,
+    section.tab-pane:not(#tab-dashboard) .dms-kpi-val,
+    section.tab-pane:not(#tab-dashboard) .lims-kpi-value {
+      font-size: 17px !important;
+      line-height: 1.15 !important;
+      margin-top: 1px !important;
+    }
+    section.tab-pane:not(#tab-dashboard) .ek-sub,
+    section.tab-pane:not(#tab-dashboard) .dms-kpi-sub,
+    section.tab-pane:not(#tab-dashboard) .lims-kpi-sub {
+      font-size: 10.5px !important;
+      line-height: 1.2 !important;
+      margin-top: 1px !important;
+    }
+    section.tab-pane:not(#tab-dashboard) .reagent-exec-kpi-card div[id^="invKpi"] {
+      font-size: 16.5px !important;
+      line-height: 1.15 !important;
+    }
+    section.tab-pane:not(#tab-dashboard) .reagent-exec-kpi-strip {
+      margin-bottom: 8px !important;
+    }
+    section.tab-pane:not(#tab-dashboard) .lims-kpi-num-tag {
+      display: none !important;
+    }
+    section.tab-pane:not(#tab-dashboard) > .card {
+      margin-bottom: 9px !important;
+    }
+
     /* === V41.4 UNIFIED TOP CONTEXT BAR === */
     .tta-top-context-shell { width: 100%; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 6px 18px; box-sizing: border-box; position: sticky; top: 0; z-index: 95; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
     .tta-top-context-shell .tta-breadcrumb-bar { margin: 0 !important; border: none !important; box-shadow: none !important; padding: 2px 0 !important; background: transparent !important; border-radius: 0 !important; }
@@ -2959,11 +3041,16 @@
     .dms-topbar-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
     .dms-scope-select { padding:7px 12px; border-radius:9px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-size:12.5px; font-weight:600; cursor:pointer; }
     .dms-kpi-strip { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; margin-bottom:12px; }
-    .dms-kpi-card { background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .dms-kpi-label { font-size:11.5px; font-weight:600; color:#64748b; }
-    .dms-kpi-val { font-size:22px; font-weight:800; color:#0f172a; line-height:1.1; margin-top:2px; }
-    .dms-kpi-sub { font-size:11px; color:#64748b; margin-top:2px; }
-    .dms-kpi-dot { width:9px; height:9px; border-radius:999px; flex-shrink:0; }
+    .dms-kpi-card { background:#ffffff; border:1px solid #e2e8f0; border-radius:13px; padding:12px 16px; display:flex; flex-direction:column; justify-content:center; gap:2px; box-shadow:0 2px 6px rgba(15,23,42,0.03); cursor:pointer; transition:all .15s; }
+    .dms-kpi-card:hover { border-color:#93c5fd; transform:translateY(-1px); box-shadow:0 6px 14px rgba(15,76,129,0.08); }
+    .dms-kpi-label { font-size:11px; font-weight:800; color:#475569; text-transform:uppercase; letter-spacing:0.03em; }
+    .dms-kpi-val { font-size:23px; font-weight:800; line-height:1.2; margin-top:2px; }
+    .dms-kpi-sub { font-size:11.5px; color:#64748b; margin-top:1px; }
+    .dms-pill-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:#ffffff; border:1px solid #e2e8f0; border-radius:13px; padding:9px 14px; margin-bottom:12px; box-shadow:0 2px 6px rgba(15,23,42,0.03); }
+    .dms-pill-group { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .dms-dept-pill { padding:6px 13px; border-radius:999px; border:1px solid #cbd5e1; background:#ffffff; color:#1e293b; font-size:12px; font-weight:700; cursor:pointer; transition:all .14s; white-space:nowrap; }
+    .dms-dept-pill:hover { border-color:#0f4c81; color:#0f4c81; background:#f8fafc; }
+    .dms-dept-pill.active { background:#0f4c81; color:#ffffff; border-color:#0f4c81; box-shadow:0 2px 8px rgba(15,76,129,0.22); }
     .dms-subnav { display:inline-flex; gap:4px; flex-wrap:wrap; background:#f1f5f9; padding:4px; border-radius:11px; margin-bottom:14px; border:1px solid #e2e8f0; }
     .dms-subnav-btn { padding:7px 13px; border-radius:8px; border:none; background:transparent; color:#475569; font-weight:600; font-size:12.5px; cursor:pointer; transition:all .15s; display:inline-flex; align-items:center; gap:6px; }
     .dms-subnav-btn:hover { color:#0f172a; background:rgba(255,255,255,0.65); }
@@ -3132,14 +3219,7 @@
           </span>
         </div>
         <div class="tta-bc-right">
-          <select id="ttaBcDeptChip" class="tta-bc-dept-select" onchange="setGlobalDept(this.value, null)" title="Lọc nhanh theo Bộ phận chuyên môn">
-            <option value="ALL">Toàn Khoa (5 Bộ phận)</option>
-            <option value="Di truyền &amp; SHPT">1. Di truyền &amp; SHPT</option>
-            <option value="Hóa sinh">2. Hóa sinh – Miễn dịch</option>
-            <option value="Huyết học">3. Huyết học – Đông máu</option>
-            <option value="Vi sinh">4. Vi sinh</option>
-            <option value="Giải phẫu bệnh">5. Giải phẫu bệnh</option>
-          </select>
+          
           <button type="button" class="tta-bc-action" onclick="pullAllFromCloudMasterDB(false)" title="Đồng bộ dữ liệu mới nhất từ MasterDB (31 bảng)">↻ Đồng bộ</button>
           <button type="button" class="tta-bc-action" onclick="openCommandPalette()" title="Tìm kiếm toàn cục & Điều hướng nhanh (Ctrl+K)">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -3626,9 +3706,17 @@
             <h2>QUẢN LÝ THIẾT BỊ &amp; BẢO TRÌ</h2>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="eqHeaderDeptSelect" class="hdr-dept-select" onchange="const f=document.getElementById('filterEquipLocation');if(f){f.value=this.value;f.dispatchEvent(new Event('change'));}" title="Lọc thiết bị theo bộ phận">
+              <option value="ALL">Bộ phận: Tất cả</option>
+              <option value="Di truyền &amp; SHPT">Di truyền &amp; SHPT</option>
+              <option value="Hóa sinh">Hóa sinh – Miễn dịch</option>
+              <option value="Huyết học">Huyết học – Đông máu</option>
+              <option value="Vi sinh">Vi sinh</option>
+              <option value="Giải phẫu bệnh">Giải phẫu bệnh</option>
+            </select>
             <button id="btnOpenMaintModal" class="btn btn-warning" onclick="openQuickMaintTicketModal('REPAIR_9STEP')">+ Báo hỏng / Bảo dưỡng</button>
             <button id="btnOpenEnvModal" class="btn btn-primary" onclick="openModal('modalEnv')">+ Ghi Nhiệt độ / Độ ẩm</button>
-            <button class="btn btn-success" onclick="openModal('modalTransfer')">+ Điều chuyển Máy</button>
+            
           </div>
         </div>
 
@@ -4238,8 +4326,16 @@
             <h2>QUẢN LÝ KHO HÓA CHẤT &amp; VẬT TƯ</h2>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <select id="invHeaderDeptSelect" class="hdr-dept-select" onchange="if(typeof setGlobalDept==='function'){setGlobalDept(this.value,null);}" title="Lọc kho hóa chất theo bộ phận">
+              <option value="ALL">Bộ phận: Tất cả</option>
+              <option value="Di truyền & SHPT">Di truyền &amp; SHPT</option>
+              <option value="Hóa sinh">Hóa sinh – Miễn dịch</option>
+              <option value="Huyết học">Huyết học – Đông máu</option>
+              <option value="Vi sinh">Vi sinh</option>
+              <option value="Giải phẫu bệnh">Giải phẫu bệnh</option>
+            </select>
             <button type="button" class="btn btn-outline btn-xs" style="background:#fff;color:#0f4c81;font-weight:700;" onclick="openAndScrollToReagentAuditTrail()">Nhật ký (<span id="invHeaderAuditCount">25</span>)</button>
-            <button type="button" class="btn btn-success btn-xs" style="font-weight:700;" onclick="pushSingleTableToMasterDB('Kho_HoaChat_Lot');pushSingleTableToMasterDB('LIMS_5B_NhatKy_KhauTru_Kho');">Đồng bộ CSDL</button>
+            
           </div>
         </div>
 
@@ -5308,10 +5404,17 @@
           <div>
             <h2>QUẢN LÝ NỘI KIỂM XÉT NGHIỆM (IQC)</h2>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-success" onclick="openModal('modalQualIqc')" title="Ghi nhận Nội kiểm Định tính (PCR / NST / Vi sinh / GPB)">+ Nội kiểm Định tính</button>
-            <button type="button" class="btn btn-warning" onclick="openModal('modalIqcTroubleshoot')" title="Phác đồ Xử lý Sự cố Vi phạm IQC (BM-08-01)">Xử lý Vi phạm IQC</button>
-            <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.4);" onclick="openPrintableIqcForm('BM_08_02_MONTHLY')" title="In Phiếu Nội kiểm &amp; Thống kê Tháng">In Thống kê Tháng</button>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <select id="qcHeaderDeptSelect" class="hdr-dept-select" onchange="if(typeof selectUnifiedIqcHub==='function'){const m={'ALL':'CHEM','Di truyền & SHPT':'SHPT_QUANT','Hóa sinh':'CHEM','Huyết học':'HEMA','Vi sinh':'QUAL_DEPT','Giải phẫu bệnh':'QUAL_DEPT'};selectUnifiedIqcHub(m[this.value]||'CHEM');}" title="Chuyển nhanh khu vực Nội kiểm theo bộ phận">
+              <option value="ALL">Bộ phận: Tất cả (IQC)</option>
+              <option value="Di truyền & SHPT">Di truyền &amp; SHPT</option>
+              <option value="Hóa sinh">Hóa sinh – Miễn dịch</option>
+              <option value="Huyết học">Huyết học – Đông máu</option>
+              <option value="Vi sinh">Vi sinh</option>
+              <option value="Giải phẫu bệnh">Giải phẫu bệnh</option>
+            </select>
+            <button type="button" class="btn btn-success" onclick="openModal('modalQualIqc')" title="Ghi nhận Nội kiểm Định tính">+ Nội kiểm Định tính</button>
+            <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.4);" onclick="openPrintableIqcForm('BM_08_02_MONTHLY')" title="In Thống kê Tháng">In Thống kê</button>
           </div>
         </div>
 
@@ -6432,11 +6535,17 @@
                 <h2>QUẢN LÝ NGOẠI KIỂM (EQA) &amp; SO SÁNH LIÊN PHÒNG</h2>
               </div>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:7px;">
-              <button type="button" class="btn" style="background:#ffffff;color:#4c1d95;font-weight:800;border:none;padding:6px 12px;" onclick="openModal('modalEqa')">+ Đợt Mới</button>
-              <button type="button" class="btn" style="background:#f59e0b;color:#fff;font-weight:800;border:none;padding:6px 12px;" onclick="openModal('modalEqaReceiveSample')">Giao nhận Mẫu</button>
-              <button type="button" class="btn" style="background:#10b981;color:#fff;font-weight:800;border:none;padding:6px 12px;" onclick="openPrintableEqaForm('BM_09_05_EVAL')">In Hồ sơ</button>
-              <button type="button" class="btn" style="background:rgba(255,255,255,0.18);color:#fff;font-weight:700;border:1px solid rgba(255,255,255,0.35);padding:6px 12px;" onclick="pushSingleTableToMasterDB('EQA_NgoaiKiem')">Đồng bộ CSDL</button>
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+              <select id="eqaHeaderDeptSelect" class="hdr-dept-select" onchange="if(typeof setGlobalDept==='function'){setGlobalDept(this.value,null);}" title="Lọc Ngoại kiểm theo bộ phận">
+                <option value="ALL">Bộ phận: Tất cả</option>
+                <option value="Di truyền & SHPT">Di truyền &amp; SHPT</option>
+                <option value="Hóa sinh">Hóa sinh – Miễn dịch</option>
+                <option value="Huyết học">Huyết học – Đông máu</option>
+                <option value="Vi sinh">Vi sinh</option>
+                <option value="Giải phẫu bệnh">Giải phẫu bệnh</option>
+              </select>
+              <button type="button" class="btn" style="background:#ffffff;color:#4c1d95;font-weight:800;border:none;" onclick="openModal('modalEqa')">+ Đợt Mới</button>
+              <button type="button" class="btn" style="background:rgba(255,255,255,0.18);color:#fff;font-weight:700;border:1px solid rgba(255,255,255,0.38);" onclick="openPrintableEqaForm('BM_09_05_EVAL')">In Hồ sơ</button>
             </div>
           </div>
         </div>
@@ -6631,8 +6740,7 @@
               <button type="button" class="btn" style="background:#fff;color:#0f4c81;font-weight:800;border:none;" onclick="openModal('modalImportLisData')">Nạp HIS/LIS</button>
               <button type="button" class="btn" style="background:#059669;color:#fff;font-weight:800;border:none;" onclick="openModal('modalCreateExtBatch')">+ Mẻ Tách chiết</button>
               <button type="button" class="btn" style="background:#0284c7;color:#fff;font-weight:800;border:none;" onclick="openModal('modalCreateNewPcrRun')">+ Mẻ Chạy PCR</button>
-              <button type="button" class="btn" style="background:#f59e0b;color:#fff;font-weight:800;border:none;" onclick="openPrintableLimsDossier('EXT')">In HS Tách chiết</button>
-              <button type="button" class="btn" style="background:#7c3aed;color:#fff;font-weight:800;border:none;" onclick="openPrintableLimsDossier('PCR')">In HS PCR</button>
+
             </div>
           </div>
         </div>
@@ -7197,15 +7305,22 @@
       <!-- TAB: QUẢN LÝ LƯU MẪU & BIOBANK 5 BỘ PHẬN (ISO 15189:2022)                 -->
       <!-- ========================================================================= -->
       <section id="tab-archive" class="tab-pane">
-        <div class="section-banner" style="background:linear-gradient(135deg,#0f172a 0%,#0f4c81 55%,#0d9488 100%);color:#fff;border:none;box-shadow:0 8px 20px rgba(15,76,129,0.22);">
+        <div class="section-banner" style="background:linear-gradient(135deg,#0f172a 0%,#0f4c81 55%,#0d9488 100%);color:#fff;border:none;box-shadow:0 6px 16px rgba(15,76,129,0.2);">
           <div>
             <h2>QUẢN LÝ LƯU MẪU &amp; BIOBANK TOÀN KHOA</h2>
           </div>
-          <div style="display:flex;gap:7px;flex-wrap:wrap;">
-            <button type="button" class="btn" style="background:#ffffff;color:#0f4c81;font-weight:800;border:none;" onclick="openCreateArchiveBoxModal()">+ Tạo Hộp / Khay Lưu</button>
-            <button type="button" class="btn" style="background:#0284c7;color:#fff;font-weight:800;border:none;" onclick="openImportLimsToArchiveModal()">📥 Nạp mẫu từ LIMS</button>
-            <button type="button" class="btn" style="background:#10b981;color:#fff;font-weight:800;border:none;" onclick="openAddManualArchiveSampleModal()">+ Thêm mẫu vào Hộp</button>
-            <button type="button" class="btn" style="background:rgba(255,255,255,0.18);color:#fff;font-weight:700;border:1px solid rgba(255,255,255,0.38);" onclick="printActiveArchiveBoxReport()">🖨 In Sơ đồ / Biên bản</button>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <select id="arcDeptSelect" class="hdr-dept-select" onchange="setArchiveDeptFilter(this.value)" title="Lọc theo Bộ phận chuyên môn">
+              <option value="ALL">Bộ phận: Tất cả 5 Bộ phận</option>
+              <option value="Di truyền & SHPT">Di truyền &amp; SHPT (Cryo 10×10)</option>
+              <option value="Hóa sinh">Hóa sinh – Miễn dịch</option>
+              <option value="Huyết học">Huyết học – Đông máu</option>
+              <option value="Vi sinh">Vi sinh</option>
+              <option value="Giải phẫu bệnh">Giải phẫu bệnh</option>
+            </select>
+            <button type="button" class="btn" style="background:#ffffff;color:#0f4c81;font-weight:800;border:none;" onclick="openCreateArchiveBoxModal()">+ Tạo Hộp</button>
+            <button type="button" class="btn" style="background:#0284c7;color:#fff;font-weight:800;border:none;" onclick="openImportLimsToArchiveModal()">Nạp từ LIMS</button>
+            <button type="button" class="btn" style="background:rgba(255,255,255,0.18);color:#fff;font-weight:700;border:1px solid rgba(255,255,255,0.38);" onclick="printActiveArchiveBoxReport()">In Sơ đồ</button>
           </div>
         </div>
 
@@ -7247,21 +7362,14 @@
           </div>
         </div>
 
-        <!-- DEPARTMENT FILTER + GLOBAL SAMPLE TRACEABILITY SEARCH BAR -->
-        <div class="card" style="padding:10px 14px;margin-bottom:12px;border:1.5px solid #cbd5e1;">
+        <!-- SLIM TRACEABILITY SEARCH BAR (Department Filter Moved to Header Dropdown) -->
+        <div class="card" style="padding:7px 12px;margin-bottom:8px;border:1px solid #cbd5e1;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-              <button type="button" id="arcDeptBtn-ALL" class="filter-chip active" onclick="setArchiveDeptFilter('ALL')">Tất cả 5 Bộ phận</button>
-              <button type="button" id="arcDeptBtn-SHPT" class="filter-chip" onclick="setArchiveDeptFilter('Di truyền & SHPT')">Di truyền &amp; SHPT (Cryo 10×10)</button>
-              <button type="button" id="arcDeptBtn-CHEM" class="filter-chip" onclick="setArchiveDeptFilter('Hóa sinh')">Hóa sinh - MD</button>
-              <button type="button" id="arcDeptBtn-HEMA" class="filter-chip" onclick="setArchiveDeptFilter('Huyết học')">Huyết học - ĐM</button>
-              <button type="button" id="arcDeptBtn-MICRO" class="filter-chip" onclick="setArchiveDeptFilter('Vi sinh')">Vi sinh</button>
-              <button type="button" id="arcDeptBtn-PATH" class="filter-chip" onclick="setArchiveDeptFilter('Giải phẫu bệnh')">Giải phẫu bệnh</button>
+            <div style="display:flex;gap:6px;align-items:center;flex:1;min-width:260px;">
+              <input id="archiveGlobalSearchInput" type="text" class="form-control" style="height:30px;font-size:12px;" placeholder="Truy xuất nhanh theo SID, Labcode, Mã lưu mẫu, Tên BN..." oninput="renderArchiveGlobalSearchResults()">
+              <button type="button" class="btn btn-outline btn-xs" style="height:30px;white-space:nowrap;" onclick="clearArchiveGlobalSearch()">Xóa lọc</button>
             </div>
-            <div style="display:flex;gap:6px;align-items:center;flex:1;min-width:250px;max-width:420px;">
-              <input id="archiveGlobalSearchInput" type="text" class="form-control" style="height:31px;font-size:12px;" placeholder="Truy xuất nhanh theo SID, Labcode, Mã lưu mẫu, Tên BN..." oninput="renderArchiveGlobalSearchResults()">
-              <button type="button" class="btn btn-outline btn-xs" style="height:31px;white-space:nowrap;" onclick="clearArchiveGlobalSearch()">Xóa lọc</button>
-            </div>
+            <button type="button" class="btn btn-success btn-xs" style="height:30px;font-weight:700;white-space:nowrap;" onclick="openAddManualArchiveSampleModal()">+ Thêm mẫu thủ công</button>
           </div>
           <div id="archiveGlobalSearchResults" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1;"></div>
         </div>
@@ -7311,12 +7419,17 @@
           <div>
             <h2>QUẢN LÝ NHÂN SỰ, NĂNG LỰC &amp; CAPA</h2>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <select id="hrHeaderDeptSelect" class="hdr-dept-select" onchange="const f=document.getElementById('hrDeptFilter');if(f){f.value=this.value;f.dispatchEvent(new Event('change'));}else if(typeof renderHrStaffTable==='function'){renderHrStaffTable();}" title="Lọc nhân sự theo bộ phận">
+              <option value="ALL">Bộ phận: Tất cả</option>
+              <option value="Di truyền &amp; SHPT">Di truyền &amp; SHPT</option>
+              <option value="Hóa sinh">Hóa sinh – Miễn dịch</option>
+              <option value="Huyết học">Huyết học – Đông máu</option>
+              <option value="Vi sinh">Vi sinh</option>
+              <option value="Giải phẫu bệnh">Giải phẫu bệnh</option>
+            </select>
             <button type="button" class="btn btn-primary" onclick="openEditHrStaffModal(null)">+ Nhân sự</button>
-            <button type="button" class="btn btn-success" onclick="openModal('modalAddTraining')">+ Đào tạo CME</button>
-            <button type="button" class="btn btn-warning" onclick="openModal('modalAddCompetency')">+ ĐGNL &amp; Ủy quyền</button>
             <button type="button" id="btnOpenCapaModal" class="btn btn-danger" onclick="openModal('modalCapa')">+ NC / CAPA</button>
-            <button type="button" class="btn btn-outline" style="background:#fff;color:#0f4c81;font-weight:700;" onclick="pushSingleTableToMasterDB('NS_HoSoNhanSu');pushSingleTableToMasterDB('NS_UyQuyen_DGNL');">Đồng bộ CSDL</button>
           </div>
         </div>
 
@@ -7627,34 +7740,32 @@
       <!-- PHÂN HỆ 7B: QUẢN LÝ TÀI LIỆU, VĂN BẢN & HỒ SƠ (DMS / RMS)                -->
       <!-- ========================================================================= -->
       <section id="tab-dms_rms" class="tab-pane">
-        <!-- Unified Gradient Module Header (Synced with Sample Archive & System UX) -->
-        <div class="section-banner" style="background:linear-gradient(135deg,#0f172a 0%,#0f4c81 55%,#0d9488 100%);color:#fff;border:none;box-shadow:0 8px 20px rgba(15,76,129,0.22);margin-bottom:12px;">
+        <!-- Streamlined Gradient Header: Dept Dropdown + Single Contextual Primary Action -->
+        <div class="section-banner" style="background:linear-gradient(135deg,#0f172a 0%,#0f4c81 55%,#0d9488 100%);color:#fff;border:none;box-shadow:0 6px 16px rgba(15,76,129,0.2);">
           <div>
-            <h2 style="margin:0 0 3px;color:#ffffff;">QUẢN LÝ TÀI LIỆU, VĂN BẢN &amp; HỒ SƠ</h2>
-            <div style="font-size:12px;color:rgba(255,255,255,0.86);">Bệnh viện Nhi Hà Nội • Khoa Xét nghiệm &amp; 5 Bộ phận Chuyên môn • Chuẩn ISO 15189:2022 &amp; QĐ 2429/QĐ-BYT</div>
+            <h2 style="margin:0;color:#ffffff;">QUẢN LÝ TÀI LIỆU, VĂN BẢN &amp; HỒ SƠ</h2>
           </div>
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-            <select id="dmsDeptScopeSelect" class="dms-scope-select" style="background:rgba(255,255,255,0.96);color:#0f172a;border:none;font-weight:700;" onchange="dmsSetDeptFilter(this.value)" title="Lọc theo tầng đơn vị">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <select id="dmsDeptScopeSelect" class="hdr-dept-select" onchange="dmsSetDeptFilter(this.value)" title="Lọc theo tầng &amp; bộ phận">
               <option value="ALL">Phạm vi: Tất cả 3 tầng</option>
               <option value="BVNHN">Tầng 1: Bệnh viện Nhi Hà Nội</option>
               <option value="KXN">Tầng 2: Khoa Xét nghiệm (Chung)</option>
-              <option value="SHPT">Tầng 3: Đơn nguyên Di truyền &amp; SHPT</option>
+              <option value="SHPT">Tầng 3: Di truyền &amp; SHPT</option>
               <option value="HSMD">Tầng 3: Hóa sinh – Miễn dịch</option>
               <option value="HHDM">Tầng 3: Huyết học – Đông máu</option>
               <option value="VS">Tầng 3: Vi sinh</option>
               <option value="GPB">Tầng 3: Giải phẫu bệnh</option>
             </select>
-            <button type="button" class="btn" style="background:rgba(255,255,255,0.16);color:#ffffff;border:1px solid rgba(255,255,255,0.36);font-weight:700;font-size:12.5px;padding:7px 11px;" onclick="dmsSyncFromServer(true)">↻ Đồng bộ CSDL</button>
-            <button type="button" id="dmsPrimaryCtaBtn" class="btn" style="background:#ffffff;color:#0f4c81;border:none;font-weight:800;font-size:12.5px;padding:7px 13px;" onclick="dmsRunContextualCta()">+ Tạo Tài liệu</button>
+            <button type="button" id="dmsPrimaryCtaBtn" class="btn" style="background:#ffffff;color:#0f4c81;font-weight:800;border:none;" onclick="dmsRunContextualCta()">+ Tạo Tài liệu</button>
           </div>
         </div>
 
-        <!-- 4 Slim KPI Cards -->
+        <!-- 4 Compact KPI Cards -->
         <div id="dmsKpiGrid" class="dms-kpi-strip"></div>
 
-        <!-- 4 Focused Sub-Tabs (Audit Evidence Pack Removed) -->
-        <div id="dmsSubNavBar" class="dms-subnav">
-          <button type="button" class="dms-subnav-btn active" data-dms-sub="docs" onclick="switchDmsSubTab('docs')">9.1 Tài liệu &amp; Luồng Phê duyệt</button>
+        <!-- Slim 4-Tab Segmented Switcher -->
+        <div id="dmsSubNavBar" class="dms-subnav" style="margin-bottom:9px;">
+          <button type="button" class="dms-subnav-btn active" data-dms-sub="docs" onclick="switchDmsSubTab('docs')">9.1 Tài liệu &amp; Phê duyệt</button>
           <button type="button" class="dms-subnav-btn" data-dms-sub="dispatch" onclick="switchDmsSubTab('dispatch')">9.2 Văn bản Đến / Đi</button>
           <button type="button" class="dms-subnav-btn" data-dms-sub="records" onclick="switchDmsSubTab('records')">9.3 Hồ sơ Điện tử &amp; Giấy</button>
           <button type="button" class="dms-subnav-btn" data-dms-sub="ack" onclick="switchDmsSubTab('ack')">9.4 Đọc hiểu &amp; Truy vết</button>
@@ -7993,9 +8104,7 @@ function doPost(e) {
             <h2>BẢO MẬT RBAC, CHỮ KÝ SỐ &amp; TRIỂN KHAI</h2>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-success" onclick="openModal('modalLoginPortal')">Mở Cổng Đăng nhập &amp; Xác thực 2FA</button>
-            <button class="btn btn-warning" onclick="openModal('modalPinVerify')">Thử nghiệm Ký số Điện tử (Mã PIN)</button>
-            <button class="btn btn-primary" onclick="toggleMobileDesktopMode()">Chuyển đổi Giao diện Mobile / Desktop</button>
+            <button class="btn btn-success" onclick="openModal('modalLoginPortal')">Mở Cổng Đăng nhập 2FA</button>
           </div>
         </div>
 
@@ -39951,6 +40060,8 @@ function jsonResponse(obj) {
 
   window.setArchiveDeptFilter = function(dept) {
     ACTIVE_ARC_DEPT = dept;
+    const sel = document.getElementById("arcDeptSelect");
+    if (sel && sel.value !== dept) sel.value = dept || "ALL";
     const map = { "ALL": "ALL", "Di truyền & SHPT": "SHPT", "Hóa sinh": "CHEM", "Huyết học": "HEMA", "Vi sinh": "MICRO", "Giải phẫu bệnh": "PATH" };
     Object.values(map).forEach(k => {
       const btn = document.getElementById("arcDeptBtn-" + k);
@@ -40848,10 +40959,11 @@ function jsonResponse(obj) {
       if (sb) sb.classList.toggle("active-sub", k === target);
     });
 
+
     const cta = document.getElementById("dmsPrimaryCtaBtn");
     if (cta) {
       if (target === "dispatch") cta.textContent = "+ Tiếp nhận Văn bản";
-      else if (target === "records") cta.textContent = "+ Lưu Hồ sơ Mới";
+      else if (target === "records") cta.textContent = "+ Lưu Hồ sơ";
       else cta.textContent = "+ Tạo Tài liệu";
     }
     window.renderDmsRmsModule();
@@ -40905,18 +41017,15 @@ function jsonResponse(obj) {
     const holdRecs = recs.filter(r => String(r.legal_hold || "").toUpperCase() === "TRUE").length;
 
     wrap.innerHTML = [
-      { label: "Tài liệu Hiệu lực", val: effDocs + "/" + docs.length, sub: "Chuẩn 6 cấp ISO 15189", color: "#16a34a" },
-      { label: "Đang trong Luồng duyệt", val: inFlowVers, sub: "Dự thảo • Soát xét • Đã duyệt", color: "#0f4c81" },
-      { label: "Văn bản Đang xử lý", val: openVb, sub: "Đến / Đi / Nội bộ", color: "#d97706" },
-      { label: "Hồ sơ Cảnh báo / Khóa", val: warnRecs + " / " + holdRecs, sub: "Sắp hết hạn (≤90N) • Legal Hold", color: "#dc2626" }
+      { label: "Tài liệu hiệu lực", val: effDocs + "/" + docs.length + " Tài liệu", sub: "Chuẩn 6 cấp ISO 15189", color: "#059669", tab: "docs" },
+      { label: "Đang trong luồng duyệt", val: inFlowVers + " Phiên bản", sub: "Dự thảo • Soát xét • Đã duyệt", color: "#0f4c81", tab: "docs" },
+      { label: "Văn bản đang xử lý", val: openVb + " Văn bản", sub: "Đến / Đi / Chỉ đạo nội bộ", color: "#d97706", tab: "dispatch" },
+      { label: "Hồ sơ cảnh báo / khóa", val: warnRecs + " / " + holdRecs + " Hồ sơ", sub: "Sắp hết hạn (≤90N) • Legal Hold", color: "#dc2626", tab: "records" }
     ].map(c => `
-      <div class="dms-kpi-card">
-        <div>
-          <div class="dms-kpi-label">${esc(c.label)}</div>
-          <div class="dms-kpi-val">${esc(c.val)}</div>
-          <div class="dms-kpi-sub">${esc(c.sub)}</div>
-        </div>
-        <span class="dms-kpi-dot" style="background:${c.color};"></span>
+      <div class="dms-kpi-card" onclick="switchDmsSubTab('${c.tab}')">
+        <div class="dms-kpi-label">${esc(c.label)}</div>
+        <div class="dms-kpi-val" style="color:${c.color};">${esc(c.val)}</div>
+        <div class="dms-kpi-sub">${esc(c.sub)}</div>
       </div>
     `).join("");
 
