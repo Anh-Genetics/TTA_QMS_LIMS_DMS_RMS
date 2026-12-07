@@ -3018,6 +3018,14 @@
     section.tab-pane:not(#tab-dashboard) .reagent-exec-kpi-strip {
       margin-bottom: 8px !important;
     }
+    section.tab-pane:not(#tab-dashboard) .lims-kpi-top {
+      display: none !important;
+    }
+    section.tab-pane:not(#tab-dashboard) .lims-kpi-card {
+      border-top-width: 3px !important;
+      padding: 7px 11px !important;
+      gap: 1px !important;
+    }
     section.tab-pane:not(#tab-dashboard) .lims-kpi-num-tag {
       display: none !important;
     }
@@ -6819,8 +6827,7 @@
               <button type="button" class="btn btn-outline" data-lims-sub="catalog" onclick="switchLimsSubTab('catalog')">4. Danh mục &amp; Định mức</button>
               <button type="button" class="btn btn-outline" data-lims-sub="approval" onclick="switchLimsSubTab('approval')">5. Ký duyệt &amp; Khấu trừ</button>
             </div>
-            <div style="font-size:11.5px;color:#475569;font-weight:700;">CSDL: <a href="https://docs.google.com/spreadsheets/d/1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k/edit" target="_blank" style="color:#0284c7;text-decoration:underline;" rel="noopener noreferrer">LIS_Data</a> • <a href="https://docs.google.com/spreadsheets/d/1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k/edit" target="_blank" style="color:#059669;text-decoration:underline;" rel="noopener noreferrer">MasterDB</a>
-            </div>
+            
           </div>
         </div>
 
@@ -6834,21 +6841,20 @@
                 <div class="card-title">1. DANH SÁCH CHỈ ĐỊNH XÉT NGHIỆM TỪ HIS/LIS</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-                <select id="limsLisViewModeSelect" class="form-control" style="width:auto;min-width:155px;font-weight:700;border-color:#0284c7;color:#0f4c81;background:#f0f9ff;" onchange="renderLimsLisOrdersTable()">
+                <select id="limsLisViewModeSelect" class="form-control" style="width:auto;max-width:150px;height:30px;font-size:12px;font-weight:700;border-color:#0284c7;color:#0f4c81;background:#f0f9ff;" onchange="renderLimsLisOrdersTable()">
                   <option value="FULL_21">Đầy đủ 21 cột LIS</option>
                   <option value="COMPACT">Thu gọn điều phối</option>
                 </select>
-                <select id="limsLisStatusFilter" class="form-control" style="width:auto;min-width:140px;" onchange="renderLimsLisOrdersTable()">
+                <select id="limsLisStatusFilter" class="form-control" style="width:auto;max-width:155px;height:30px;font-size:12px;" onchange="renderLimsLisOrdersTable()">
                   <option value="ALL">Tất cả trạng thái</option>
                   <option value="Chờ tách chiết">Chờ tách chiết</option>
                   <option value="Đã tách chiết">Đã tách chiết</option>
                   <option value="Đã chạy PCR">Đã chạy PCR</option>
                   <option value="Đã duyệt KQ">Đã duyệt KQ</option>
                 </select>
-                <select id="limsLisQtxnFilter" class="form-control" style="width:auto;min-width:145px;" onchange="renderLimsLisOrdersTable()"><option value="ALL">Tất cả (Tải từ MasterDB)</option></select>
-                <input id="limsLisSearchInput" type="text" class="form-control" style="width:175px;" placeholder="Tìm SID, Họ tên, Khoa..." oninput="renderLimsLisOrdersTable()">
-                <button type="button" class="btn btn-primary" onclick="openModal('modalImportLisData')">+ Nạp LIS</button>
-                <button type="button" class="btn btn-outline" style="border-color:#059669;color:#047857;font-weight:700;" onclick="exportCurrentLisDataToExcelCsv()">Xuất CSV</button>
+                <select id="limsLisQtxnFilter" class="form-control" style="width:auto;max-width:210px;height:30px;font-size:12px;" onchange="renderLimsLisOrdersTable()"><option value="ALL">Tất cả quy trình XN</option></select>
+                <input id="limsLisSearchInput" type="text" class="form-control" style="width:175px;height:30px;font-size:12px;" placeholder="Tìm SID, Họ tên, Khoa..." oninput="renderLimsLisOrdersTable()">
+                <button type="button" class="btn btn-outline" style="height:30px;padding:0 10px;font-size:12px;border-color:#059669;color:#047857;font-weight:700;" onclick="exportCurrentLisDataToExcelCsv()">Xuất CSV</button>
               </div>
             </div>
 
@@ -6856,10 +6862,7 @@
             <details class="ux-guide-drawer">
               <summary>
                 <span><strong>Quy tắc nạp &amp; đối soát 21 cột LIS</strong></span>
-                <span style="display:inline-flex;gap:6px;" onclick="event.stopPropagation()">
-                  <button type="button" class="btn btn-outline btn-xs" style="background:#fff;border-color:#0284c7;color:#0369a1;" onclick="quickLoadAttachedNhnExcelIntoModal(false)">Nạp File Mẫu</button>
-                  <button type="button" class="btn btn-outline btn-xs" style="background:#fff;border-color:#059669;color:#047857;" onclick="quickLoadAttachedNhnExcelIntoModal(true)">Test Ghi đè LIS</button>
-                </span>
+
               </summary>
               <div class="ux-guide-drawer-body">
                 <div><strong>1. Chỉ nạp phần Chỉ định Xét nghiệm:</strong> Tự động lọc bỏ dòng tiêu đề báo cáo (Dòng 1–4) và dòng trống/chữ ký cuối bảng (<code>NGƯỜI LẬP BIỂU</code>, <code>TRƯỞNG KHOA XÉT NGHIỆM</code>), chỉ trích xuất các dòng chỉ định hợp lệ với đủ <strong>21 cột chuẩn LIS</strong>.</div>
@@ -32268,14 +32271,12 @@ function jsonResponse(obj) {
       <div style="flex:1;min-width:280px;">
         <div style="font-size:13.5px;font-weight:900;letter-spacing:0.01em;">${deptLabel}</div>
         <div style="font-size:11.5px;opacity:0.92;margin-top:2px;">${subDesc}</div>
-        <div class="iqc-analyzer-pill-bar">
-          <span style="font-size:11px;font-weight:800;opacity:0.9;margin-right:4px;">Chọn nhanh máy:</span>
-          <button type="button" class="iqc-analyzer-pill ${curTblFilter === 'ALL' ? 'active' : ''}" onclick="selectQuickRoutineAnalyzerPill('ALL')">Tất cả ${allowedAnalyzers.length} Máy ${isHema ? 'Huyết học' : 'Hóa sinh'}
-          </button>
-          ${allowedAnalyzers.map(a => `
-            <button type="button" class="iqc-analyzer-pill ${(curEquip === a.code && curTblFilter !== 'ALL') ? 'active' : ''}" onclick="selectQuickRoutineAnalyzerPill('${a.code}')">${a.code}
-            </button>
-          `).join("")}
+        <div class="iqc-analyzer-pill-bar" style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+          <span style="font-size:11.5px;font-weight:800;opacity:0.92;">Chọn nhanh máy:</span>
+          <select class="hdr-dept-select" style="min-width:210px;max-width:280px;" onchange="selectQuickRoutineAnalyzerPill(this.value)">
+            <option value="ALL" ${curTblFilter === 'ALL' ? 'selected' : ''}>Tất cả ${allowedAnalyzers.length} Máy ${isHema ? 'Huyết học' : 'Hóa sinh'}</option>
+            ${allowedAnalyzers.map(a => `<option value="${a.code}" ${(curEquip === a.code && curTblFilter !== 'ALL') ? 'selected' : ''}>${a.code}${a.name ? ' — ' + a.name : ''}</option>`).join("")}
+          </select>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
@@ -32780,7 +32781,7 @@ function jsonResponse(obj) {
     const grpSel = document.createElement("select");
     grpSel.id = "limsLisAssayGroupFilter";
     grpSel.className = "form-control";
-    grpSel.style.cssText = "width:auto;min-width:175px;font-weight:700;";
+    grpSel.style.cssText = "width:auto;max-width:175px;height:30px;font-size:12px;font-weight:700;";
     grpSel.innerHTML = `
       <option value="ALL">Tất cả 17 Quy trình SHPT</option>
       <option value="SEEGENE">Seegene Đa tác nhân (9 Panel)</option>
@@ -32789,16 +32790,7 @@ function jsonResponse(obj) {
     `;
     grpSel.onchange = function() { if (typeof renderLimsLisOrdersTable === "function") renderLimsLisOrdersTable(); };
 
-    const searchInp = document.createElement("input");
-    searchInp.id = "limsLisSearchInput";
-    searchInp.type = "text";
-    searchInp.className = "form-control";
-    searchInp.style.cssText = "width:185px;font-size:12px;";
-    searchInp.placeholder = "Tìm SID, tên bệnh nhi...";
-    searchInp.oninput = function() { if (typeof renderLimsLisOrdersTable === "function") renderLimsLisOrdersTable(); };
-
     parent.insertBefore(grpSel, statusSel);
-    parent.insertBefore(searchInp, statusSel.nextSibling);
   }
 
   if (typeof renderLimsLisOrdersTable === "function") {
