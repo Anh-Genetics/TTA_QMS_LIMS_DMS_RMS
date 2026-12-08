@@ -7794,7 +7794,7 @@
                   <button type="button" class="btn btn-outline btn-xs" onclick="openEditHrStaffModal(SELECTED_HR_EMP === 'ALL' ? 'NHIHN000674' : SELECTED_HR_EMP)">Sửa hồ sơ</button>
                   <button type="button" class="btn btn-primary btn-xs" onclick="openPrintableHrStaffDossierModal(SELECTED_HR_EMP === 'ALL' ? 'NHIHN000674' : SELECTED_HR_EMP, 'COMPETENCY_CERT')">QĐ Ủy quyền</button>
                   <button type="button" class="btn btn-success btn-xs" onclick="openPrintableHrStaffDossierModal(SELECTED_HR_EMP === 'ALL' ? 'NHIHN000674' : SELECTED_HR_EMP, 'FULL_DOSSIER')">In hồ sơ</button>
-                  <button type="button" class="btn btn-primary btn-xs" style="background:#7c3aed;border-color:#7c3aed;" onclick="openNafostedCvModal(SELECTED_HR_EMP === 'ALL' ? 'NHIHN000674' : SELECTED_HR_EMP)">Lý lịch KH (NAFOSTED)</button>
+                  <button type="button" class="btn btn-primary btn-xs" style="background:#7c3aed;border-color:#7c3aed;" onclick="openNafostedCvModal(SELECTED_HR_EMP === 'ALL' ? 'NHIHN000674' : SELECTED_HR_EMP)">Lý lịch khoa học</button>
                 </div>
               </div>
 
@@ -27741,7 +27741,7 @@
                 <button type="button" class="btn btn-primary btn-xs" onclick="selectHrStaff('${s.maNV}', true)" title="Xem Biểu đồ Ra-đa Năng lực">Ra-đa</button>
                 <button type="button" class="btn btn-outline btn-xs" onclick="openEditHrStaffModal('${s.maNV}')" title="Sửa thông tin nhân sự">Sửa</button>
                 <button type="button" class="btn btn-success btn-xs" onclick="openPrintableHrStaffDossierModal('${s.maNV}', 'FULL_DOSSIER')" title="In Hồ sơ nhân sự ISO 15189">In</button>
-                <button type="button" class="btn btn-primary btn-xs" style="background:#7c3aed;border-color:#7c3aed;" onclick="openNafostedCvModal('${s.maNV}')" title="Lý lịch Khoa học chuẩn NAFOSTED">LLKH</button>
+                <button type="button" class="btn btn-primary btn-xs" style="background:#7c3aed;border-color:#7c3aed;" onclick="openNafostedCvModal('${s.maNV}')" title="Lý lịch Khoa học">LLKH</button>
                 <button type="button" class="btn btn-outline btn-xs" style="color:#dc2626;border-color:#fca5a5;" onclick="deleteHrStaffRecord('${s.maNV}')" title="Xóa nhân sự">Xóa</button>
               </div>
             </td>
@@ -44385,16 +44385,16 @@ window.switchLimsStatsView = function(mode) {
 <div id="modalNafostedCv" class="modal-backdrop">
   <div class="modal-box" style="max-width:860px;width:96%;">
     <div class="modal-header" style="background:linear-gradient(90deg,#3b0764,#6d28d9);">
-      <h3 id="nafostedCvModalTitle">LÝ LỊCH KHOA HỌC (MẪU CHUẨN NAFOSTED)</h3>
+      <h3 id="nafostedCvModalTitle">LÝ LỊCH KHOA HỌC</h3>
       <button type="button" class="btn btn-xs btn-danger" onclick="closeModal('modalNafostedCv')">×</button>
     </div>
     <div class="modal-body" style="max-height:76vh;overflow-y:auto;">
       <input type="hidden" id="nafCvEmpId">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:8px 12px;margin-bottom:10px;">
         <div style="font-size:12px;color:#4c1d95;">
-          <strong>Mẫu chuẩn Quỹ Phát triển KH&amp;CN Quốc gia (NAFOSTED):</strong> Dữ liệu cơ bản tự động liên kết từ Hồ sơ Nhân sự; bạn có thể bổ sung chi tiết và bấm <strong>Xem &amp; In A4</strong>.
+          <strong>Biểu mẫu Lý lịch Khoa học chuẩn:</strong> Dữ liệu cơ bản tự động liên kết từ Hồ sơ Nhân sự; bạn có thể bổ sung chi tiết và bấm <strong>Xem &amp; In A4</strong>.
         </div>
-        <button type="button" class="btn btn-primary btn-xs" style="background:#6d28d9;border-color:#6d28d9;" onclick="saveAndPrintNafostedCv(true)">Xem &amp; In A4 Chuẩn NAFOSTED</button>
+        <button type="button" class="btn btn-primary btn-xs" style="background:#6d28d9;border-color:#6d28d9;" onclick="saveAndPrintNafostedCv(true)">Xem &amp; In A4</button>
       </div>
 
       <div style="font-size:12px;font-weight:800;color:#4c1d95;margin:6px 0;">I. THÔNG TIN CHUNG</div>
@@ -44431,7 +44431,7 @@ window.switchLimsStatsView = function(mode) {
     <div class="modal-footer">
       <button type="button" class="btn btn-outline" onclick="closeModal('modalNafostedCv')">Đóng</button>
       <button type="button" class="btn btn-success" onclick="saveAndPrintNafostedCv(false)">Lưu Lý lịch KH</button>
-      <button type="button" class="btn btn-primary" style="background:#6d28d9;border-color:#6d28d9;" onclick="saveAndPrintNafostedCv(true)">Lưu &amp; In A4 (NAFOSTED)</button>
+      <button type="button" class="btn btn-primary" style="background:#6d28d9;border-color:#6d28d9;" onclick="saveAndPrintNafostedCv(true)">Lưu &amp; In A4</button>
     </div>
   </div>
 </div>
@@ -44470,7 +44470,7 @@ window.switchLimsStatsView = function(mode) {
   window.populateStaffDropdownV42 = function(selectId, preferCurrentUser = true) {
     const sel = document.getElementById(selectId);
     if (!sel) return;
-    const staffList = (typeof HR_STAFF !== "undefined" && Array.isArray(HR_STAFF)) ? HR_STAFF : [];
+    const staffList = (typeof STAFF_LIST !== "undefined" && Array.isArray(STAFF_LIST) && STAFF_LIST.length) ? STAFF_LIST : ((typeof HR_STAFF !== "undefined" && Array.isArray(HR_STAFF)) ? HR_STAFF : []);
     const curId = String((window.CURRENT_USER_OBJ && window.CURRENT_USER_OBJ.maNV) || window.CURRENT_USER_ID || document.getElementById("currentUserSelect")?.value || "").trim();
     const curName = String((window.CURRENT_USER_OBJ && window.CURRENT_USER_OBJ.name) || "").trim();
     const opts = [];
@@ -45153,12 +45153,14 @@ window.switchLimsStatsView = function(mode) {
   }
 
   window.openNafostedCvModal = function(empId) {
-    const st = (typeof HR_STAFF !== "undefined" ? HR_STAFF : []).find(s => s.maNV === empId) || (HR_STAFF && HR_STAFF[0]);
+    const _list = (typeof STAFF_LIST !== "undefined" && Array.isArray(STAFF_LIST) && STAFF_LIST.length) ? STAFF_LIST : ((typeof HR_STAFF !== "undefined" && Array.isArray(HR_STAFF)) ? HR_STAFF : []);
+    const _id = (empId && empId !== "ALL") ? empId : "NHIHN000674";
+    const st = _list.find(s => s.maNV === _id) || _list[0];
     if (!st) return;
     const store = loadNafStore();
     const saved = store[st.maNV] || {};
     document.getElementById("nafCvEmpId").value = st.maNV;
-    document.getElementById("nafostedCvModalTitle").textContent = `LÝ LỊCH KHOA HỌC CHUẨN NAFOSTED — ${st.fullName} (${st.maNV})`;
+    document.getElementById("nafostedCvModalTitle").textContent = `LÝ LỊCH KHOA HỌC — ${st.fullName} (${st.maNV})`;
     document.getElementById("nafFullName").value = saved.fullName || st.fullName || "";
     document.getElementById("nafDobGender").value = saved.dobGender || `${st.dob || ""}`;
     document.getElementById("nafDegree").value = saved.degree || (String(st.fullName||"").startsWith("ThS.") ? "Thạc sĩ" : (String(st.fullName||"").startsWith("TS.") ? "Tiến sĩ" : (String(st.fullName||"").startsWith("BS.") ? "Bác sĩ" : "Cử nhân / Kỹ thuật viên")));
@@ -45196,7 +45198,7 @@ window.switchLimsStatsView = function(mode) {
     const store = loadNafStore();
     store[empId] = data;
     saveNafStore(store);
-    showToast(`Đã lưu Lý lịch Khoa học NAFOSTED cho <strong>${data.fullName}</strong>!`, "#059669");
+    showToast(`Đã lưu Lý lịch Khoa học cho <strong>${data.fullName}</strong>!`, "#059669");
     if (!doPrint) return;
 
     const parsePipeTable = (txt, cols) => {
@@ -45223,7 +45225,7 @@ window.switchLimsStatsView = function(mode) {
           <div style="text-align:center;font-size:11.5px;"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br><span style="text-decoration:underline;">Độc lập - Tự do - Hạnh phúc</span></div>
         </div>
         <h2 style="text-align:center;font-size:17px;font-weight:800;color:#1e1b4b;margin:8px 0 2px 0;">LÝ LỊCH KHOA HỌC</h2>
-        <div style="text-align:center;font-size:11px;color:#475569;margin-bottom:12px;">(Tham chiếu Mẫu chuẩn Quỹ Phát triển Khoa học và Công nghệ Quốc gia — NAFOSTED)</div>
+        <div style="text-align:center;font-size:11px;color:#475569;margin-bottom:12px;">(Dùng cho công tác nghiên cứu khoa học, đào tạo &amp; hồ sơ nhân sự chuyên môn)</div>
 
         <div style="font-weight:800;color:#1e1b4b;margin-bottom:5px;">I. THÔNG TIN CHUNG</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:10px;">
