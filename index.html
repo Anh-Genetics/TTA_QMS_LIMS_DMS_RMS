@@ -4157,6 +4157,71 @@
 
         <!-- SUB-VIEW 5: COMMERCIAL EQUIPMENT ANALYTICS, MPE EVALUATION & AUDIT REPORT -->
         <div id="eqSubView-report" style="display:none;">
+          <!-- 5.0 TRUNG TÂM BÁO CÁO THỐNG KÊ & QUẢN LÝ KỸ THUẬT THIẾT BỊ -->
+          <div class="card" style="margin-bottom:14px;border-top:4px solid #0f4c81;background:linear-gradient(180deg,#f0f9ff 0%,#ffffff 120px);">
+            <div class="card-header" style="margin-bottom:10px;">
+              <div>
+                <div class="card-title">TRUNG TÂM XUẤT BÁO CÁO THỐNG KÊ &amp; QUẢN LÝ KỸ THUẬT THIẾT BỊ</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <select id="eqRepDeptSelect" class="form-control" style="height:30px;font-size:12px;width:185px;">
+                  <option value="ALL">Phạm vi: Toàn Khoa (5 BP)</option>
+                  <option value="Di truyền &amp; SHPT">Đơn nguyên Di truyền &amp; SHPT</option>
+                  <option value="Hóa sinh">Hóa sinh – Miễn dịch</option>
+                  <option value="Huyết học">Huyết học – Đông máu</option>
+                  <option value="Vi sinh">Vi sinh</option>
+                  <option value="Giải phẫu bệnh">Giải phẫu bệnh</option>
+                </select>
+                <select id="eqRepSignLevel" class="form-control" style="height:30px;font-size:12px;width:195px;">
+                  <option value="KHOA">Cấp ký: Khoa (3 chữ ký)</option>
+                  <option value="BV">Cấp ký: Bệnh viện (4 chữ ký)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;">
+              <div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:#0f4c81;">1. Tổng hợp Danh mục &amp; Uptime</div>
+                  <div style="font-size:11px;color:#475569;margin-top:3px;">Thống kê 120 thiết bị theo 5 bộ phận, trạng thái vận hành &amp; tỷ lệ sẵn sàng.</div>
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="btn btn-primary btn-xs" style="flex:1;" onclick="openEquipManagementReport('MASTER_STATUS')">Xem &amp; In A4</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="exportEquipManagementCsv('MASTER_STATUS')">CSV</button>
+                </div>
+              </div>
+              <div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:#059669;">2. Kế hoạch Hiệu chuẩn &amp; Bảo dưỡng</div>
+                  <div style="font-size:11px;color:#475569;margin-top:3px;">Cảnh báo máy quá hạn / sắp đến hạn hiệu chuẩn (≤30–60 ngày) &amp; đánh giá MPE.</div>
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="btn btn-success btn-xs" style="flex:1;" onclick="openEquipManagementReport('CAL_PLAN')">Xem &amp; In A4</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="exportEquipManagementCsv('CAL_PLAN')">CSV</button>
+                </div>
+              </div>
+              <div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:#b45309;">3. Thống kê Sự cố &amp; Downtime</div>
+                  <div style="font-size:11px;color:#475569;margin-top:3px;">Tổng hợp lịch sử hỏng hóc, sửa chữa, nghiệm thu BM09 &amp; thời gian ngừng máy.</div>
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="btn btn-warning btn-xs" style="flex:1;" onclick="openEquipManagementReport('REPAIR_DOWNTIME')">Xem &amp; In A4</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="exportEquipManagementCsv('REPAIR_DOWNTIME')">CSV</button>
+                </div>
+              </div>
+              <div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:#6d28d9;">4. Giám sát Môi trường (Nhiệt – Ẩm)</div>
+                  <div style="font-size:11px;color:#475569;margin-top:3px;">Tổng hợp nhiệt độ/độ ẩm tủ bảo quản, phòng XN &amp; các lượt vượt ngưỡng cảnh báo.</div>
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="btn btn-primary btn-xs" style="flex:1;background:#6d28d9;border-color:#6d28d9;" onclick="openEquipManagementReport('ENV_SUMMARY')">Xem &amp; In A4</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="exportEquipManagementCsv('ENV_SUMMARY')">CSV</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- 5A. EXECUTIVE ANALYTICS KPI CARDS -->
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;">
             <div class="card" style="margin-bottom:0;border-left:4px solid #059669;padding:12px;">
@@ -5033,29 +5098,30 @@
                 <div style="display:grid;grid-template-columns:minmax(200px,1.6fr) minmax(120px,1fr) minmax(120px,1fr) minmax(160px,1.2fr);gap:8px;align-items:end;">
                   <div>
                     <label style="font-size:11px;font-weight:700;color:#0369a1;display:block;margin-bottom:3px;">Hóa chất đánh giá</label>
-                    <input id="quickL2lReagentInput" type="text" class="form-control" style="height:32px;font-size:12px;width:100%;" value="Allplex Respiratory Panel 1 (Seegene)">
+                    <input id="quickL2lReagentInput" list="quickL2lReagentsList" type="text" class="form-control" style="height:32px;font-size:12px;width:100%;" value="" placeholder="Chọn hóa chất từ danh mục kho..." oninput="populateL2lLotSuggestions(this.value)">
+                    <datalist id="quickL2lReagentsList"></datalist>
                   </div>
                   <div>
                     <label style="font-size:11px;font-weight:700;color:#0369a1;display:block;margin-bottom:3px;">Số Lô Cũ</label>
-                    <input id="quickL2lOldLotInput" type="text" class="form-control" style="height:32px;font-size:12px;width:100%;" value="RB0325K03">
+                    <input id="quickL2lOldLotInput" list="l2lLotsDatalist" type="text" class="form-control" style="height:32px;font-size:12px;width:100%;" value="" placeholder="Chọn/nhập lô cũ...">
                   </div>
                   <div>
                     <label style="font-size:11px;font-weight:700;color:#0369a1;display:block;margin-bottom:3px;">Số Lô Mới</label>
-                    <input id="quickL2lNewLotInput" type="text" class="form-control" style="height:32px;font-size:12px;width:100%;" value="RB0326M01">
+                    <input id="quickL2lNewLotInput" list="l2lLotsDatalist" type="text" class="form-control" style="height:32px;font-size:12px;width:100%;" value="" placeholder="Chọn/nhập lô mới...">
                   </div>
                   <div>
                     <label style="font-size:11px;font-weight:700;color:#0369a1;display:block;margin-bottom:3px;">Mẫu thử nghiệm</label>
-                    <input id="quickL2lSamplesInput" type="text" class="form-control" style="height:32px;font-size:12px;width:100%;" value="3 mẫu BN dương + PC/NC">
+                    <input id="quickL2lSamplesInput" type="text" class="form-control" style="height:32px;font-size:12px;width:100%;" value="" placeholder="VD: 3-5 mẫu BN + 2 mức QC">
                   </div>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr auto;gap:8px;align-items:end;">
                   <div>
                     <label style="font-size:11px;font-weight:700;color:#0369a1;display:block;margin-bottom:3px;">KQ Lô Cũ</label>
-                    <input id="quickL2lOldResInput" type="text" class="form-control" style="height:32px;font-size:12px;width:100%;" value="Ct TB = 27.82">
+                    <input id="quickL2lOldResInput" type="text" class="form-control" style="height:32px;font-size:12px;width:100%;" value="" placeholder="VD: Ct TB = 27.8">
                   </div>
                   <div>
                     <label style="font-size:11px;font-weight:700;color:#0369a1;display:block;margin-bottom:3px;">KQ Lô Mới</label>
-                    <input id="quickL2lNewResInput" type="text" class="form-control" style="height:32px;font-size:12px;width:100%;" value="Ct TB = 27.96">
+                    <input id="quickL2lNewResInput" type="text" class="form-control" style="height:32px;font-size:12px;width:100%;" value="" placeholder="VD: Ct TB = 27.9">
                   </div>
                   <div>
                     <label style="font-size:11px;font-weight:700;color:#0369a1;display:block;margin-bottom:3px;">Độ lệch</label>
@@ -5461,12 +5527,12 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <span style="font-size:12.5px;font-weight:800;color:#0f4c81;">LIÊN KẾT CSDL &amp; NHẬT KÝ TRUY VẾT THỜI GIAN THỰC:</span>
-              <span class="badge b-info">4.1/5E: <strong id="dbStatCatCount">29 Danh mục</strong></span>
-              <span class="badge b-pass">4.2 Kho Chẵn: <strong id="dbStatLotCount">29 Lô</strong></span>
-              <span class="badge b-info">4C Hộp Mở: <strong id="dbStatOpenCount">29 Hộp mở</strong></span>
-              <span class="badge b-warn">5B Khấu trừ: <strong id="dbStatDedCount">40 Giao dịch</strong></span>
-              <span class="badge b-purple">4.5A Kiểm kê: <strong id="dbStatStkCount">2 Đợt chốt</strong></span>
-              <span class="badge b-fail">Audit Log: <strong id="dbStatAuditCount">25 Sự kiện</strong></span>
+              <span class="badge b-info">Danh mục: <strong id="dbStatCatCount">29 Danh mục</strong></span>
+              <span class="badge b-pass">Kho Chẵn: <strong id="dbStatLotCount">29 Lô</strong></span>
+              <span class="badge b-info">Hộp Mở: <strong id="dbStatOpenCount">29 Hộp mở</strong></span>
+              <span class="badge b-warn">Khấu trừ: <strong id="dbStatDedCount">40 Giao dịch</strong></span>
+              <span class="badge b-purple">Kiểm kê: <strong id="dbStatStkCount">2 Đợt chốt</strong></span>
+              <span class="badge b-fail">Nhật ký: <strong id="dbStatAuditCount">25 Sự kiện</strong></span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="btn btn-outline btn-xs" onclick="toggleReagentAuditLogDrawer()">Mở rộng / Thu gọn Sổ Truy vết</button>
@@ -5515,7 +5581,6 @@
               <option value="Vi sinh">Vi sinh</option>
               <option value="Giải phẫu bệnh">Giải phẫu bệnh</option>
             </select>
-            <button type="button" class="btn btn-success" onclick="openModal('modalQualIqc')" title="Ghi nhận Nội kiểm Định tính">+ Nội kiểm Định tính</button>
             <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.4);" onclick="openPrintableIqcForm('BM_08_02_MONTHLY')" title="In Thống kê Tháng">In Thống kê</button>
           </div>
         </div>
@@ -7729,6 +7794,7 @@
                   <button type="button" class="btn btn-outline btn-xs" onclick="openEditHrStaffModal(SELECTED_HR_EMP === 'ALL' ? 'NHIHN000674' : SELECTED_HR_EMP)">Sửa hồ sơ</button>
                   <button type="button" class="btn btn-primary btn-xs" onclick="openPrintableHrStaffDossierModal(SELECTED_HR_EMP === 'ALL' ? 'NHIHN000674' : SELECTED_HR_EMP, 'COMPETENCY_CERT')">QĐ Ủy quyền</button>
                   <button type="button" class="btn btn-success btn-xs" onclick="openPrintableHrStaffDossierModal(SELECTED_HR_EMP === 'ALL' ? 'NHIHN000674' : SELECTED_HR_EMP, 'FULL_DOSSIER')">In hồ sơ</button>
+                  <button type="button" class="btn btn-primary btn-xs" style="background:#7c3aed;border-color:#7c3aed;" onclick="openNafostedCvModal(SELECTED_HR_EMP === 'ALL' ? 'NHIHN000674' : SELECTED_HR_EMP)">Lý lịch KH (NAFOSTED)</button>
                 </div>
               </div>
 
@@ -8619,14 +8685,14 @@
       <form id="formReceiveLot" onsubmit="handleReceiveLot(event)">
         <div class="modal-body">
           <div class="form-group">
-            <label>Chọn từ Danh mục Gốc (<code>0B_DM_HoaChat_VatTu</code> — Khóa ngoại FK):</label>
+            <label>Chọn từ Danh mục Hóa chất – Vật tư:</label>
             <select id="lotCatalogSelect" class="form-control" onchange="onSelectLotCatalogFk(this.value)">
-              <option value="">-- Chọn Hóa chất / Vật tư từ Danh mục 0B (hoặc gõ mới bên dưới) --</option>
+              <option value="">-- Chọn Hóa chất / Vật tư từ danh mục --</option>
             </select>
           </div>
           <div class="form-group">
             <label>Tên Hóa chất / Sinh phẩm:</label>
-            <input id="lotNameInput" type="text" class="form-control" value="" placeholder="Tự động điền khi chọn từ 0B hoặc nhập mới..." required="">
+            <input id="lotNameInput" type="text" class="form-control" value="" placeholder="Tự động điền khi chọn danh mục hoặc nhập mới..." required="">
           </div>
           <div class="grid-2" style="gap:8px;">
             <div class="form-group">
@@ -8641,11 +8707,25 @@
           <div class="grid-2" style="gap:8px;">
             <div class="form-group">
               <label>Số lượng nhập (Rxn / Test):</label>
-              <input id="lotQtyInput" type="number" class="form-control" value="200" required="">
+              <input id="lotQtyInput" type="number" class="form-control" value="200" min="1" required="">
             </div>
             <div class="form-group">
               <label>Nhiệt độ khi nhận hàng (°C):</label>
               <input id="lotTempInput" type="text" class="form-control" value="" placeholder="VD: 2-8°C hoặc -25°C đến -15°C" required="">
+            </div>
+          </div>
+          <div class="grid-3" style="gap:8px;">
+            <div class="form-group">
+              <label>Thời gian nhập kho:</label>
+              <input id="lotReceiveTimeInput" type="datetime-local" class="form-control" required="">
+            </div>
+            <div class="form-group">
+              <label>Người nhập kho:</label>
+              <select id="lotReceiverSelect" class="form-control" required=""></select>
+            </div>
+            <div class="form-group">
+              <label>Người giao / Nhà cung cấp:</label>
+              <input id="lotSupplierInput" type="text" class="form-control" placeholder="VD: Khoa Dược / Hãng cung cấp...">
             </div>
           </div>
           <div class="grid-2" style="gap:8px;">
@@ -8659,7 +8739,7 @@
             <div class="form-group">
               <label>Thẩm định Lô mới (Lot-to-Lot Verification):</label>
               <select id="lotVerificationSelect" class="form-control">
-                <option value="Đạt (Bias = 1.4% ≤ TEa/2)">Đạt (Bias = 1.4% ≤ TEa/2)</option>
+                <option value="Đạt (Bias ≤ TEa/2)">Đạt (Bias ≤ TEa/2)</option>
                 <option value="Chờ chạy đối chiếu Lô cũ - Lô mới">Chờ chạy đối chiếu Lô cũ - Lô mới</option>
               </select>
             </div>
@@ -8667,7 +8747,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeModal('modalReceiveLot')">Hủy</button>
-          <button type="submit" class="btn btn-success">Nhập Kho &amp; Kiểm tra Valid_If</button>
+          <button type="submit" class="btn btn-success">Xác nhận Nhập Kho</button>
         </div>
       </form>
     </div>
@@ -8683,12 +8763,28 @@
       <form id="formIssueKit" onsubmit="handleIssueKit(event)">
         <div class="modal-body">
           <div class="form-group">
-            <label>Chọn Lô Hóa chất trong Kho (Ưu tiên FEFO):</label>
-            <select id="issueLotSelect" class="form-control"><option value="">-- Đang tải từ MasterDB --</option></select>
+            <label>Chọn Lô Hóa chất còn tồn trong Kho (Ưu tiên FEFO — Đã lọc bỏ lô tồn 0):</label>
+            <select id="issueLotSelect" class="form-control" required=""><option value="">-- Đang tải danh sách lô còn tồn --</option></select>
           </div>
-          <div class="form-group">
-            <label>Số lượng Phản ứng / Test xuất mở nắp:</label>
-            <input id="issueQtyInput" type="number" class="form-control" value="96" min="1" required="">
+          <div class="grid-2" style="gap:8px;">
+            <div class="form-group">
+              <label>Số lượng Phản ứng / Test xuất mở nắp:</label>
+              <input id="issueQtyInput" type="number" class="form-control" value="96" min="1" required="">
+            </div>
+            <div class="form-group">
+              <label>Thời gian xuất mở hộp:</label>
+              <input id="issueTimeInput" type="datetime-local" class="form-control" required="">
+            </div>
+          </div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="form-group">
+              <label>Người phát (Thủ kho / Người xuất):</label>
+              <select id="issueIssuerSelect" class="form-control" required=""></select>
+            </div>
+            <div class="form-group">
+              <label>Người nhận hóa chất:</label>
+              <select id="issueRecipientSelect" class="form-control" required=""></select>
+            </div>
           </div>
         </div>
         <div class="modal-footer">
@@ -8710,41 +8806,117 @@
         <div class="modal-body">
           <div class="grid-2" style="gap:8px;">
             <div class="form-group">
+              <label>Giai đoạn Quy trình EQA (ISO 15189):</label>
+              <select id="eqaStageSelect" class="form-control" onchange="onEqaModalModeChange()">
+                <option value="1">Bước 1: Đăng ký &amp; Tiếp nhận mẫu EQA</option>
+                <option value="2">Bước 2: Đã chạy mẫu &amp; Gửi kết quả lên cổng EQA</option>
+                <option value="3" selected>Bước 3: Đã có Báo cáo EQA &amp; Đánh giá SDI / Khớp</option>
+                <option value="4">Bước 4: Đã xem xét Lãnh đạo &amp; Đóng hồ sơ (kèm CAPA nếu lỗi)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Phương pháp Đánh giá:</label>
+              <select id="eqaEvalModeSelect" class="form-control" onchange="onEqaModalModeChange()">
+                <option value="QUANT">Định lượng (Tính SDI / Z-Score)</option>
+                <option value="QUAL">Định tính / Bán định lượng (SHPT, Vi sinh, GPB, Huyết học)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="form-group">
               <label>Tổ chức Ngoại kiểm:</label>
               <select id="eqaOrgSelect" class="form-control">
                 <option value="RIQAS (Randox Quốc tế)">RIQAS (Randox Quốc tế)</option>
                 <option value="VQAP - TT Kiểm chuẩn ĐHY Hà Nội">VQAP - TT Kiểm chuẩn ĐHY Hà Nội</option>
                 <option value="QCMD / UK NEQAS">QCMD / UK NEQAS</option>
                 <option value="CAP (College of American Pathologists)">CAP (Hoa Kỳ)</option>
+                <option value="KSQT / Trung tâm Kiểm chuẩn TP.HCM">Trung tâm Kiểm chuẩn TP.HCM (CSQL)</option>
               </select>
             </div>
             <div class="form-group">
               <label>Bộ phận &amp; Máy thực hiện:</label>
-              <select id="eqaDeptEquipSelect" class="form-control"><option value="">-- Đang tải từ MasterDB --</option></select>
+              <select id="eqaDeptEquipSelect" class="form-control"><option value="">-- Đang tải thiết bị --</option></select>
             </div>
           </div>
-          <div class="form-group">
-            <label>Mã Mẫu Ngoại kiểm &amp; Tên Chương trình:</label>
-            <input id="eqaSampleCode" type="text" class="form-control" value="" placeholder="VD: RIQAS-CYC73-S01 (Clinical Chemistry)" required="">
+          <div class="grid-2" style="gap:8px;">
+            <div class="form-group">
+              <label>Mã Mẫu Ngoại kiểm &amp; Tên Chương trình:</label>
+              <input id="eqaSampleCode" type="text" class="form-control" value="" placeholder="VD: RIQAS-CYC73-S01 (Clinical Chemistry)" required="">
+            </div>
+            <div class="form-group">
+              <label>Thông số / Xét nghiệm đánh giá:</label>
+              <input id="eqaAnalyteInput" type="text" class="form-control" value="" placeholder="VD: Glucose / HBV DNA / Định danh VK...">
+            </div>
           </div>
           <div class="grid-3" style="gap:8px;">
             <div class="form-group">
+              <label>Ngày nhận mẫu:</label>
+              <input id="eqaRecvDateInput" type="date" class="form-control" required="">
+            </div>
+            <div class="form-group">
+              <label>Hạn nộp kết quả:</label>
+              <input id="eqaDueDateInput" type="date" class="form-control" required="">
+            </div>
+            <div class="form-group">
+              <label>Người phụ trách / Thực hiện:</label>
+              <select id="eqaOperatorSelect" class="form-control" required=""></select>
+            </div>
+          </div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="form-group">
+              <label>Tình trạng mẫu khi nhận:</label>
+              <select id="eqaSampleCondSelect" class="form-control">
+                <option value="Nguyên vẹn, đúng nhiệt độ bảo quản">Nguyên vẹn, đúng nhiệt độ bảo quản</option>
+                <option value="Bất thường (Vỡ / Tan băng / Rò rỉ — Báo Tổ chức EQA)">Bất thường (Vỡ / Tan băng / Rò rỉ)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Ngày gửi kết quả (nếu đã gửi):</label>
+              <input id="eqaSubmitDateInput" type="date" class="form-control">
+            </div>
+          </div>
+          <!-- QUANTITATIVE RESULTS BLOCK -->
+          <div id="eqaQuantFieldsBox" class="grid-3" style="gap:8px;">
+            <div class="form-group">
               <label>Kết quả của Lab:</label>
-              <input id="eqaLabVal" type="number" step="0.01" class="form-control" value="" placeholder="VD: 6.12" required="">
+              <input id="eqaLabVal" type="number" step="0.01" class="form-control" value="" placeholder="VD: 6.12">
             </div>
             <div class="form-group">
               <label>Giá trị Nhóm (Peer Mean):</label>
-              <input id="eqaPeerMean" type="number" step="0.01" class="form-control" value="6.05" required="">
+              <input id="eqaPeerMean" type="number" step="0.01" class="form-control" value="" placeholder="Điền khi có báo cáo">
             </div>
             <div class="form-group">
               <label>Độ lệch chuẩn Nhóm (Peer SD):</label>
-              <input id="eqaPeerSd" type="number" step="0.01" class="form-control" value="0.18" required="">
+              <input id="eqaPeerSd" type="number" step="0.01" class="form-control" value="" placeholder="Điền khi có báo cáo">
             </div>
+          </div>
+          <!-- QUALITATIVE RESULTS BLOCK -->
+          <div id="eqaQualFieldsBox" class="grid-3" style="gap:8px;display:none;">
+            <div class="form-group">
+              <label>Kết quả Lab gửi đi:</label>
+              <input id="eqaQualLabResult" type="text" class="form-control" placeholder="VD: Dương tính RSV / E. coli ESBL+">
+            </div>
+            <div class="form-group">
+              <label>Đáp án chuẩn Tổ chức EQA:</label>
+              <input id="eqaQualTargetResult" type="text" class="form-control" placeholder="Điền khi có báo cáo EQA">
+            </div>
+            <div class="form-group">
+              <label>Kết luận Đánh giá:</label>
+              <select id="eqaQualVerdict" class="form-control">
+                <option value="PENDING">Chờ báo cáo EQA</option>
+                <option value="PASS">ĐẠT (Khớp 100% đáp án)</option>
+                <option value="FAIL">KHÔNG ĐẠT (Sai lệch — Mở CAPA)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Nhận xét chuyên môn / Hành động khắc phục (nếu |SDI| &gt; 2.0 hoặc Không đạt):</label>
+            <input id="eqaNoteInput" type="text" class="form-control" placeholder="Ghi nhận phân tích nguyên nhân, đối chiếu mẫu BN lưu hoặc mã CAPA...">
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeModal('modalEqa')">Hủy</button>
-          <button type="submit" class="btn btn-primary">Tính SDI &amp; Lưu Hồ sơ EQA</button>
+          <button type="submit" id="btnSubmitEqaModal" class="btn btn-primary">Lưu Hồ sơ Đợt Ngoại kiểm</button>
         </div>
       </form>
     </div>
@@ -8865,45 +9037,60 @@
           <div class="grid-2" style="gap:8px;">
             <div class="form-group">
               <label>Bộ phận Chuyên môn:</label>
-              <select id="l2lDeptSelect" class="form-control">
-                <option value="Di truyền &amp; SHPT">Di truyền &amp; SHPT</option>
-                <option value="Hóa sinh">Hóa sinh</option>
-                <option value="Huyết học">Huyết học</option>
+              <select id="l2lDeptSelect" class="form-control" onchange="populateL2lFkControls()">
+                <option value="Di truyền &amp; SHPT">Đơn nguyên Di truyền &amp; SHPT</option>
+                <option value="Hóa sinh">Hóa sinh – Miễn dịch</option>
+                <option value="Huyết học">Huyết học – Đông máu</option>
                 <option value="Vi sinh">Vi sinh</option>
                 <option value="Giải phẫu bệnh">Giải phẫu bệnh</option>
               </select>
             </div>
             <div class="form-group">
               <label>Hệ thống Máy Xét nghiệm:</label>
-              <input id="l2lAnalyzerInput" type="text" class="form-control" value="Cobas Pro (TTB.KXN.HS.09)" required="">
+              <select id="l2lAnalyzerInput" class="form-control" required="">
+                <option value="">-- Chọn thiết bị theo bộ phận --</option>
+              </select>
             </div>
           </div>
           <div class="form-group">
-            <label>Tên Hóa chất / Sinh phẩm:</label>
-            <input id="l2lReagentInput" type="text" class="form-control" value="Elecsys FT4 III Reagent Kit" required="">
+            <label>Tên Hóa chất / Sinh phẩm (Liên kết Danh mục &amp; Kho):</label>
+            <select id="l2lReagentInput" class="form-control" onchange="populateL2lLotSuggestions(this.value)" required="">
+              <option value="">-- Chọn hóa chất cần đánh giá lô mới --</option>
+            </select>
           </div>
           <div class="grid-2" style="gap:8px;">
             <div class="form-group">
               <label>Số Lô Đang dùng (Lô Cũ):</label>
-              <input id="l2lOldLotInput" type="text" class="form-control" value="ROCHE-FT4-85" required="">
+              <input id="l2lOldLotInput" list="l2lLotsDatalist" type="text" class="form-control" placeholder="Chọn hoặc nhập số lô đang dùng..." required="">
             </div>
             <div class="form-group">
               <label>Số Lô Kiểm tra (Lô Mới):</label>
-              <input id="l2lNewLotInput" type="text" class="form-control" value="ROCHE-FT4-91" required="">
+              <input id="l2lNewLotInput" list="l2lLotsDatalist" type="text" class="form-control" placeholder="Chọn hoặc nhập số lô mới cần thẩm định..." required="">
             </div>
           </div>
+          <datalist id="l2lLotsDatalist"></datalist>
           <div class="grid-3" style="gap:8px;">
             <div class="form-group">
               <label>KQ Trung bình Lô Cũ:</label>
-              <input id="l2lOldResInput" type="text" class="form-control" value="15.12 pmol/L" required="">
+              <input id="l2lOldResInput" type="text" class="form-control" placeholder="VD: Ct TB = 27.8 hoặc 15.12 pmol/L" required="">
             </div>
             <div class="form-group">
               <label>KQ Trung bình Lô Mới:</label>
-              <input id="l2lNewResInput" type="text" class="form-control" value="15.30 pmol/L" required="">
+              <input id="l2lNewResInput" type="text" class="form-control" placeholder="VD: Ct TB = 27.9 hoặc 15.25 pmol/L" required="">
             </div>
             <div class="form-group">
               <label>Độ lệch (ΔCt / Bias%):</label>
-              <input id="l2lDiffInput" type="text" class="form-control" value="Bias = +1.19% (Đạt ≤ 4%)" required="">
+              <input id="l2lDiffInput" type="text" class="form-control" placeholder="VD: ΔCt = +0.1 (Đạt ≤ 0.5)" required="">
+            </div>
+          </div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="form-group">
+              <label>Ngày đánh giá:</label>
+              <input id="l2lDateInput" type="date" class="form-control" required="">
+            </div>
+            <div class="form-group">
+              <label>Người thực hiện / Đánh giá:</label>
+              <select id="l2lEvaluatorSelect" class="form-control" required=""></select>
             </div>
           </div>
         </div>
@@ -9838,11 +10025,12 @@
           <div class="grid-2" style="gap:8px;">
             <div class="form-group">
               <label>Bộ phận Chuyên môn:</label>
-              <select id="qualDeptSelect" class="form-control">
+              <select id="qualDeptSelect" class="form-control" onchange="onQualIqcDeptChange()">
                 <option value="Di truyền &amp; SHPT">Đơn nguyên Di truyền &amp; SHPT</option>
                 <option value="Vi sinh">Bộ phận Vi sinh</option>
                 <option value="Giải phẫu bệnh">Bộ phận Giải phẫu bệnh</option>
-                <option value="Huyết học">Bộ phận Huyết học (Định nhóm máu Gelcard)</option>
+                <option value="Huyết học">Bộ phận Huyết học – Đông máu</option>
+                <option value="Hóa sinh">Bộ phận Hóa sinh – Miễn dịch (Test nhanh)</option>
               </select>
             </div>
             <div class="form-group">
@@ -9850,46 +10038,56 @@
               <select id="qualTimingSelect" class="form-control">
                 <option value="1. Đầu ngày trước khi chạy mẫu BN">1. Đầu ngày trước khi chạy mẫu BN</option>
                 <option value="2. Sau bảo dưỡng / Sửa chữa máy">2. Sau bảo dưỡng / Sửa chữa máy</option>
-                <option value="3. Khi thay đổi lô sinh phẩm mới">3. Khi thay đổi lô sinh phẩm mới</option>
+                <option value="3. Khi thay đổi lô sinh phẩm / môi trường mới">3. Khi thay đổi lô sinh phẩm / môi trường mới</option>
                 <option value="4. Kiểm tra lặp lại khi nghi ngờ KQ">4. Kiểm tra lặp lại khi nghi ngờ KQ</option>
               </select>
             </div>
           </div>
           <div class="grid-2" style="gap:8px;">
             <div class="form-group">
-              <label>Hệ thống Thiết bị:</label>
-              <input id="qualEquipInput" type="text" class="form-control" value="CFX Opus 96 Dx (TTB.KXN.SHPT.06)" required="">
+              <label>Hệ thống Thiết bị (Lọc theo Bộ phận):</label>
+              <select id="qualEquipInput" class="form-control" required="">
+                <option value="">-- Chọn thiết bị thực hiện --</option>
+              </select>
             </div>
             <div class="form-group">
-              <label>Kỹ thuật Xét nghiệm &amp; Số Lô Kit:</label>
-              <input id="qualAssayInput" type="text" class="form-control" value="Realtime PCR Đa mồi Hô hấp (Lot: L_8899)" required="">
+              <label>Kỹ thuật XN &amp; Lô Sinh phẩm / Môi trường:</label>
+              <input id="qualAssayInput" list="qualLotDatalist" type="text" class="form-control" value="" placeholder="Chọn lô trong kho hoặc nhập tên kỹ thuật &amp; lô..." required="">
+              <datalist id="qualLotDatalist"></datalist>
             </div>
           </div>
           <div class="grid-3" style="gap:8px;">
             <div class="form-group">
-              <label>Kết quả Chứng Dương (PC):</label>
-              <select id="qualPcSelect" class="form-control">
-                <option value="ĐẠT: Dương tính đúng đích (Ct = 26.2 ≤ 35)">ĐẠT: Dương tính đúng đích (Ct ≤ 35)</option>
-                <option value="ĐẠT: Mọc tốt &amp; Đúng chủng chuẩn ATCC">ĐẠT: Đúng chủng chuẩn ATCC / 4+</option>
-                <option value="KHÔNG ĐẠT: Chứng dương Âm tính (-)">KHÔNG ĐẠT: Chứng dương Âm tính (-)</option>
-              </select>
+              <label id="qualPcLabel">Kết quả Chứng Dương (PC):</label>
+              <select id="qualPcSelect" class="form-control"></select>
             </div>
             <div class="form-group">
-              <label>Kết quả Chứng Âm (NC / NTC):</label>
-              <select id="qualNcSelect" class="form-control">
-                <option value="ĐẠT: Âm tính hoàn toàn (Không nhiễm chéo)">ĐẠT: Âm tính hoàn toàn (NTC Pass)</option>
-                <option value="KHÔNG ĐẠT: Dương tính giả (Nhiễm Amplicon!)">KHÔNG ĐẠT: Dương tính giả (Nhiễm chéo!)</option>
-              </select>
+              <label id="qualNcLabel">Kết quả Chứng Âm (NC / NTC):</label>
+              <select id="qualNcSelect" class="form-control"></select>
             </div>
             <div class="form-group">
-              <label>Chứng Nội (IC) / Chất lượng Băng G:</label>
-              <input id="qualIcInput" type="text" class="form-control" value="ĐẠT: IC Ct = 24.9 (≤ 43)" required="">
+              <label id="qualIcLabel">Chứng Nội (IC) / Chỉ tiêu phụ:</label>
+              <input id="qualIcInput" type="text" class="form-control" value="" placeholder="VD: ĐẠT: IC Ct = 24.9 (≤ 40)" required="">
+            </div>
+          </div>
+          <div class="grid-3" style="gap:8px;">
+            <div class="form-group">
+              <label>Thời gian thực hiện:</label>
+              <input id="qualTimeInput" type="datetime-local" class="form-control" required="">
+            </div>
+            <div class="form-group">
+              <label>Người thực hiện:</label>
+              <select id="qualOperatorSelect" class="form-control" required=""></select>
+            </div>
+            <div class="form-group">
+              <label>Ghi chú / Xử lý khắc phục:</label>
+              <input id="qualNoteInput" type="text" class="form-control" placeholder="Bắt buộc ghi rõ nếu không đạt...">
             </div>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeModal('modalQualIqc')">Hủy</button>
-          <button type="submit" class="btn btn-success">Lưu Nhật ký Nội kiểm Định tính &amp; Xác nhận Hợp lệ Mẻ chạy</button>
+          <button type="submit" class="btn btn-success">Lưu Nhật ký Nội kiểm Định tính</button>
         </div>
       </form>
     </div>
@@ -11890,7 +12088,7 @@
       const verify = document.getElementById("lotVerificationSelect")?.value || "Đã đạt L2L";
 
       if (cqa.includes("Không đạt")) {
-        showToast("Valid_If Chặn Nhập Kho: Lô hóa chất KHÔNG ĐẠT kiểm tra chất lượng nhận hàng (CQA)!", "#dc2626");
+        showToast("Chặn Nhập Kho: Lô hóa chất KHÔNG ĐẠT kiểm tra chất lượng nhận hàng (CQA)!", "#dc2626");
         return;
       }
       let daysLeft = 365;
@@ -14767,7 +14965,7 @@
         <div class="dms-form-grid">
           <div class="dms-field"><label>Mã QTXN (Khóa chính duy nhất)</label><input id="catIdQtxn" class="dms-input" value="${e(a.idQtxn)}" placeholder="VD: RP Panel 5 / EBV / CMV" ${isEdit ? "readonly style='background:#f1f5f9;font-weight:700;'" : ""} /></div>
           <div class="dms-field"><label>Nhóm Mồi / Loại Xét nghiệm</label><input id="catType" class="dms-input" value="${e(a.type)}" placeholder="VD: Đa mồi (7 VK Hô hấp)" /></div>
-          <div class="dms-field"><label>Mã Chứng nội IC (FK: <code>0D_DM_ChungNoi_IC</code>)</label>
+          <div class="dms-field"><label>Mã Chứng nội IC</label>
             <select id="catIdIc" class="dms-select" onchange="onSelectLimsIcFk(this.value, 'catTenIc')">
               ${(() => {
                 const icList = [];
@@ -14784,7 +14982,7 @@
               })()}
             </select>
           </div>
-          <div class="dms-field"><label>Tên Chứng nội IC (Tự điền từ 0D)</label><input id="catTenIc" class="dms-input" value="${e(a.tenIc)}" readonly style="background:#f8fafc;color:#475569;" /></div>
+          <div class="dms-field"><label>Tên Chứng nội IC (Tự động điền)</label><input id="catTenIc" class="dms-input" value="${e(a.tenIc)}" readonly style="background:#f8fafc;color:#475569;" /></div>
           <div class="dms-field"><label>Thể tích IC / mẫu (µL)</label><input id="catVolIc" class="dms-input" type="number" step="0.5" value="${e(a.volIc != null ? a.volIc : 10)}" /></div>
           <div class="dms-field"><label>Tổng Vol (µL) / Vol Mẫu (µL)</label>
             <div style="display:flex;gap:6px;">
@@ -14797,19 +14995,33 @@
         <div class="dms-field"><label>Tên Quy trình chuẩn ISO</label><input id="catSopName" class="dms-input" value="${e(a.fullSopName)}" placeholder="QUY TRÌNH PHÁT HIỆN..." /></div>
         <div class="dms-field"><label>Công thức Master Mix (mỗi dòng 1 thành phần: <code>Tên thành phần: Thể tích µL</code>)</label><textarea id="catMix" class="dms-input" rows="3" placeholder="RNase-free Water: 7&#10;5X MOM: 5&#10;EM2: 5">${e(mixStr)}</textarea></div>
         <div class="dms-form-grid">
-          <div class="dms-field"><label>Mã Hóa chất Kho Liên kết (0B / 3A)</label>
+          <div class="dms-field"><label>Hóa chất / Kit PCR Liên kết Kho</label>
             <select id="catReagentCode" class="dms-select">
-              <option value="">-- Chọn mã hóa chất chuẩn --</option>
+              <option value="">-- Chọn hóa chất / kit từ danh mục kho --</option>
               ${(() => {
                 const lkCur = (typeof resolveLinkedReagentForAssay === "function") ? resolveLinkedReagentForAssay(a) : null;
                 const targetCode = String(a.reagentCode || (lkCur && (lkCur.id41 || lkCur.code || lkCur.lot)) || "").trim().toUpperCase();
-                return (typeof REAGENT_LOTS !== "undefined" ? REAGENT_LOTS : [])
+                const seen = new Set();
+                const opts = [];
+                (window.V42_DM_HOACHAT_VATTU || []).filter(r => !String(r.Phan_Loai || "").toLowerCase().includes("vật tư")).forEach(r => {
+                  const val = String(r.ID_HoaChat || "").trim();
+                  if (val && !seen.has(val.toUpperCase())) {
+                    seen.add(val.toUpperCase());
+                    const sel = targetCode === val.toUpperCase() ? "selected" : "";
+                    opts.push(`<option value="${e(val)}" ${sel}>[${e(val)}] ${e(r.Ten_HoaChat || val)}</option>`);
+                  }
+                });
+                (typeof REAGENT_LOTS !== "undefined" ? REAGENT_LOTS : [])
                   .filter(l => String(l.dept || "").includes("SHPT") || String(l.dept || "").includes("Di truyền"))
-                  .map(l => {
+                  .forEach(l => {
                     const val = String(l.id41 || l.code || l.lot || "").trim();
-                    const sel = (targetCode && (targetCode === val.toUpperCase() || targetCode === String(l.lot || "").toUpperCase())) ? "selected" : "";
-                    return `<option value="${e(val)}" ${sel}>[${e(val)}] ${e(l.name)} (Lô ${e(l.lot)})</option>`;
-                  }).join("");
+                    if (val && !seen.has(val.toUpperCase())) {
+                      seen.add(val.toUpperCase());
+                      const sel = (targetCode && (targetCode === val.toUpperCase() || targetCode === String(l.lot || "").toUpperCase())) ? "selected" : "";
+                      opts.push(`<option value="${e(val)}" ${sel}>[${e(val)}] ${e(l.name)} (Lô ${e(l.lot)})</option>`);
+                    }
+                  });
+                return opts.join("");
               })()}
             </select>
           </div>
@@ -14818,6 +15030,26 @@
               <input id="catTipPerRxn" class="dms-input" type="number" step="1" min="0" value="${e(a.tipPerRxn != null ? a.tipPerRxn : 3)}" title="Số đầu côn lọc / 1 phản ứng" placeholder="Tips/rxn" />
               <input id="catTubePerRxn" class="dms-input" type="number" step="1" min="0" value="${e(a.tubePerRxn != null ? a.tubePerRxn : 1)}" title="Số ống/giếng PCR / 1 phản ứng" placeholder="Ống/rxn" />
             </div>
+          </div>
+          <div class="dms-field"><label>Vật tư Đầu côn Liên kết Kho</label>
+            <select id="catTipCodeFk" class="dms-select">
+              ${(() => {
+                const cons = (window.V42_DM_HOACHAT_VATTU || []).filter(r => String(r.Phan_Loai || "").toLowerCase().includes("vật tư") || String(r.ID_HoaChat || "").startsWith("VT-"));
+                const curTip = String(a.tipCodeFk || "VT-TIP10").trim();
+                const list = cons.length ? cons : [{ ID_HoaChat: "VT-TIP10", Ten_HoaChat: "Đầu côn có lọc 10-1000µL" }, { ID_HoaChat: "VT-TUBE", Ten_HoaChat: "Ống / Giếng PCR 0.2mL" }];
+                return list.map(c => `<option value="${e(c.ID_HoaChat)}" ${curTip === c.ID_HoaChat ? "selected" : ""}>[${e(c.ID_HoaChat)}] ${e(c.Ten_HoaChat)}</option>`).join("");
+              })()}
+            </select>
+          </div>
+          <div class="dms-field"><label>Vật tư Ống / Giếng PCR Liên kết Kho</label>
+            <select id="catTubeCodeFk" class="dms-select">
+              ${(() => {
+                const cons = (window.V42_DM_HOACHAT_VATTU || []).filter(r => String(r.Phan_Loai || "").toLowerCase().includes("vật tư") || String(r.ID_HoaChat || "").startsWith("VT-"));
+                const curTube = String(a.tubeCodeFk || "VT-TUBE").trim();
+                const list = cons.length ? cons : [{ ID_HoaChat: "VT-TUBE", Ten_HoaChat: "Ống / Giếng PCR 0.2mL" }, { ID_HoaChat: "VT-TIP10", Ten_HoaChat: "Đầu côn có lọc 10-1000µL" }];
+                return list.map(c => `<option value="${e(c.ID_HoaChat)}" ${curTube === c.ID_HoaChat ? "selected" : ""}>[${e(c.ID_HoaChat)}] ${e(c.Ten_HoaChat)}</option>`).join("");
+              })()}
+            </select>
           </div>
         </div>
         <div class="dms-field"><label>Mô tả Định mức Vật tư tiêu hao</label><input id="catCons" class="dms-input" value="${e(a.consumables)}" placeholder="1 Giếng Plate 96 + 3 Đầu côn lọc" /></div>`;
@@ -16529,8 +16761,9 @@
             </button>
             <button type="button" class="btn btn-warning btn-xs" onclick="openMaintForSelectedEquip('${eq.id}')">Ghi Bảo dưỡng / Hiệu chuẩn</button>
             <button type="button" class="btn btn-primary btn-xs" onclick="openTransferForSelectedEquip('${eq.id}')">Điều chuyển Vị trí</button>
-            <button type="button" class="btn btn-outline btn-xs" onclick="openPrintableDossierModal('${eq.id}')">In Phiếu Lý lịch (BM01.09)</button>
-            <a href="${eq.driveUrl}" target="_blank" class="btn btn-success btn-xs">Mở Hồ sơ Google Drive ↗</a>
+            <button type="button" class="btn btn-outline btn-xs" onclick="openPrintableDossierModal('${eq.id}')">Phiếu Lý lịch (BM01.09)</button>
+            <button type="button" class="btn btn-primary btn-xs" style="background:#0f766e;border-color:#0f766e;" onclick="openEquipmentLifecycleLogbook('${eq.id}')">Sổ Lý lịch Thiết bị</button>
+            <a href="${eq.driveUrl}" target="_blank" class="btn btn-success btn-xs" style="grid-column:span 2;">Mở Hồ sơ Google Drive ↗</a>
           </div>
         </div>
       `;
@@ -16772,7 +17005,7 @@
               </div>
               <div>
                 <strong>PHỤ TRÁCH ĐƠN NGUYÊN / QLCL PHÊ DUYỆT</strong>
-                <div style="height:50px;color:#059669;font-weight:700;display:flex;align-items:center;justify-content:center;">[Đã ký số SHA-256 • PIN: 15189]</div>
+                <div style="height:50px;color:#059669;font-weight:700;display:flex;align-items:center;justify-content:center;">[Đã xác thực Chữ ký số 2FA PIN]</div>
                 <strong>ThS. Trần Tuấn Anh (NHIHN000674)</strong>
               </div>
             </div>
@@ -18231,7 +18464,7 @@
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;text-align:center;font-size:12px;">
             <div><strong>NHÂN VIÊN THỰC HIỆN NỘI KIỂM</strong><div style="height:45px;"></div><strong>${(typeof CURRENT_USER_OBJ !== "undefined" && CURRENT_USER_OBJ && CURRENT_USER_OBJ.name) ? CURRENT_USER_OBJ.name + " (" + (CURRENT_USER_OBJ.maNV || "") + ")" : "................................"}</strong></div>
             <div><strong>CÁN BỘ QUẢN LÝ CHẤT LƯỢNG (QLCL)</strong><div style="height:45px;"></div><strong>CN. Nguyễn Khánh Ly (NHIHN000479)</strong></div>
-            <div><strong>PHỤ TRÁCH ĐƠN NGUYÊN / PHÊ DUYỆT</strong><div style="height:45px;color:#059669;font-weight:700;display:flex;align-items:center;justify-content:center;">[Đã ký số SHA-256 • PIN: 15189]</div><strong>ThS. Trần Tuấn Anh (NHIHN000674)</strong></div>
+            <div><strong>PHỤ TRÁCH ĐƠN NGUYÊN / PHÊ DUYỆT</strong><div style="height:45px;color:#059669;font-weight:700;display:flex;align-items:center;justify-content:center;">[Đã xác thực Chữ ký số 2FA PIN]</div><strong>ThS. Trần Tuấn Anh (NHIHN000674)</strong></div>
           </div>
         </div>
       `;
@@ -20379,7 +20612,7 @@
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;text-align:center;font-size:12px;">
             <div><strong>NHÂN VIÊN THỰC HIỆN</strong><div style="height:45px;"></div><strong>${e.operator || 'CN. '}</strong></div>
             <div><strong>NHÂN VIÊN QUẢN LÝ CHẤT LƯỢNG</strong><div style="height:45px;"></div><strong>CN. Nguyễn Khánh Ly (NHIHN000479)</strong></div>
-            <div><strong>PHỤ TRÁCH ĐƠN NGUYÊN / LÃNH ĐẠO KHOA</strong><div style="height:45px;color:#059669;font-weight:700;display:flex;align-items:center;justify-content:center;">[Đã ký số SHA-256 • PIN: 15189]</div><strong>ThS. Trần Tuấn Anh (NHIHN000674)</strong></div>
+            <div><strong>PHỤ TRÁCH ĐƠN NGUYÊN / LÃNH ĐẠO KHOA</strong><div style="height:45px;color:#059669;font-weight:700;display:flex;align-items:center;justify-content:center;">[Đã xác thực Chữ ký số 2FA PIN]</div><strong>ThS. Trần Tuấn Anh (NHIHN000674)</strong></div>
           </div>
         </div>
       `;
@@ -26639,7 +26872,7 @@
               </div>
               <div>
                 <strong>PHÊ DUYỆT NGHIỆM THU (BM09)</strong>
-                <div style="height:42px;display:flex;align-items:center;justify-content:center;color:#059669;font-weight:800;">[Đã ký số SHA-256 • PIN: 15189]</div>
+                <div style="height:42px;display:flex;align-items:center;justify-content:center;color:#059669;font-weight:800;">[Đã xác thực Chữ ký số 2FA PIN]</div>
                 <strong>ThS. Trần Tuấn Anh (NHIHN000674)</strong>
               </div>
             </div>
@@ -27508,6 +27741,7 @@
                 <button type="button" class="btn btn-primary btn-xs" onclick="selectHrStaff('${s.maNV}', true)" title="Xem Biểu đồ Ra-đa Năng lực">Ra-đa</button>
                 <button type="button" class="btn btn-outline btn-xs" onclick="openEditHrStaffModal('${s.maNV}')" title="Sửa thông tin nhân sự">Sửa</button>
                 <button type="button" class="btn btn-success btn-xs" onclick="openPrintableHrStaffDossierModal('${s.maNV}', 'FULL_DOSSIER')" title="In Hồ sơ nhân sự ISO 15189">In</button>
+                <button type="button" class="btn btn-primary btn-xs" style="background:#7c3aed;border-color:#7c3aed;" onclick="openNafostedCvModal('${s.maNV}')" title="Lý lịch Khoa học chuẩn NAFOSTED">LLKH</button>
                 <button type="button" class="btn btn-outline btn-xs" style="color:#dc2626;border-color:#fca5a5;" onclick="deleteHrStaffRecord('${s.maNV}')" title="Xóa nhân sự">Xóa</button>
               </div>
             </td>
@@ -27874,7 +28108,7 @@
               </div>
               <div>
                 <strong>NGƯỜI ĐÁNH GIÁ / PHỤ TRÁCH ĐƠN NGUYÊN PHÊ DUYỆT</strong>
-                <div style="height:44px;display:flex;align-items:center;justify-content:center;color:#059669;font-weight:700;">[Đã ký số SHA-256 • PIN: 15189]</div>
+                <div style="height:44px;display:flex;align-items:center;justify-content:center;color:#059669;font-weight:700;">[Đã xác thực Chữ ký số 2FA PIN]</div>
                 <strong>ThS. Trần Tuấn Anh (NHIHN000674)</strong>
               </div>
             </div>
@@ -32600,7 +32834,7 @@
     <div class="modal-box" style="max-width:1260px;width:96%;">
       <div class="modal-header" style="background:linear-gradient(135deg,#0f172a,#0f4c81);color:#fff;">
         <div>
-          <h3 id="modalLiveDbBrowserTitle" style="color:#fff;margin:0;font-size:15px;">Trình Duyệt Bảng Cơ sở Dữ liệu Quan hệ (Relational Table Inspector)</h3>
+          <h3 id="modalLiveDbBrowserTitle" style="color:#fff;margin:0;font-size:15px;">Trình Duyệt Bảng Cơ sở Dữ liệu Quan hệ</h3>
           <div id="modalLiveDbBrowserSub" style="font-size:11.5px;color:#bae6fd;margin-top:2px;">Dữ liệu đồng bộ 2 chiều với CSDL Trung tâm MasterDB (MasterDB)</div>
         </div>
         <button type="button" class="modal-close" style="color:#fff;background:rgba(255,255,255,0.2);" onclick="closeModal('modalLiveDbTableBrowser')">×</button>
@@ -44146,4 +44380,918 @@ window.switchLimsStatsView = function(mode) {
   else clearAutofill();
 })();
 </script>
+
+<!-- V42.18: MODAL BIÊN SOẠN & IN LÝ LỊCH KHOA HỌC CHUẨN NAFOSTED -->
+<div id="modalNafostedCv" class="modal-backdrop">
+  <div class="modal-box" style="max-width:860px;width:96%;">
+    <div class="modal-header" style="background:linear-gradient(90deg,#3b0764,#6d28d9);">
+      <h3 id="nafostedCvModalTitle">LÝ LỊCH KHOA HỌC (MẪU CHUẨN NAFOSTED)</h3>
+      <button type="button" class="btn btn-xs btn-danger" onclick="closeModal('modalNafostedCv')">×</button>
+    </div>
+    <div class="modal-body" style="max-height:76vh;overflow-y:auto;">
+      <input type="hidden" id="nafCvEmpId">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:8px 12px;margin-bottom:10px;">
+        <div style="font-size:12px;color:#4c1d95;">
+          <strong>Mẫu chuẩn Quỹ Phát triển KH&amp;CN Quốc gia (NAFOSTED):</strong> Dữ liệu cơ bản tự động liên kết từ Hồ sơ Nhân sự; bạn có thể bổ sung chi tiết và bấm <strong>Xem &amp; In A4</strong>.
+        </div>
+        <button type="button" class="btn btn-primary btn-xs" style="background:#6d28d9;border-color:#6d28d9;" onclick="saveAndPrintNafostedCv(true)">Xem &amp; In A4 Chuẩn NAFOSTED</button>
+      </div>
+
+      <div style="font-size:12px;font-weight:800;color:#4c1d95;margin:6px 0;">I. THÔNG TIN CHUNG</div>
+      <div class="grid-3" style="gap:8px;">
+        <div class="form-group"><label>Họ và tên:</label><input id="nafFullName" type="text" class="form-control"></div>
+        <div class="form-group"><label>Ngày sinh / Giới tính:</label><input id="nafDobGender" type="text" class="form-control" placeholder="VD: 15/06/1990 — Nam"></div>
+        <div class="form-group"><label>Học hàm / Học vị (Năm đạt):</label><input id="nafDegree" type="text" class="form-control" placeholder="VD: Thạc sĩ Y học (2018)"></div>
+      </div>
+      <div class="grid-3" style="gap:8px;">
+        <div class="form-group"><label>Chức danh / Chức vụ:</label><input id="nafPosition" type="text" class="form-control"></div>
+        <div class="form-group"><label>Điện thoại / Email:</label><input id="nafContact" type="text" class="form-control"></div>
+        <div class="form-group"><label>Mã ORCID / Google Scholar:</label><input id="nafOrcid" type="text" class="form-control" placeholder="VD: 0000-0002-xxxx-xxxx"></div>
+      </div>
+      <div class="form-group"><label>Đơn vị công tác &amp; Hướng nghiên cứu chính:</label><input id="nafResearchField" type="text" class="form-control" placeholder="VD: Di truyền Y học, Sinh học phân tử, Quản lý chất lượng xét nghiệm ISO 15189..."></div>
+
+      <div style="font-size:12px;font-weight:800;color:#4c1d95;margin:6px 0;">II. QUÁ TRÌNH ĐÀO TẠO (Mỗi dòng 1 bậc: Thời gian | Cơ sở đào tạo | Chuyên ngành | Bằng cấp)</div>
+      <div class="form-group"><textarea id="nafEducation" class="form-control" rows="3" placeholder="2010–2016 | Đại học Y Hà Nội | Bác sĩ Đa khoa / Cử nhân XN | Đại học&#10;2016–2018 | Đại học Y Hà Nội | Di truyền Y học | Thạc sĩ"></textarea></div>
+
+      <div style="font-size:12px;font-weight:800;color:#4c1d95;margin:6px 0;">III. QUÁ TRÌNH CÔNG TÁC (Mỗi dòng 1 giai đoạn: Thời gian | Vị trí công tác | Đơn vị)</div>
+      <div class="form-group"><textarea id="nafCareer" class="form-control" rows="3" placeholder="2024–nay | Phụ trách Đơn nguyên Di truyền &amp; SHPT | Khoa Xét nghiệm – Bệnh viện Nhi Hà Nội"></textarea></div>
+
+      <div style="font-size:12px;font-weight:800;color:#4c1d95;margin:6px 0;">IV. TRÌNH ĐỘ NGOẠI NGỮ</div>
+      <div class="form-group"><input id="nafLanguage" type="text" class="form-control" placeholder="VD: Tiếng Anh — Nghe: Tốt, Nói: Tốt, Đọc: Tốt, Viết: Tốt (IELTS 6.5 / B2)"></div>
+
+      <div style="font-size:12px;font-weight:800;color:#4c1d95;margin:6px 0;">V. CÁC CÔNG TRÌNH KHOA HỌC ĐÃ CÔNG BỐ (Bài báo ISI/Scopus, Tạp chí trong nước, Sách, Sáng chế — Mỗi dòng 1 công trình)</div>
+      <div class="form-group"><textarea id="nafPublications" class="form-control" rows="3" placeholder="1. Tác giả (Năm). Tên bài báo. Tên Tạp chí (ISI/Scopus/Trong nước), Tập(Số), Trang. DOI..."></textarea></div>
+
+      <div style="font-size:12px;font-weight:800;color:#4c1d95;margin:6px 0;">VI. CÁC ĐỀ TÀI, DỰ ÁN KH&amp;CN ĐÃ VÀ ĐANG THAM GIA (Mỗi dòng 1 đề tài: Tên đề tài | Cấp | Thời gian | Vai trò | Tình trạng)</div>
+      <div class="form-group"><textarea id="nafProjects" class="form-control" rows="3" placeholder="Nghiên cứu đặc điểm đột biến gen Thalassemia ở trẻ em | Cấp Thành phố / Cơ sở | 2025–2027 | Chủ nhiệm | Đang thực hiện"></textarea></div>
+
+      <div style="font-size:12px;font-weight:800;color:#4c1d95;margin:6px 0;">VII. GIẢI THƯỞNG KH&amp;CN &amp; KINH NGHIỆM HƯỚNG DẪN HỌC VIÊN / NGHIÊN CỨU SINH</div>
+      <div class="form-group" style="margin-bottom:0;"><textarea id="nafAwards" class="form-control" rows="2" placeholder="Giải thưởng KH&amp;CN, Bằng khen, số lượng học viên/sinh viên đã hướng dẫn..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" onclick="closeModal('modalNafostedCv')">Đóng</button>
+      <button type="button" class="btn btn-success" onclick="saveAndPrintNafostedCv(false)">Lưu Lý lịch KH</button>
+      <button type="button" class="btn btn-primary" style="background:#6d28d9;border-color:#6d28d9;" onclick="saveAndPrintNafostedCv(true)">Lưu &amp; In A4 (NAFOSTED)</button>
+    </div>
+  </div>
+</div>
+
+<style id="v42_18_polish_css">
+  /* Thu gọn danh sách nhân sự ở cột trái để cân đối với khối bên phải, không kéo dài khoảng trắng */
+  #tab-hr_capa .hr-master-detail { align-items: start !important; }
+  #tab-hr_capa .hr-master-detail > .card:first-child { max-height: 680px !important; height: auto !important; }
+  #hrStaffMasterList { max-height: 550px !important; overflow-y: auto !important; padding-right: 4px; }
+  #hrStaffMasterList .hr-staff-item,
+  #hrStaffMasterList > div { padding: 7px 10px !important; margin-bottom: 6px !important; }
+</style>
+
+<script id="v42_18_engine">
+(function() {
+  // Helper: current local datetime string for <input type="datetime-local">
+  window.getLocalDatetimeInputValue = function() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  };
+  window.getLocalDateInputValue = function(offsetDays) {
+    const d = new Date(Date.now() + (offsetDays || 0) * 86400000);
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  };
+  window.formatDatetimeLocalToVn = function(val) {
+    if (!val) return (typeof getNowVnDateTime === "function") ? getNowVnDateTime() : new Date().toLocaleString("vi-VN");
+    const [datePart, timePart] = String(val).split("T");
+    if (!datePart) return val;
+    const [y, m, d] = datePart.split("-");
+    return `${d}/${m}/${y} ${timePart || "00:00"}`;
+  };
+
+  // Helper: populate any staff <select> from HR_STAFF (5D_NS_HoSoNhanSu) and auto-select current logged-in user
+  window.populateStaffDropdownV42 = function(selectId, preferCurrentUser = true) {
+    const sel = document.getElementById(selectId);
+    if (!sel) return;
+    const staffList = (typeof HR_STAFF !== "undefined" && Array.isArray(HR_STAFF)) ? HR_STAFF : [];
+    const curId = String((window.CURRENT_USER_OBJ && window.CURRENT_USER_OBJ.maNV) || window.CURRENT_USER_ID || document.getElementById("currentUserSelect")?.value || "").trim();
+    const curName = String((window.CURRENT_USER_OBJ && window.CURRENT_USER_OBJ.name) || "").trim();
+    const opts = [];
+    const seen = new Set();
+    staffList.forEach(s => {
+      const id = String(s.maNV || "").trim();
+      const name = String(s.fullName || s.labelHienThi || id).trim();
+      const dept = String(s.dept || "").trim();
+      const val = `${name} (${id})`;
+      if (id && !seen.has(id)) {
+        seen.add(id);
+        opts.push({ id, val, label: `${name} — ${id}${dept ? " (" + dept + ")" : ""}` });
+      }
+    });
+    if (curId && !seen.has(curId)) {
+      const val = curName ? `${curName} (${curId})` : curId;
+      opts.unshift({ id: curId, val, label: val });
+    }
+    sel.innerHTML = opts.map(o => `<option value="${o.val.replace(/"/g, "&quot;")}" data-manv="${o.id}">${o.label}</option>`).join("");
+    if (preferCurrentUser && curId) {
+      const match = opts.find(o => o.id.toUpperCase() === curId.toUpperCase());
+      if (match) sel.value = match.val;
+    }
+  };
+
+  // 1. FILTER STOCK > 0 (FEFO SORTED) IN ISSUE KIT DROPDOWN
+  window.refreshIssueLotDropdownFefo = function() {
+    const issueSel = document.getElementById("issueLotSelect");
+    if (!issueSel || typeof REAGENT_LOTS === "undefined") return;
+    const available = REAGENT_LOTS
+      .filter(l => (parseFloat(l.stock) || 0) > 0)
+      .slice()
+      .sort((a, b) => (parseInt(a.daysLeft, 10) || 9999) - (parseInt(b.daysLeft, 10) || 9999));
+    if (!available.length) {
+      issueSel.innerHTML = `<option value="">-- Không có lô hóa chất nào còn tồn trong kho chẵn --</option>`;
+      return;
+    }
+    issueSel.innerHTML = available.map(l => {
+      const expTxt = l.exp || l.expiry || "N/A";
+      const daysTxt = (l.daysLeft != null && !isNaN(l.daysLeft)) ? ` • còn ${l.daysLeft} ngày` : "";
+      return `<option value="${String(l.lot).replace(/"/g,"&quot;")}">[${l.lot}] ${l.name} (EXP: ${expTxt}${daysTxt} | Tồn: ${l.stock} ${l.unit || "Test"})</option>`;
+    }).join("");
+  };
+
+  // Hook renderInventoryAll so issueLotSelect always filters stock > 0
+  if (typeof window.renderInventoryAll === "function") {
+    const origRenderInv = window.renderInventoryAll;
+    window.renderInventoryAll = function() {
+      origRenderInv.apply(this, arguments);
+      window.refreshIssueLotDropdownFefo();
+      window.populateQuickL2lDatalist();
+    };
+  }
+
+  // 2. ENHANCED RECEIVE LOT & ISSUE KIT HANDLERS WITH FULL TRACEABILITY
+  window.handleReceiveLot = function(e) {
+    e.preventDefault();
+    const fkId = (document.getElementById("lotCatalogSelect")?.value || "").trim();
+    const name = (document.getElementById("lotNameInput")?.value || "").trim();
+    const lot = (document.getElementById("lotNumberInput")?.value || "").trim();
+    const exp = (document.getElementById("lotExpInput")?.value || "").trim();
+    const qty = parseInt(document.getElementById("lotQtyInput")?.value || "0", 10) || 0;
+    const temp = (document.getElementById("lotTempInput")?.value || "2-8°C").trim();
+    const cqa = document.getElementById("lotCqaSelect")?.value || "Đạt CQA";
+    const verify = document.getElementById("lotVerificationSelect")?.value || "Đạt";
+    const recvTimeRaw = document.getElementById("lotReceiveTimeInput")?.value || "";
+    const recvTimeVn = window.formatDatetimeLocalToVn(recvTimeRaw);
+    const receiver = (document.getElementById("lotReceiverSelect")?.value || "").trim();
+    const supplier = (document.getElementById("lotSupplierInput")?.value || "").trim();
+
+    if (qty <= 0) { showToast("Số lượng nhập phải lớn hơn 0.", "#dc2626"); return; }
+    if (cqa.includes("Không đạt")) {
+      showToast("Chặn Nhập Kho: Lô hóa chất KHÔNG ĐẠT kiểm tra chất lượng nhận hàng (CQA)!", "#dc2626");
+      return;
+    }
+    let daysLeft = 365;
+    if (exp) {
+      const diff = Math.ceil((new Date(exp).getTime() - Date.now()) / 86400000);
+      if (!isNaN(diff)) daysLeft = diff;
+      if (daysLeft <= 0) {
+        showToast("Chặn Nhập Kho (ISO 6.6): Lô hóa chất đã hết hạn sử dụng (" + exp + ")!", "#dc2626");
+        return;
+      }
+    }
+    const catRec = (window.V42_DM_HOACHAT_VATTU || []).find(r => String(r.ID_HoaChat || "").trim() === fkId);
+    const dept = (catRec && catRec.Bo_Phan) ? catRec.Bo_Phan : ((typeof GLOBAL_DEPT !== "undefined" && GLOBAL_DEPT !== "ALL") ? GLOBAL_DEPT : "Di truyền & SHPT");
+    const fefoStatus = daysLeft <= 30 ? "Cảnh báo cận hạn FEFO" : (daysLeft <= 90 ? "Ưu tiên FEFO" : "Đang sử dụng an toàn");
+
+    REAGENT_LOTS.unshift({
+      lot,
+      labelHienThi: `[${lot}] ${name}`,
+      id41: fkId || "",
+      maDuoc: (catRec && catRec.Ma_Duoc_BV) || "",
+      hospCode: (catRec && catRec.Ma_Duoc_BV) || "",
+      name,
+      dept,
+      analyzer: (catRec && catRec.He_Thong_May) || "",
+      qtxn: "",
+      normPerTest: "1 Rxn",
+      exp, expiry: exp, daysLeft,
+      temp, storage: temp,
+      openStock: 0, openingStock: 0,
+      inQty: qty, outQty: 0,
+      stock: qty, stockBoxes: qty,
+      openKitRxn: 0,
+      minStock: (catRec && Number(catRec.Ton_Toi_Thieu)) || 100,
+      unit: (catRec && catRec.Don_Vi_Tinh) || "Test",
+      freezeThaw: 0, freezeCount: 0, maxFreeze: 5,
+      cqa, lotVerify: verify, fefoStatus,
+      receivedAt: recvTimeVn, receivedBy: receiver, supplier
+    });
+
+    if (typeof LIMS_DEDUCTION_LOGS !== "undefined") {
+      LIMS_DEDUCTION_LOGS.unshift({
+        txId: `IN-LOT-${String(LIMS_DEDUCTION_LOGS.length + 1).padStart(3, "0")}`,
+        time: recvTimeVn,
+        batchType: "Nhập Kho Lô Mới",
+        batchId: `IN-${lot}`,
+        protocolOrEquip: `${dept} • Người nhập: ${receiver}${supplier ? " • Giao: " + supplier : ""}`,
+        reagentName: name,
+        lotCode: lot,
+        backupLot: "",
+        tonDauMo: 0, nMau: 0, nChung: 0, nHaoHut: 0, totalDeducted: 0, usedLot1: 0, usedLot2: 0,
+        autoOpenedRxn: 0, tonCuoiMo: 0, tonKhoChanDau: 0, tonKhoChanCuoi: qty,
+        status: `Nhập kho (+${qty} ${(catRec && catRec.Don_Vi_Tinh) || "Test"}) • ${receiver}`
+      });
+    }
+    renderInventoryAll();
+    closeModal("modalReceiveLot");
+    commitDatabaseTransaction("3A_Kho_TonTheoLot", `Nhập kho lô ${lot} (+${qty}) • Người nhập: ${receiver}`, lot, "ADD_LOT");
+    commitDatabaseTransaction("3B_Kho_NhatKy_GiaoDich", `Ghi nhật ký nhập kho lô ${lot} • ${receiver}`);
+    showToast(`Đã nhập kho lô <strong>${lot}</strong> (+${qty}) • Người nhập: <strong>${receiver}</strong>`, "#059669");
+  };
+
+  window.handleIssueKit = function(e) {
+    e.preventDefault();
+    const lotId = document.getElementById("issueLotSelect")?.value || "";
+    const qty = parseFloat(document.getElementById("issueQtyInput")?.value || "0");
+    const issueTimeVn = window.formatDatetimeLocalToVn(document.getElementById("issueTimeInput")?.value || "");
+    const issuer = (document.getElementById("issueIssuerSelect")?.value || "").trim();
+    const recipient = (document.getElementById("issueRecipientSelect")?.value || "").trim();
+
+    const item = REAGENT_LOTS.find(l => l.lot === lotId);
+    if (!item) { showToast("Vui lòng chọn lô hóa chất còn tồn trong kho.", "#dc2626"); return; }
+    if (isNaN(qty) || qty <= 0) { showToast("Số lượng xuất mở hộp phải lớn hơn 0.", "#dc2626"); return; }
+    const curStock = parseFloat(item.stock) || 0;
+    if (curStock <= 0 || qty > curStock) {
+      showToast(`Chặn xuất vượt tồn Kho Chẵn: Lô <strong>${lotId}</strong> chỉ còn <strong>${curStock} ${item.unit || "Test"}</strong>!`, "#dc2626");
+      return;
+    }
+    const oldOpen = parseFloat(item.openKitRxn) || 0;
+    item.outQty = Number(((parseFloat(item.outQty) || 0) + qty).toFixed(2));
+    item.stock = Number((curStock - qty).toFixed(2));
+    item.stockBoxes = item.stock;
+    item.openKitRxn = Number((oldOpen + qty).toFixed(2));
+
+    if (typeof LIMS_DEDUCTION_LOGS !== "undefined") {
+      LIMS_DEDUCTION_LOGS.unshift({
+        txId: `ISS-OPEN-${String(LIMS_DEDUCTION_LOGS.length + 1).padStart(3, "0")}`,
+        time: issueTimeVn,
+        batchType: "Xuất Mở Hộp Sử dụng",
+        batchId: `OPEN-${lotId}`,
+        protocolOrEquip: `${item.dept || "Khoa XN"} • Phát: ${issuer} → Nhận: ${recipient}`,
+        reagentName: item.name,
+        lotCode: lotId,
+        backupLot: "",
+        tonDauMo: oldOpen, nMau: 0, nChung: 0, nHaoHut: 0, totalDeducted: 0, usedLot1: 0, usedLot2: 0,
+        autoOpenedRxn: qty, tonCuoiMo: item.openKitRxn,
+        tonKhoChanDau: curStock, tonKhoChanCuoi: item.stock,
+        status: `Xuất mở nắp (+${qty} ${item.unit || "Test"}) • Phát: ${issuer} / Nhận: ${recipient}`
+      });
+    }
+    renderInventoryAll();
+    closeModal("modalIssueKit");
+    commitDatabaseTransaction("3A_Kho_TonTheoLot", `Xuất mở nắp lô ${lotId} (-${qty}) • Phát: ${issuer} • Nhận: ${recipient}`, lotId, "ISSUE_LOT");
+    commitDatabaseTransaction("3B_Kho_NhatKy_GiaoDich", `Ghi nhật ký xuất mở hộp lô ${lotId}`);
+    showToast(`Đã xuất mở nắp <strong>${qty} ${item.unit || "Test"}</strong> lô <strong>${lotId}</strong> (Phát: ${issuer} → Nhận: ${recipient})!`, "#0284c7");
+  };
+
+  // 3. LOT-TO-LOT FK HELPERS
+  window.populateQuickL2lDatalist = function() {
+    const dl = document.getElementById("quickL2lReagentsList");
+    if (!dl) return;
+    const names = new Set();
+    (window.V42_DM_HOACHAT_VATTU || []).forEach(r => { if (r.Ten_HoaChat) names.add(r.Ten_HoaChat); });
+    (typeof REAGENT_LOTS !== "undefined" ? REAGENT_LOTS : []).forEach(l => { if (l.name) names.add(l.name); });
+    dl.innerHTML = Array.from(names).map(n => `<option value="${String(n).replace(/"/g,"&quot;")}"></option>`).join("");
+  };
+
+  window.populateL2lLotSuggestions = function(reagentName) {
+    const dl = document.getElementById("l2lLotsDatalist");
+    if (!dl || typeof REAGENT_LOTS === "undefined") return;
+    const q = String(reagentName || "").trim().toLowerCase();
+    const matched = q ? REAGENT_LOTS.filter(l => String(l.name || "").toLowerCase().includes(q)) : REAGENT_LOTS;
+    const list = matched.length ? matched : REAGENT_LOTS;
+    dl.innerHTML = list.map(l => `<option value="${String(l.lot).replace(/"/g,"&quot;")}">${l.name} (EXP: ${l.exp || ""} | Tồn: ${l.stock})</option>`).join("");
+  };
+
+  window.populateL2lFkControls = function() {
+    const dept = (document.getElementById("l2lDeptSelect")?.value || "").trim();
+    const eqSel = document.getElementById("l2lAnalyzerInput");
+    if (eqSel && typeof EQUIPMENTS !== "undefined") {
+      const eqs = EQUIPMENTS.filter(e => !dept || String(e.dept || "").includes(dept.split("–")[0].trim()));
+      const list = eqs.length ? eqs : EQUIPMENTS;
+      eqSel.innerHTML = list.map(e => `<option value="${e.name} (${e.id})">[${e.id}] ${e.name}</option>`).join("");
+    }
+    const rSel = document.getElementById("l2lReagentInput");
+    if (rSel) {
+      const seen = new Set();
+      const opts = [];
+      (window.V42_DM_HOACHAT_VATTU || []).forEach(r => {
+        const n = String(r.Ten_HoaChat || "").trim();
+        if (n && !seen.has(n)) { seen.add(n); opts.push(`<option value="${n.replace(/"/g,"&quot;")}">[${r.ID_HoaChat || "DM"}] ${n}</option>`); }
+      });
+      (typeof REAGENT_LOTS !== "undefined" ? REAGENT_LOTS : []).forEach(l => {
+        const n = String(l.name || "").trim();
+        if (n && !seen.has(n)) { seen.add(n); opts.push(`<option value="${n.replace(/"/g,"&quot;")}">${n}</option>`); }
+      });
+      rSel.innerHTML = `<option value="">-- Chọn hóa chất từ danh mục kho --</option>` + opts.join("");
+      window.populateL2lLotSuggestions(rSel.value);
+    }
+    const dt = document.getElementById("l2lDateInput");
+    if (dt && !dt.value) dt.value = window.getLocalDateInputValue(0);
+    window.populateStaffDropdownV42("l2lEvaluatorSelect", true);
+  };
+
+  window.handleAddLotVerify = function(e) {
+    e.preventDefault();
+    const dtRaw = document.getElementById("l2lDateInput")?.value || "";
+    const dtVn = dtRaw ? dtRaw.split("-").reverse().join("/") : ((typeof getTodayVnDate === "function") ? getTodayVnDate() : "");
+    const evalName = document.getElementById("l2lEvaluatorSelect")?.value || (document.getElementById("currentUserSelect")?.value || "");
+    LOT_VERIFICATIONS.unshift({
+      id: "L2L-2026-" + String(LOT_VERIFICATIONS.length + 1).padStart(2, "0"),
+      date: dtVn,
+      dept: document.getElementById("l2lDeptSelect").value,
+      reagent: document.getElementById("l2lReagentInput").value,
+      oldLot: document.getElementById("l2lOldLotInput").value,
+      newLot: document.getElementById("l2lNewLotInput").value,
+      analyzer: document.getElementById("l2lAnalyzerInput").value,
+      samplesTested: "5 mẫu bệnh nhân + 2 mức IQC",
+      oldResult: document.getElementById("l2lOldResInput").value,
+      newResult: document.getElementById("l2lNewResInput").value,
+      diff: document.getElementById("l2lDiffInput").value,
+      conclusion: "ĐẠT - Cho phép đưa vào sử dụng",
+      evaluator: evalName
+    });
+    renderInventoryAll();
+    closeModal("modalLotVerify");
+    showToast(`Đã lưu biên bản Đánh giá Lô mới (Người đánh giá: <strong>${evalName}</strong>)!`, "#059669");
+  };
+
+  // 4. EQA 4-STAGE & QUANT/QUAL HANDLER
+  window.onEqaModalModeChange = function() {
+    const mode = document.getElementById("eqaEvalModeSelect")?.value || "QUANT";
+    const stage = parseInt(document.getElementById("eqaStageSelect")?.value || "3", 10);
+    const qBox = document.getElementById("eqaQuantFieldsBox");
+    const qlBox = document.getElementById("eqaQualFieldsBox");
+    if (qBox) qBox.style.display = (mode === "QUANT" && stage >= 2) ? "grid" : "none";
+    if (qlBox) qlBox.style.display = (mode === "QUAL" && stage >= 2) ? "grid" : "none";
+    const btn = document.getElementById("btnSubmitEqaModal");
+    if (btn) {
+      btn.textContent = stage === 1 ? "Đăng ký Tiếp nhận Mẫu EQA" : (stage === 2 ? "Lưu Kết quả Đã Gửi EQA" : (mode === "QUANT" ? "Tính SDI & Lưu Hồ sơ EQA" : "Lưu Kết quả Đánh giá EQA"));
+    }
+  };
+
+  window.handleAddEqa = function(e) {
+    e.preventDefault();
+    const stage = parseInt(document.getElementById("eqaStageSelect")?.value || "3", 10);
+    const mode = document.getElementById("eqaEvalModeSelect")?.value || "QUANT";
+    const org = document.getElementById("eqaOrgSelect")?.value || "";
+    const deptEquip = (document.getElementById("eqaDeptEquipSelect")?.value || "Di truyền & SHPT|CFX Opus 96 Dx").split("|");
+    const sampleCode = (document.getElementById("eqaSampleCode")?.value || "").trim();
+    const analyte = (document.getElementById("eqaAnalyteInput")?.value || "").trim();
+    const recvDate = document.getElementById("eqaRecvDateInput")?.value || window.getLocalDateInputValue(0);
+    const dueDate = document.getElementById("eqaDueDateInput")?.value || window.getLocalDateInputValue(14);
+    const submitDate = document.getElementById("eqaSubmitDateInput")?.value || (stage >= 2 ? window.getLocalDateInputValue(0) : "");
+    const operator = document.getElementById("eqaOperatorSelect")?.value || "";
+    const sampleCond = document.getElementById("eqaSampleCondSelect")?.value || "";
+    const note = (document.getElementById("eqaNoteInput")?.value || "").trim();
+
+    let labVal = "", peerMean = "", peerSd = "", sdi = 0, biasPct = 0, isFail = false, statusTxt = "", clinTxt = "";
+    const stageMap = {
+      1: { step: 2, name: "Bước 1/4: Đã nhận mẫu EQA – Chờ thực hiện" },
+      2: { step: 4, name: "Bước 2/4: Đã gửi KQ lên cổng EQA – Chờ báo cáo" },
+      3: { step: 5, name: "Bước 3/4: Đã có Báo cáo EQA & Đánh giá" },
+      4: { step: 6, name: "Bước 4/4: Hoàn tất Xem xét Lãnh đạo & Lưu hồ sơ" }
+    };
+    const stInfo = stageMap[stage] || stageMap[3];
+
+    if (stage <= 2) {
+      statusTxt = stage === 1 ? "CHỜ THỰC HIỆN (Đã nhận mẫu)" : "CHỜ BÁO CÁO EQA (Đã gửi KQ)";
+      clinTxt = stage === 1 ? `Tình trạng mẫu: ${sampleCond}` : `Đã gửi kết quả ngày ${submitDate}`;
+      if (mode === "QUANT") labVal = document.getElementById("eqaLabVal")?.value || "";
+      else labVal = document.getElementById("eqaQualLabResult")?.value || "";
+    } else if (mode === "QUANT") {
+      labVal = parseFloat(document.getElementById("eqaLabVal")?.value);
+      peerMean = parseFloat(document.getElementById("eqaPeerMean")?.value);
+      peerSd = parseFloat(document.getElementById("eqaPeerSd")?.value);
+      if (isNaN(labVal) || isNaN(peerMean) || isNaN(peerSd) || peerSd === 0) {
+        showToast("Vui lòng nhập đầy đủ Kết quả Lab, Peer Mean và Peer SD (> 0) để tính SDI!", "#dc2626");
+        return;
+      }
+      sdi = Number(((labVal - peerMean) / peerSd).toFixed(2));
+      biasPct = Number((((labVal - peerMean) / (peerMean || 1)) * 100).toFixed(2));
+      isFail = Math.abs(sdi) > 2.0;
+      statusTxt = isFail ? `KHÔNG ĐẠT (|SDI| = ${Math.abs(sdi).toFixed(2)} > 2.0 — Mở CAPA)` : `ĐẠT (|SDI| = ${Math.abs(sdi).toFixed(2)} ≤ 2.0)`;
+      clinTxt = isFail ? (note || "Cảnh báo sai lệch — Bắt buộc đối chiếu mẫu BN lưu & mở CAPA") : (note || "An toàn — Không phát sinh sai lệch trên mẫu bệnh nhân");
+    } else {
+      labVal = (document.getElementById("eqaQualLabResult")?.value || "").trim();
+      peerMean = (document.getElementById("eqaQualTargetResult")?.value || "").trim();
+      const verdict = document.getElementById("eqaQualVerdict")?.value || "PASS";
+      isFail = verdict === "FAIL";
+      statusTxt = verdict === "PENDING" ? "CHỜ BÁO CÁO EQA" : (isFail ? "KHÔNG ĐẠT (Lệch đáp án — Mở CAPA)" : "ĐẠT (Khớp 100% đáp án EQA)");
+      clinTxt = isFail ? (note || "Sai lệch định tính — Bắt buộc rà soát nguyên nhân & mở CAPA") : (note || `KQ Lab: ${labVal || "—"} | Đáp án: ${peerMean || "—"}`);
+    }
+
+    const newId = "EQA-2026-" + String(EQA_PROGRAMS.length + 1).padStart(2, "0");
+    EQA_PROGRAMS.unshift({
+      id: newId,
+      type: mode === "QUAL" ? "EQA_QUAL" : "EQA_PT",
+      typeBadge: mode === "QUAL" ? "Ngoại kiểm Định tính" : "Ngoại kiểm Định lượng",
+      dept: deptEquip[0] || "Di truyền & SHPT",
+      org,
+      program: analyte ? `${sampleCode} — ${analyte}` : sampleCode,
+      analyzer: deptEquip[1] || "",
+      machine: deptEquip[1] || "",
+      sampleCode,
+      recvDate, receivedDate: recvDate,
+      dueDate, deadline: dueDate,
+      submitDate, sentDate: submitDate,
+      labVal, peerMean, peerSd, sdi, biasPct,
+      concordance: stage <= 2 ? "Đang thực hiện" : (isFail ? "Không đạt — Mở CAPA" : "100% (Đạt chuẩn)"),
+      agreement: stage <= 2 ? "Đang thực hiện" : (isFail ? "Không đạt — Mở CAPA" : "100% (Đạt chuẩn)"),
+      stage: stInfo.step, step: stInfo.step, stageName: stInfo.name,
+      operator, nextOperator: "",
+      retainedSamplesChecked: isFail ? "Bắt buộc đối chiếu mẫu BN lưu" : "Đạt yêu cầu ISO 15189",
+      patientCompare: isFail ? "Bắt buộc đối chiếu mẫu BN lưu" : "Đạt yêu cầu ISO 15189",
+      clinicalImpact: clinTxt, clinicalRisk: clinTxt,
+      status: statusTxt,
+      capaRef: isFail ? "Cần mở CAPA" : ""
+    });
+    if (typeof renderEqaTable === "function") renderEqaTable();
+    closeModal("modalEqa");
+    commitDatabaseTransaction("4E_EQA_NgoaiKiem", `Lưu đợt Ngoại kiểm ${newId} (${sampleCode}) — ${statusTxt}`);
+    showToast(`Đã lưu hồ sơ Ngoại kiểm <strong>${newId}</strong> (${stInfo.name})!`, isFail ? "#dc2626" : "#059669");
+  };
+
+  // 5. QUALITATIVE IQC ADAPTIVE FORM BY DEPARTMENT
+  window.onQualIqcDeptChange = function() {
+    const dept = document.getElementById("qualDeptSelect")?.value || "Di truyền & SHPT";
+    const eqSel = document.getElementById("qualEquipInput");
+    if (eqSel && typeof EQUIPMENTS !== "undefined") {
+      const key = dept.split("–")[0].trim();
+      const filtered = EQUIPMENTS.filter(e => String(e.dept || "").includes(key));
+      const list = filtered.length ? filtered : EQUIPMENTS;
+      eqSel.innerHTML = list.map(e => `<option value="${e.name} (${e.id})">[${e.id}] ${e.name}</option>`).join("");
+    }
+    const lotDl = document.getElementById("qualLotDatalist");
+    if (lotDl && typeof REAGENT_LOTS !== "undefined") {
+      const key = dept.split("–")[0].trim();
+      const lots = REAGENT_LOTS.filter(l => (parseFloat(l.stock) > 0 || parseFloat(l.openKitRxn) > 0) && String(l.dept || "").includes(key));
+      const list = lots.length ? lots : REAGENT_LOTS;
+      lotDl.innerHTML = list.map(l => `<option value="${l.name} (Lot: ${l.lot})"></option>`).join("");
+    }
+    const pcLbl = document.getElementById("qualPcLabel");
+    const ncLbl = document.getElementById("qualNcLabel");
+    const icLbl = document.getElementById("qualIcLabel");
+    const pcSel = document.getElementById("qualPcSelect");
+    const ncSel = document.getElementById("qualNcSelect");
+    const icInp = document.getElementById("qualIcInput");
+
+    if (dept.includes("Vi sinh")) {
+      if (pcLbl) pcLbl.textContent = "Chủng chuẩn ATCC (Chứng Dương):";
+      if (ncLbl) ncLbl.textContent = "Kiểm tra Vô trùng Môi trường (Âm):";
+      if (icLbl) icLbl.textContent = "Đường kính Vòng vô khuẩn / CLSI:";
+      if (pcSel) pcSel.innerHTML = `<option value="ĐẠT: Mọc tốt & Đúng chủng chuẩn ATCC">ĐẠT: Mọc tốt &amp; Đúng chủng chuẩn ATCC</option><option value="ĐẠT: Phản ứng sinh hóa / Gram đúng chuẩn">ĐẠT: Phản ứng sinh hóa / Nhuộm Gram đúng chuẩn</option><option value="KHÔNG ĐẠT: Chủng chuẩn không mọc / Sai định danh">KHÔNG ĐẠT: Chủng chuẩn không mọc / Sai định danh</option>`;
+      if (ncSel) ncSel.innerHTML = `<option value="ĐẠT: Môi trường vô trùng hoàn toàn">ĐẠT: Môi trường vô trùng hoàn toàn</option><option value="KHÔNG ĐẠT: Ngoại nhiễm môi trường nuôi cấy">KHÔNG ĐẠT: Ngoại nhiễm môi trường nuôi cấy</option>`;
+      if (icInp) icInp.placeholder = "VD: ĐẠT: E. coli ATCC 25922 (Vòng VK trong chuẩn CLSI)";
+    } else if (dept.includes("Giải phẫu bệnh")) {
+      if (pcLbl) pcLbl.textContent = "Mẫu Chứng Dương Mô học / IHC:";
+      if (ncLbl) ncLbl.textContent = "Mẫu Chứng Âm (Negative Control):";
+      if (icLbl) icLbl.textContent = "Chất lượng Nhuộm H&E & Cắt lát:";
+      if (pcSel) pcSel.innerHTML = `<option value="ĐẠT: Bắt màu đặc hiệu đúng vị trí & cường độ">ĐẠT: Bắt màu đặc hiệu đúng vị trí &amp; cường độ</option><option value="KHÔNG ĐẠT: Không bắt màu / Bắt màu yếu">KHÔNG ĐẠT: Không bắt màu / Bắt màu yếu</option>`;
+      if (ncSel) ncSel.innerHTML = `<option value="ĐẠT: Không bắt màu nền (Background âm tính)">ĐẠT: Không bắt màu nền (Background âm tính)</option><option value="KHÔNG ĐẠT: Dương tính giả / Nền bẩn">KHÔNG ĐẠT: Dương tính giả / Nền bẩn</option>`;
+      if (icInp) icInp.placeholder = "VD: ĐẠT: Nhân bắt màu Hematoxylin rõ, bào tương Eosin đều";
+    } else if (dept.includes("Huyết học") || dept.includes("Hóa sinh")) {
+      if (pcLbl) pcLbl.textContent = "Chứng Dương (PC / Hồng cầu mẫu):";
+      if (ncLbl) ncLbl.textContent = "Chứng Âm (NC / Auto-control):";
+      if (icLbl) icLbl.textContent = "Vạch Chứng nội (C) / Độ ngưng kết:";
+      if (pcSel) pcSel.innerHTML = `<option value="ĐẠT: Phản ứng dương tính rõ (4+ / Vạch T & C rõ)">ĐẠT: Dương tính rõ (4+ / Vạch T &amp; C rõ)</option><option value="KHÔNG ĐẠT: Chứng dương âm tính / Phản ứng yếu">KHÔNG ĐẠT: Chứng dương âm tính / Yếu</option>`;
+      if (ncSel) ncSel.innerHTML = `<option value="ĐẠT: Âm tính hoàn toàn (Không ngưng kết chéo)">ĐẠT: Âm tính hoàn toàn (Không ngưng kết chéo)</option><option value="KHÔNG ĐẠT: Dương tính giả / Tự ngưng kết">KHÔNG ĐẠT: Dương tính giả / Tự ngưng kết</option>`;
+      if (icInp) icInp.placeholder = "VD: ĐẠT: Vạch chứng nội (C) hiện rõ nét";
+    } else {
+      if (pcLbl) pcLbl.textContent = "Kết quả Chứng Dương (PC):";
+      if (ncLbl) ncLbl.textContent = "Kết quả Chứng Âm (NC / NTC):";
+      if (icLbl) icLbl.textContent = "Chứng Nội (IC) / Chất lượng Băng G:";
+      if (pcSel) pcSel.innerHTML = `<option value="ĐẠT: Dương tính đúng đích (Ct ≤ 35)">ĐẠT: Dương tính đúng đích (Ct ≤ 35)</option><option value="ĐẠT: Đạt độ phân giải băng G ≥ 450 băng">ĐẠT: Độ phân giải băng G ≥ 450 băng (NST)</option><option value="KHÔNG ĐẠT: Chứng dương Âm tính (-)">KHÔNG ĐẠT: Chứng dương Âm tính (-)</option>`;
+      if (ncSel) ncSel.innerHTML = `<option value="ĐẠT: Âm tính hoàn toàn (Không nhiễm chéo)">ĐẠT: Âm tính hoàn toàn (NTC Pass)</option><option value="KHÔNG ĐẠT: Dương tính giả (Nhiễm Amplicon!)">KHÔNG ĐẠT: Dương tính giả (Nhiễm chéo!)</option>`;
+      if (icInp) icInp.placeholder = "VD: ĐẠT: IC Ct = 25.4 (≤ 40) hoặc ≥ 20 cụm phân bào";
+    }
+  };
+
+  window.handleAddQualIqc = function(e) {
+    e.preventDefault();
+    const dept = document.getElementById("qualDeptSelect").value;
+    const timing = document.getElementById("qualTimingSelect").value;
+    const equip = document.getElementById("qualEquipInput").value;
+    const assay = document.getElementById("qualAssayInput").value;
+    const pc = document.getElementById("qualPcSelect").value;
+    const nc = document.getElementById("qualNcSelect").value;
+    const ic = document.getElementById("qualIcInput").value;
+    const timeVn = window.formatDatetimeLocalToVn(document.getElementById("qualTimeInput")?.value || "");
+    const operator = document.getElementById("qualOperatorSelect")?.value || "";
+    const note = (document.getElementById("qualNoteInput")?.value || "").trim();
+    const isValid = !pc.includes("KHÔNG ĐẠT") && !nc.includes("KHÔNG ĐẠT");
+
+    QUALITATIVE_IQC_LOGS.unshift({
+      id: "Q-IQC-2612-" + String(QUALITATIVE_IQC_LOGS.length + 1).padStart(2, "0"),
+      time: timeVn,
+      timing, dept, equip, assay, pc, nc,
+      ic: note ? `${ic} | Ghi chú: ${note}` : ic,
+      valid: isValid,
+      user: operator
+    });
+    if (typeof renderQualitativeIqcTable === "function") renderQualitativeIqcTable();
+    closeModal("modalQualIqc");
+    if (!isValid) {
+      showToast("CẢNH BÁO MẺ ĐỊNH TÍNH KHÔNG HỢP LỆ! Đã khóa trả kết quả mẻ chạy & yêu cầu mở CAPA.", "#dc2626");
+    } else {
+      showToast(`Đã lưu Nhật ký Nội kiểm Định tính (Người thực hiện: <strong>${operator}</strong>)!`, "#059669");
+    }
+  };
+
+  // 6. HOOK openModal TO AUTO-INITIALIZE TRACEABILITY FIELDS & FK DROPDOWNS
+  const origOpenModalV4218 = window.openModal;
+  window.openModal = function(modalId) {
+    if (modalId === "modalReceiveLot") {
+      const dt = document.getElementById("lotReceiveTimeInput");
+      if (dt) dt.value = window.getLocalDatetimeInputValue();
+      window.populateStaffDropdownV42("lotReceiverSelect", true);
+    } else if (modalId === "modalIssueKit") {
+      window.refreshIssueLotDropdownFefo();
+      const dt = document.getElementById("issueTimeInput");
+      if (dt) dt.value = window.getLocalDatetimeInputValue();
+      window.populateStaffDropdownV42("issueIssuerSelect", true);
+      window.populateStaffDropdownV42("issueRecipientSelect", true);
+    } else if (modalId === "modalLotVerify") {
+      window.populateL2lFkControls();
+    } else if (modalId === "modalEqa") {
+      const rDt = document.getElementById("eqaRecvDateInput");
+      const dDt = document.getElementById("eqaDueDateInput");
+      if (rDt && !rDt.value) rDt.value = window.getLocalDateInputValue(0);
+      if (dDt && !dDt.value) dDt.value = window.getLocalDateInputValue(14);
+      window.populateStaffDropdownV42("eqaOperatorSelect", true);
+      window.onEqaModalModeChange();
+    } else if (modalId === "modalQualIqc") {
+      const qDt = document.getElementById("qualTimeInput");
+      if (qDt) qDt.value = window.getLocalDatetimeInputValue();
+      window.populateStaffDropdownV42("qualOperatorSelect", true);
+      window.onQualIqcDeptChange();
+    }
+    if (typeof origOpenModalV4218 === "function") return origOpenModalV4218.apply(this, arguments);
+  };
+
+  // 7. EQUIPMENT LIFECYCLE LOGBOOK ("SỔ LÝ LỊCH THIẾT BỊ" — ISO 15189:2022 Điều 6.4)
+  window.openEquipmentLifecycleLogbook = function(eqId) {
+    const eq = (typeof EQUIPMENTS !== "undefined" ? EQUIPMENTS : []).find(e => e.id === eqId) || (EQUIPMENTS && EQUIPMENTS[0]);
+    if (!eq) return;
+    const maintAll = (typeof MAINT_LOGS !== "undefined" ? MAINT_LOGS : []).filter(m => String(m.equipId || m.equip || "").includes(eq.id) || String(m.equipName || "").includes(eq.name));
+    const calLogs = maintAll.filter(m => String(m.type || "").toLowerCase().includes("hiệu chuẩn") || String(m.type || "").toLowerCase().includes("kiểm định"));
+    const pmLogs = maintAll.filter(m => String(m.type || "").toLowerCase().includes("bảo dưỡng") || String(m.type || "").toLowerCase().includes("bảo trì"));
+    const repairLogs = maintAll.filter(m => String(m.type || "").toLowerCase().includes("sửa chữa") || String(m.type || "").toLowerCase().includes("sự cố") || String(m.type || "").toLowerCase().includes("hỏng"));
+    const trfLogs = (typeof TRANSFER_LOGS !== "undefined" ? TRANSFER_LOGS : []).filter(t => String(t.equipId || t.equip || "").includes(eq.id));
+    const capaLogs = (typeof CAPA_LOGS !== "undefined" ? CAPA_LOGS : []).filter(c => String(c.equipId || c.desc || "").includes(eq.id) || String(c.desc || "").includes(eq.name));
+    const qrSvg = (typeof generateQrSvg === "function") ? generateQrSvg(`${eq.id}|${eq.name}|${eq.serial}|LIFECYCLE`, 95) : "";
+
+    const renderRows = (arr, colsFn, emptyTxt) => arr.length
+      ? arr.map((r, i) => `<tr><td style="text-align:center;">${i+1}</td>${colsFn(r)}</tr>`).join("")
+      : `<tr><td colspan="6" style="text-align:center;color:#64748b;font-style:italic;padding:10px;">${emptyTxt}</td></tr>`;
+
+    const box = document.getElementById("printableDossierContent");
+    if (!box) return;
+    box.innerHTML = `
+      <div style="border:2px solid #0f4c81;border-radius:10px;padding:18px;font-size:12px;color:#0f172a;background:#fff;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f4c81;padding-bottom:10px;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img src="${typeof HCH_LOGO_DATA_URI !== 'undefined' ? HCH_LOGO_DATA_URI : ''}" alt="BV Nhi HN" style="width:58px;height:48px;object-fit:contain;" />
+            <div>
+              <div style="font-size:12px;font-weight:800;color:#0068b5;">SỞ Y TẾ HÀ NỘI • BỆNH VIỆN NHI HÀ NỘI</div>
+              <div style="font-size:14px;font-weight:800;color:#0f172a;">KHOA XÉT NGHIỆM — ${String(eq.dept || "").toUpperCase()}</div>
+              <div style="font-size:11px;color:#475569;">Hồ sơ Vòng đời Thiết bị theo ISO 15189:2022 (Điều 6.4) &amp; QĐ 2429/QĐ-BYT</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="text-align:right;font-size:11px;">
+              <div><strong>Mã sổ:</strong> <code>SLL-${eq.id}</code></div>
+              <div><strong>Biểu mẫu:</strong> BM02.QTQL.KXN.09</div>
+              <div><strong>Ngày xuất:</strong> ${new Date().toLocaleDateString("vi-VN")}</div>
+            </div>
+            ${qrSvg}
+          </div>
+        </div>
+
+        <h2 style="text-align:center;font-size:17px;font-weight:800;color:#0f4c81;margin:6px 0 12px 0;">SỔ LÝ LỊCH &amp; THEO DÕI VÒNG ĐỜI THIẾT BỊ XÉT NGHIỆM</h2>
+
+        <div style="font-weight:800;color:#0f4c81;margin-bottom:6px;">I. THÔNG TIN ĐỊNH DANH &amp; TIẾP NHẬN BAN ĐẦU (IQ / OQ / PQ)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:12px;">
+          <div>• <strong>Mã thiết bị:</strong> <code>${eq.id}</code></div>
+          <div>• <strong>Tên thiết bị:</strong> <strong>${eq.name}</strong></div>
+          <div>• <strong>Model / Chủng loại:</strong> ${eq.model || "—"}</div>
+          <div>• <strong>Số Serial (S/N):</strong> <code>${eq.serial || "—"}</code></div>
+          <div>• <strong>Bộ phận quản lý:</strong> ${eq.dept || "—"}</div>
+          <div>• <strong>Vị trí lắp đặt hiện tại:</strong> ${eq.location || "—"}</div>
+          <div>• <strong>Người phụ trách chính:</strong> <strong>${eq.pic || "—"}</strong></div>
+          <div>• <strong>Tình trạng vận hành:</strong> <strong style="color:${String(eq.opStatus||"").includes("Hỏng")||String(eq.opStatus||"").includes("dừng") ? "#dc2626" : "#059669"};">${eq.opStatus || "Đang hoạt động"}</strong></div>
+          <div>• <strong>Hạn hiệu chuẩn kế tiếp:</strong> ${eq.calDue || "—"}</div>
+          <div>• <strong>Tình trạng hồ sơ kỹ thuật:</strong> ${eq.docStatus || "Đầy đủ"}</div>
+        </div>
+
+        <div style="font-weight:800;color:#0f4c81;margin-bottom:5px;">II. LỊCH SỬ HIỆU CHUẨN – KIỂM ĐỊNH ĐỊNH KỲ (${calLogs.length} bản ghi)</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:12px;font-size:11.5px;">
+          <thead><tr style="background:#e0f2fe;"><th style="width:36px;">STT</th><th>Ngày thực hiện</th><th>Loại công việc</th><th>Đơn vị / Kỹ sư</th><th>Kết quả &amp; Đánh giá MPE</th><th>Trạng thái</th></tr></thead>
+          <tbody>${renderRows(calLogs, r => `<td>${r.date || r.startDate || "—"}</td><td>${r.type || "Hiệu chuẩn"}</td><td>${r.engineer || r.vendor || "—"}</td><td>${r.mpe || r.result || r.note || "Đạt chuẩn"}</td><td><strong>${r.status || "Hoàn thành"}</strong></td>`, "Chưa có bản ghi hiệu chuẩn phát sinh trong kỳ.")}</tbody>
+        </table>
+
+        <div style="font-weight:800;color:#0f4c81;margin-bottom:5px;">III. LỊCH SỬ BẢO DƯỠNG ĐỊNH KỲ (${pmLogs.length} bản ghi)</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:12px;font-size:11.5px;">
+          <thead><tr style="background:#dcfce7;"><th style="width:36px;">STT</th><th>Ngày bảo dưỡng</th><th>Nội dung thực hiện</th><th>Người / Đơn vị thực hiện</th><th>Kết luận nghiệm thu</th><th>Trạng thái</th></tr></thead>
+          <tbody>${renderRows(pmLogs, r => `<td>${r.date || r.startDate || "—"}</td><td>${r.note || r.desc || r.type || "Bảo dưỡng định kỳ"}</td><td>${r.engineer || r.vendor || "—"}</td><td>${r.mpe || r.result || "Hoạt động ổn định"}</td><td><strong>${r.status || "Đạt"}</strong></td>`, "Thực hiện bảo dưỡng hàng ngày/tuần theo SOP vận hành.")}</tbody>
+        </table>
+
+        <div style="font-weight:800;color:#0f4c81;margin-bottom:5px;">IV. LỊCH SỬ SỰ CỐ, SỬA CHỮA, NGHIỆM THU BM09 &amp; CAPA (${repairLogs.length + capaLogs.length} bản ghi)</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:12px;font-size:11.5px;">
+          <thead><tr style="background:#fef3c7;"><th style="width:36px;">STT</th><th>Ngày phát sinh</th><th>Mô tả sự cố / Biện pháp sửa chữa</th><th>Người xử lý / Hãng</th><th>Nghiệm thu sau sửa chữa</th><th>Trạng thái</th></tr></thead>
+          <tbody>${renderRows([...repairLogs, ...capaLogs.map(c => ({ date: c.date, desc: `[CAPA ${c.id}] ${c.desc || ""}`, engineer: c.owner || "", result: c.action || "", status: c.status || "" }))], r => `<td>${r.date || r.startDate || "—"}</td><td>${r.desc || r.note || r.type || "—"}</td><td>${r.engineer || r.vendor || "—"}</td><td>${r.result || r.mpe || "Đã kiểm tra IQC sau sửa chữa"}</td><td><strong>${r.status || "Hoàn tất"}</strong></td>`, "Thiết bị vận hành ổn định, chưa ghi nhận sự cố hỏng hóc.")}</tbody>
+        </table>
+
+        <div style="font-weight:800;color:#0f4c81;margin-bottom:5px;">V. LỊCH SỬ ĐIỀU CHUYỂN VỊ TRÍ / BỘ PHẬN / THANH LÝ (${trfLogs.length} bản ghi)</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:11.5px;">
+          <thead><tr style="background:#f3e8ff;"><th style="width:36px;">STT</th><th>Ngày điều chuyển</th><th>Vị trí cũ</th><th>Vị trí mới</th><th>Lý do &amp; Kiểm định sau di chuyển</th><th>Người xác nhận</th></tr></thead>
+          <tbody>${renderRows(trfLogs, r => `<td>${r.date || "—"}</td><td>${r.fromLoc || r.from || "—"}</td><td>${r.toLoc || r.to || "—"}</td><td>${r.reason || r.note || "—"}</td><td>${r.approver || r.user || "—"}</td>`, "Thiết bị giữ nguyên vị trí lắp đặt ban đầu.")}</tbody>
+        </table>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;margin-top:14px;">
+          <div><strong>NGƯỜI PHỤ TRÁCH THIẾT BỊ</strong><div style="font-size:11px;color:#64748b;">(Ký, ghi rõ họ tên)</div><div style="height:48px;"></div><strong>${eq.pic || ""}</strong></div>
+          <div><strong>QUẢN LÝ KỸ THUẬT / QLCL</strong><div style="font-size:11px;color:#64748b;">(Ký, ghi rõ họ tên)</div><div style="height:48px;"></div><strong>ThS. Trần Tuấn Anh</strong></div>
+          <div><strong>TRƯỞNG KHOA XÉT NGHIỆM</strong><div style="font-size:11px;color:#64748b;">(Ký duyệt &amp; đóng dấu)</div><div style="height:48px;"></div><strong>Lãnh đạo Khoa Xét nghiệm</strong></div>
+        </div>
+      </div>`;
+    openModal("modalPrintDossier");
+  };
+
+  // 8. EQUIPMENT STATISTICAL & TECHNICAL MANAGEMENT REPORTS (A4 + CSV)
+  window.openEquipManagementReport = function(repType) {
+    const dept = document.getElementById("eqRepDeptSelect")?.value || "ALL";
+    const signLvl = document.getElementById("eqRepSignLevel")?.value || "KHOA";
+    const eqList = (typeof EQUIPMENTS !== "undefined" ? EQUIPMENTS : []).filter(e => dept === "ALL" || String(e.dept || "").includes(dept.split("–")[0].trim()));
+    const maintList = (typeof MAINT_LOGS !== "undefined" ? MAINT_LOGS : []).filter(m => dept === "ALL" || String(m.dept || "").includes(dept.split("–")[0].trim()));
+    const envList = (typeof ENV_LOGS !== "undefined" ? ENV_LOGS : []).filter(v => dept === "ALL" || String(v.dept || v.location || "").includes(dept.split("–")[0].trim()));
+    const todayStr = new Date().toLocaleDateString("vi-VN");
+    const scopeLabel = dept === "ALL" ? "Toàn Khoa Xét nghiệm (5 Bộ phận)" : dept;
+
+    let title = "", bodyHtml = "";
+    if (repType === "MASTER_STATUS") {
+      title = "BÁO CÁO TỔNG HỢP DANH MỤC & TÌNH TRẠNG HOẠT ĐỘNG THIẾT BỊ";
+      const activeCnt = eqList.filter(e => !String(e.opStatus||"").includes("Hỏng") && !String(e.opStatus||"").includes("dừng")).length;
+      const downCnt = eqList.length - activeCnt;
+      const uptimePct = eqList.length ? ((activeCnt / eqList.length) * 100).toFixed(1) : "100.0";
+      bodyHtml = `
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;">
+          <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px;text-align:center;"><div style="font-size:11px;color:#0369a1;">Tổng thiết bị</div><strong style="font-size:16px;">${eqList.length}</strong></div>
+          <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:8px;text-align:center;"><div style="font-size:11px;color:#047857;">Hoạt động tốt</div><strong style="font-size:16px;color:#059669;">${activeCnt}</strong></div>
+          <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px;text-align:center;"><div style="font-size:11px;color:#b91c1c;">Tạm dừng / Hỏng</div><strong style="font-size:16px;color:#dc2626;">${downCnt}</strong></div>
+          <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:8px;text-align:center;"><div style="font-size:11px;color:#6d28d9;">Tỷ lệ sẵn sàng</div><strong style="font-size:16px;color:#6d28d9;">${uptimePct}%</strong></div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:11px;">
+          <thead><tr style="background:#e0f2fe;"><th>STT</th><th>Mã TB</th><th>Tên Thiết bị</th><th>Model / Serial</th><th>Bộ phận</th><th>Phụ trách</th><th>Hạn HC</th><th>Trạng thái</th></tr></thead>
+          <tbody>${eqList.map((e,i) => `<tr><td style="text-align:center;">${i+1}</td><td><code>${e.id}</code></td><td><strong>${e.name}</strong></td><td>${e.model||"—"} / ${e.serial||"—"}</td><td>${e.dept||"—"}</td><td>${e.pic||"—"}</td><td>${e.calDue||"—"}</td><td>${e.opStatus||"Hoạt động"}</td></tr>`).join("")}</tbody>
+        </table>`;
+    } else if (repType === "CAL_PLAN") {
+      title = "KẾ HOẠCH & CẢNH BÁO HIỆU CHUẨN – KIỂM ĐỊNH THIẾT BỊ";
+      const sorted = eqList.slice().sort((a,b) => (parseInt(a.calDays,10)||999) - (parseInt(b.calDays,10)||999));
+      bodyHtml = `
+        <table style="width:100%;border-collapse:collapse;font-size:11px;">
+          <thead><tr style="background:#dcfce7;"><th>STT</th><th>Mã TB</th><th>Tên Thiết bị</th><th>Bộ phận</th><th>Phụ trách</th><th>Hạn Hiệu chuẩn</th><th>Còn lại (Ngày)</th><th>Mức độ ưu tiên</th></tr></thead>
+          <tbody>${sorted.map((e,i) => {
+            const d = parseInt(e.calDays, 10);
+            const prio = isNaN(d) ? "Theo dõi định kỳ" : (d <= 0 ? "QUÁ HẠN — KHẨN" : (d <= 30 ? "Sắp đến hạn (≤30 ngày)" : (d <= 60 ? "Lập kế hoạch (≤60 ngày)" : "An toàn")));
+            return `<tr><td style="text-align:center;">${i+1}</td><td><code>${e.id}</code></td><td><strong>${e.name}</strong></td><td>${e.dept||"—"}</td><td>${e.pic||"—"}</td><td>${e.calDue||"—"}</td><td style="text-align:center;font-weight:700;">${isNaN(d) ? "—" : d}</td><td><strong>${prio}</strong></td></tr>`;
+          }).join("")}</tbody>
+        </table>`;
+    } else if (repType === "REPAIR_DOWNTIME") {
+      title = "BÁO CÁO THỐNG KÊ SỰ CỐ, BẢO TRÌ & THỜI GIAN DỪNG MÁY (DOWNTIME)";
+      bodyHtml = `
+        <table style="width:100%;border-collapse:collapse;font-size:11px;">
+          <thead><tr style="background:#fef3c7;"><th>STT</th><th>Ngày</th><th>Mã / Tên Thiết bị</th><th>Loại công việc</th><th>Kỹ sư / Đơn vị</th><th>Kết quả / MPE</th><th>Trạng thái</th></tr></thead>
+          <tbody>${maintList.length ? maintList.map((m,i) => `<tr><td style="text-align:center;">${i+1}</td><td>${m.date||m.startDate||"—"}</td><td><strong>${m.equipName||m.equipId||"—"}</strong></td><td>${m.type||"—"}</td><td>${m.engineer||m.vendor||"—"}</td><td>${m.mpe||m.note||"—"}</td><td>${m.status||"Hoàn thành"}</td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;padding:12px;">Không có bản ghi sự cố / bảo trì trong phạm vi đã chọn.</td></tr>`}</tbody>
+        </table>`;
+    } else {
+      title = "BÁO CÁO GIÁM SÁT ĐIỀU KIỆN MÔI TRƯỜNG (NHIỆT ĐỘ & ĐỘ ẨM)";
+      bodyHtml = `
+        <table style="width:100%;border-collapse:collapse;font-size:11px;">
+          <thead><tr style="background:#f3e8ff;"><th>STT</th><th>Thời gian ghi</th><th>Thiết bị / Khu vực</th><th>Nhiệt độ (°C)</th><th>Độ ẩm (%)</th><th>Ngưỡng chuẩn</th><th>Đánh giá</th></tr></thead>
+          <tbody>${envList.length ? envList.map((v,i) => `<tr><td style="text-align:center;">${i+1}</td><td>${v.time||v.date||"—"}</td><td><strong>${v.equip||v.location||v.device||"—"}</strong></td><td style="text-align:center;">${v.temp ?? "—"}</td><td style="text-align:center;">${v.hum ?? v.humidity ?? "—"}</td><td>${v.range||v.limit||"Theo SOP"}</td><td><strong>${v.status||"Đạt"}</strong></td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;padding:12px;">Chưa có dữ liệu giám sát môi trường trong phạm vi đã chọn.</td></tr>`}</tbody>
+        </table>`;
+    }
+
+    const sigBlock = signLvl === "BV"
+      ? `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;margin-top:16px;font-size:11.5px;">
+          <div><strong>NGƯỜI LẬP BÁO CÁO</strong><div style="height:46px;"></div><div>(Ký, ghi rõ họ tên)</div></div>
+          <div><strong>QUẢN LÝ KỸ THUẬT / QLCL</strong><div style="height:46px;"></div><div>ThS. Trần Tuấn Anh</div></div>
+          <div><strong>TRƯỞNG KHOA XÉT NGHIỆM</strong><div style="height:46px;"></div><div>(Ký, ghi rõ họ tên)</div></div>
+          <div><strong>BAN GIÁM ĐỐC BỆNH VIỆN</strong><div style="height:46px;"></div><div>(Ký duyệt &amp; đóng dấu)</div></div>
+        </div>`
+      : `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:16px;font-size:11.5px;">
+          <div><strong>NGƯỜI LẬP BÁO CÁO</strong><div style="height:46px;"></div><div>(Ký, ghi rõ họ tên)</div></div>
+          <div><strong>QUẢN LÝ KỸ THUẬT / QLCL</strong><div style="height:46px;"></div><div>ThS. Trần Tuấn Anh</div></div>
+          <div><strong>TRƯỞNG KHOA XÉT NGHIỆM</strong><div style="height:46px;"></div><div>(Ký duyệt &amp; đóng dấu)</div></div>
+        </div>`;
+
+    const box = document.getElementById("printableDossierContent");
+    if (!box) return;
+    box.innerHTML = `
+      <div style="border:2px solid #0f4c81;border-radius:10px;padding:18px;background:#fff;color:#0f172a;font-size:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f4c81;padding-bottom:10px;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img src="${typeof HCH_LOGO_DATA_URI !== 'undefined' ? HCH_LOGO_DATA_URI : ''}" alt="BV Nhi HN" style="width:56px;height:46px;object-fit:contain;" />
+            <div>
+              <div style="font-size:12px;font-weight:800;color:#0068b5;">SỞ Y TẾ HÀ NỘI • BỆNH VIỆN NHI HÀ NỘI</div>
+              <div style="font-size:14px;font-weight:800;">KHOA XÉT NGHIỆM — QUẢN LÝ THIẾT BỊ ISO 15189:2022</div>
+            </div>
+          </div>
+          <div style="text-align:right;font-size:11px;">
+            <div><strong>Phạm vi:</strong> ${scopeLabel}</div>
+            <div><strong>Ngày xuất:</strong> ${todayStr}</div>
+          </div>
+        </div>
+        <h2 style="text-align:center;font-size:15.5px;font-weight:800;color:#0f4c81;margin:4px 0 12px 0;">${title}</h2>
+        ${bodyHtml}
+        ${sigBlock}
+      </div>`;
+    openModal("modalPrintDossier");
+  };
+
+  window.exportEquipManagementCsv = function(repType) {
+    const dept = document.getElementById("eqRepDeptSelect")?.value || "ALL";
+    const eqList = (typeof EQUIPMENTS !== "undefined" ? EQUIPMENTS : []).filter(e => dept === "ALL" || String(e.dept || "").includes(dept.split("–")[0].trim()));
+    const maintList = (typeof MAINT_LOGS !== "undefined" ? MAINT_LOGS : []).filter(m => dept === "ALL" || String(m.dept || "").includes(dept.split("–")[0].trim()));
+    const envList = (typeof ENV_LOGS !== "undefined" ? ENV_LOGS : []).filter(v => dept === "ALL" || String(v.dept || v.location || "").includes(dept.split("–")[0].trim()));
+    const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    let rows = [], fname = "BaoCao_ThietBi.csv";
+    if (repType === "MASTER_STATUS" || repType === "CAL_PLAN") {
+      fname = repType === "CAL_PLAN" ? "KeHoach_HieuChuan_ThietBi.csv" : "TongHop_DanhMuc_ThietBi.csv";
+      rows.push(["STT","Ma_TB","Ten_Thiet_Bi","Model","Serial","Bo_Phan","Phu_Trach","Han_Hieu_Chuan","Con_Lai_Ngay","Trang_Thai"]);
+      eqList.forEach((e,i) => rows.push([i+1,e.id,e.name,e.model,e.serial,e.dept,e.pic,e.calDue,e.calDays,e.opStatus]));
+    } else if (repType === "REPAIR_DOWNTIME") {
+      fname = "ThongKe_SuCo_BaoTri_ThietBi.csv";
+      rows.push(["STT","Ngay","Thiet_Bi","Loai_Cong_Viec","Ky_Su_Don_Vi","Ket_Qua_MPE","Trang_Thai"]);
+      maintList.forEach((m,i) => rows.push([i+1,m.date||m.startDate,m.equipName||m.equipId,m.type,m.engineer||m.vendor,m.mpe||m.note,m.status]));
+    } else {
+      fname = "BaoCao_GiamSat_MoiTruong.csv";
+      rows.push(["STT","Thoi_Gian","Thiet_Bi_Khu_Vuc","Nhiet_Do_C","Do_Am_Pct","Nguong","Danh_Gia"]);
+      envList.forEach((v,i) => rows.push([i+1,v.time||v.date,v.equip||v.location||v.device,v.temp,v.hum||v.humidity,v.range||v.limit,v.status]));
+    }
+    const csv = "\uFEFF" + rows.map(r => r.map(esc).join(",")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+    a.download = fname;
+    a.click();
+    showToast(`Đã xuất file <strong>${fname}</strong>!`, "#059669");
+  };
+
+  // 9. NAFOSTED SCIENTIFIC CV ("LÝ LỊCH KHOA HỌC CHUẨN NAFOSTED")
+  const NAF_STORAGE_KEY = "TTA_QMS_NAFOSTED_CV_V42";
+  function loadNafStore() {
+    try { return JSON.parse(localStorage.getItem(NAF_STORAGE_KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function saveNafStore(obj) {
+    try { localStorage.setItem(NAF_STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+
+  window.openNafostedCvModal = function(empId) {
+    const st = (typeof HR_STAFF !== "undefined" ? HR_STAFF : []).find(s => s.maNV === empId) || (HR_STAFF && HR_STAFF[0]);
+    if (!st) return;
+    const store = loadNafStore();
+    const saved = store[st.maNV] || {};
+    document.getElementById("nafCvEmpId").value = st.maNV;
+    document.getElementById("nafostedCvModalTitle").textContent = `LÝ LỊCH KHOA HỌC CHUẨN NAFOSTED — ${st.fullName} (${st.maNV})`;
+    document.getElementById("nafFullName").value = saved.fullName || st.fullName || "";
+    document.getElementById("nafDobGender").value = saved.dobGender || `${st.dob || ""}`;
+    document.getElementById("nafDegree").value = saved.degree || (String(st.fullName||"").startsWith("ThS.") ? "Thạc sĩ" : (String(st.fullName||"").startsWith("TS.") ? "Tiến sĩ" : (String(st.fullName||"").startsWith("BS.") ? "Bác sĩ" : "Cử nhân / Kỹ thuật viên")));
+    document.getElementById("nafPosition").value = saved.position || `${st.role || ""} — ${st.dept || ""}`;
+    document.getElementById("nafContact").value = saved.contact || `${st.phone || ""} | ${st.email || ""}`;
+    document.getElementById("nafOrcid").value = saved.orcid || "";
+    document.getElementById("nafResearchField").value = saved.researchField || `Khoa Xét nghiệm – Bệnh viện Nhi Hà Nội (${st.dept || ""})`;
+    document.getElementById("nafEducation").value = saved.education || "";
+    document.getElementById("nafCareer").value = saved.career || `Hiện nay | ${st.role || "Cán bộ xét nghiệm"} | Khoa Xét nghiệm – Bệnh viện Nhi Hà Nội`;
+    document.getElementById("nafLanguage").value = saved.language || "Tiếng Anh";
+    document.getElementById("nafPublications").value = saved.publications || "";
+    document.getElementById("nafProjects").value = saved.projects || "";
+    document.getElementById("nafAwards").value = saved.awards || "";
+    openModal("modalNafostedCv");
+  };
+
+  window.saveAndPrintNafostedCv = function(doPrint) {
+    const empId = document.getElementById("nafCvEmpId").value;
+    const data = {
+      fullName: document.getElementById("nafFullName").value.trim(),
+      dobGender: document.getElementById("nafDobGender").value.trim(),
+      degree: document.getElementById("nafDegree").value.trim(),
+      position: document.getElementById("nafPosition").value.trim(),
+      contact: document.getElementById("nafContact").value.trim(),
+      orcid: document.getElementById("nafOrcid").value.trim(),
+      researchField: document.getElementById("nafResearchField").value.trim(),
+      education: document.getElementById("nafEducation").value.trim(),
+      career: document.getElementById("nafCareer").value.trim(),
+      language: document.getElementById("nafLanguage").value.trim(),
+      publications: document.getElementById("nafPublications").value.trim(),
+      projects: document.getElementById("nafProjects").value.trim(),
+      awards: document.getElementById("nafAwards").value.trim(),
+      updatedAt: new Date().toLocaleDateString("vi-VN")
+    };
+    const store = loadNafStore();
+    store[empId] = data;
+    saveNafStore(store);
+    showToast(`Đã lưu Lý lịch Khoa học NAFOSTED cho <strong>${data.fullName}</strong>!`, "#059669");
+    if (!doPrint) return;
+
+    const parsePipeTable = (txt, cols) => {
+      const lines = (txt || "").split("\n").map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return `<tr><td colspan="${cols}" style="text-align:center;color:#64748b;font-style:italic;padding:8px;">(Chưa cập nhật)</td></tr>`;
+      return lines.map((line, i) => {
+        const parts = line.split("|").map(p => p.trim());
+        let tds = `<td style="text-align:center;">${i+1}</td>`;
+        for (let c = 0; c < cols - 1; c++) tds += `<td>${parts[c] || ""}</td>`;
+        return `<tr>${tds}</tr>`;
+      }).join("");
+    };
+    const parseBulletLines = txt => {
+      const lines = (txt || "").split("\n").map(l => l.trim()).filter(Boolean);
+      return lines.length ? `<ol style="margin:4px 0 10px 18px;padding:0;line-height:1.55;">${lines.map(l => `<li>${l}</li>`).join("")}</ol>` : `<div style="color:#64748b;font-style:italic;margin:4px 0 10px 0;">(Chưa cập nhật)</div>`;
+    };
+
+    const box = document.getElementById("printableDossierContent");
+    if (!box) return;
+    box.innerHTML = `
+      <div style="border:2px solid #1e1b4b;border-radius:10px;padding:20px;background:#fff;color:#0f172a;font-size:12px;line-height:1.5;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div style="font-size:11.5px;font-weight:700;">SỞ Y TẾ HÀ NỘI<br>BỆNH VIỆN NHI HÀ NỘI — KHOA XÉT NGHIỆM</div>
+          <div style="text-align:center;font-size:11.5px;"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br><span style="text-decoration:underline;">Độc lập - Tự do - Hạnh phúc</span></div>
+        </div>
+        <h2 style="text-align:center;font-size:17px;font-weight:800;color:#1e1b4b;margin:8px 0 2px 0;">LÝ LỊCH KHOA HỌC</h2>
+        <div style="text-align:center;font-size:11px;color:#475569;margin-bottom:12px;">(Tham chiếu Mẫu chuẩn Quỹ Phát triển Khoa học và Công nghệ Quốc gia — NAFOSTED)</div>
+
+        <div style="font-weight:800;color:#1e1b4b;margin-bottom:5px;">I. THÔNG TIN CHUNG</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:10px;">
+          <div>1. <strong>Họ và tên:</strong> <strong>${data.fullName}</strong></div>
+          <div>2. <strong>Ngày sinh / Giới tính:</strong> ${data.dobGender || "—"}</div>
+          <div>3. <strong>Học hàm / Học vị:</strong> ${data.degree || "—"}</div>
+          <div>4. <strong>Chức danh / Chức vụ:</strong> ${data.position || "—"}</div>
+          <div>5. <strong>Liên hệ (SĐT / Email):</strong> ${data.contact || "—"}</div>
+          <div>6. <strong>ORCID / Scholar:</strong> ${data.orcid || "—"}</div>
+          <div style="grid-column:span 2;">7. <strong>Đơn vị công tác &amp; Hướng nghiên cứu chính:</strong> ${data.researchField || "—"}</div>
+        </div>
+
+        <div style="font-weight:800;color:#1e1b4b;margin-bottom:4px;">II. QUÁ TRÌNH ĐÀO TẠO</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:10px;font-size:11.5px;">
+          <thead><tr style="background:#ede9fe;"><th style="width:36px;">STT</th><th>Thời gian</th><th>Cơ sở đào tạo</th><th>Chuyên ngành</th><th>Bằng cấp / Học vị</th></tr></thead>
+          <tbody>${parsePipeTable(data.education, 5)}</tbody>
+        </table>
+
+        <div style="font-weight:800;color:#1e1b4b;margin-bottom:4px;">III. QUÁ TRÌNH CÔNG TÁC</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:10px;font-size:11.5px;">
+          <thead><tr style="background:#ede9fe;"><th style="width:36px;">STT</th><th>Thời gian</th><th>Vị trí công tác</th><th>Đơn vị công tác</th></tr></thead>
+          <tbody>${parsePipeTable(data.career, 4)}</tbody>
+        </table>
+
+        <div style="font-weight:800;color:#1e1b4b;margin-bottom:4px;">IV. TRÌNH ĐỘ NGOẠI NGỮ</div>
+        <div style="margin-bottom:10px;padding:6px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;">${data.language || "—"}</div>
+
+        <div style="font-weight:800;color:#1e1b4b;margin-bottom:4px;">V. CÁC CÔNG TRÌNH KHOA HỌC ĐÃ CÔNG BỐ</div>
+        ${parseBulletLines(data.publications)}
+
+        <div style="font-weight:800;color:#1e1b4b;margin-bottom:4px;">VI. CÁC ĐỀ TÀI, DỰ ÁN KH&amp;CN ĐÃ VÀ ĐANG THAM GIA</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:10px;font-size:11.5px;">
+          <thead><tr style="background:#ede9fe;"><th style="width:36px;">STT</th><th>Tên đề tài / dự án</th><th>Cấp quản lý</th><th>Thời gian</th><th>Vai trò</th><th>Tình trạng</th></tr></thead>
+          <tbody>${parsePipeTable(data.projects, 6)}</tbody>
+        </table>
+
+        <div style="font-weight:800;color:#1e1b4b;margin-bottom:4px;">VII. GIẢI THƯỞNG KH&amp;CN &amp; HƯỚNG DẪN HỌC VIÊN / NGHIÊN CỨU SINH</div>
+        ${parseBulletLines(data.awards)}
+
+        <div style="font-style:italic;margin:10px 0 14px 0;">Tôi xin cam đoan những thông tin kê khai trên đây là đúng sự thật và chịu trách nhiệm trước pháp luật.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center;">
+          <div>
+            <strong>XÁC NHẬN CỦA CƠ QUAN CÔNG TÁC</strong>
+            <div style="font-size:11px;color:#64748b;">(Ký tên và đóng dấu)</div>
+            <div style="height:56px;"></div>
+            <strong>BỆNH VIỆN NHI HÀ NỘI</strong>
+          </div>
+          <div>
+            <div style="font-style:italic;font-size:11px;">Hà Nội, ngày ${new Date().getDate()} tháng ${new Date().getMonth()+1} năm ${new Date().getFullYear()}</div>
+            <strong>NGƯỜI KHAI LÝ LỊCH</strong>
+            <div style="font-size:11px;color:#64748b;">(Ký và ghi rõ họ tên)</div>
+            <div style="height:44px;"></div>
+            <strong>${data.fullName}</strong>
+          </div>
+        </div>
+      </div>`;
+    closeModal("modalNafostedCv");
+    openModal("modalPrintDossier");
+  };
+
+  // Run initial refresh after DOM ready
+  const initV4218 = () => {
+    window.refreshIssueLotDropdownFefo();
+    window.populateQuickL2lDatalist();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(initV4218, 400));
+  else setTimeout(initV4218, 400);
+})();
+</script>
+
 </body></html>
