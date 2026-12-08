@@ -8137,166 +8137,62 @@
       <section id="tab-appsheet_sync" class="tab-pane">
         <div class="section-banner">
           <div>
-            <h2>QUẢN TRỊ CƠ SỞ DỮ LIỆU MASTERDB</h2>
+            <h2>QUẢN TRỊ CƠ SỞ DỮ LIỆU MASTERDB (39 BẢNG V42)</h2>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="https://docs.google.com/spreadsheets/d/1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k/edit" target="_blank" class="btn btn-success" rel="noopener noreferrer">Mở CSDL MasterDB</a>
-            <button id="btnExportJsonSnapshot" class="btn btn-warning" onclick="exportFullJson()">⬇ Xuất Bản sao Dữ liệu (JSON)</button>
+            <a href="https://docs.google.com/spreadsheets/d/1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k/edit" target="_blank" class="btn btn-success" rel="noopener noreferrer">Mở Google Sheets MasterDB</a>
+            <button id="btnExportJsonSnapshot" class="btn btn-outline" style="background:#fff;color:#0f4c81;font-weight:700;" onclick="exportFullJson()">Xuất Bản sao JSON</button>
           </div>
         </div>
 
-        <!-- ========================================================================= -->
-        <!-- 3-TIER DATABASE ARCHITECTURE & 21-TABLE LIVE SYNC CONSOLE                 -->
-        <!-- ========================================================================= -->
-        <div id="masterDbConsoleCard" class="card" style="border:2px solid #0284c7;background:#ffffff;margin-bottom:16px;">
-          <div class="card-header" style="background:linear-gradient(90deg,#0f2942 0%,#0f4c81 60%,#0284c7 100%);color:#fff;margin:-16px -16px 14px -16px;padding:12px 16px;border-radius:10px 10px 0 0;border-bottom:none;">
+        <div id="masterDbConsoleCard" class="card" style="border-top:3px solid #0f4c81;background:#ffffff;margin-bottom:14px;">
+          <div class="card-header" style="flex-wrap:wrap;gap:8px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;">
             <div>
-              <div class="card-title" style="color:#fff;border-left:4px solid #38bdf8;font-size:14.5px;">TRUNG TÂM QUẢN TRỊ &amp; ĐỒNG BỘ CƠ SỞ DỮ LIỆU MASTERDB
-              </div>
+              <div class="card-title" style="color:#0f4c81;font-size:13.5px;">TRUNG TÂM QUẢN TRỊ &amp; ĐỒNG BỘ 39 BẢNG MASTERDB (0A → 9C)</div>
+              <div id="masterDbSyncStatusText" style="font-size:11.2px;color:#059669;margin-top:2px;">Kết nối trực tiếp 39 bảng chuẩn V42 với Google Sheets MasterDB</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <button type="button" class="btn btn-xs" style="background:#10b981;color:#fff;border:none;font-weight:800;" onclick="pullAllFromCloudMasterDB(false)">Kéo Dữ liệu Mới nhất từ CSDL (Pull)</button>
-              <button type="button" class="btn btn-xs" style="background:#f59e0b;color:#fff;border:none;font-weight:800;" onclick="pushAllToCloudMasterDB()">Đẩy Toàn bộ 19 Bảng lên CSDL (Push)</button>
-              <button type="button" class="btn btn-xs" style="background:#fff;color:#0f4c81;border:none;font-weight:800;" onclick="exportFullMasterDatabaseXlsx()">Xuất File CSDL MasterDB (.XLSX 19 Bảng)</button>
-              <button type="button" class="btn btn-xs" style="background:#ffe4e6;color:#be123c;border:none;font-weight:800;" onclick="resetLocalDbToFactorySeed()">Tải lại MasterDB Cloud</button>
+              <button type="button" class="btn btn-success btn-xs" style="height:30px;font-weight:700;" onclick="pullAllFromCloudMasterDB(false)">Kéo Dữ liệu Mới nhất (Pull)</button>
+              <button type="button" class="btn btn-warning btn-xs" style="height:30px;font-weight:700;" onclick="pushAllToCloudMasterDB()">Đẩy Đồng bộ 39 Bảng (Push)</button>
+              <button type="button" class="btn btn-primary btn-xs" style="height:30px;font-weight:700;" onclick="exportFullMasterDatabaseXlsx()">Xuất Excel (.XLSX)</button>
             </div>
           </div>
 
-          <!-- 3-TIER WORKFLOW EXPLANATION DIAGRAM -->
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;">
-            <div style="background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:10px;padding:10px 12px;">
-              <div style="font-size:10.5px;font-weight:800;color:#0369a1;text-transform:uppercase;">TẦNG 1: NGUỒN DỮ LIỆU ĐẦU VÀO</div>
-              <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-top:2px;">HIS/LIS, Máy XN &amp; KTV</div>
-              <div style="font-size:11px;color:#334155;margin-top:2px;">File Excel 21 cột từ LIS, kết quả ASTM/HL7 từ 17 máy XN, thông số IQC 30 ngày &amp; mẻ tách/PCR.</div>
+          <!-- Compact Filter Bar by Module Group + Search -->
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 0;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <select id="dbAdminGroupFilter" class="form-control" style="width:auto;height:30px;font-size:11.8px;font-weight:700;color:#0f4c81;" onchange="renderMasterDbLiveInspector()">
+                <option value="ALL">Tất cả 39 Bảng (0A → 9C)</option>
+                <option value="0">0. Danh mục &amp; Định mức Gốc (7 bảng)</option>
+                <option value="1">1. LIMS &amp; PCR (3 bảng)</option>
+                <option value="2">2. Lưu mẫu Biobank (2 bảng)</option>
+                <option value="3">3. Kho Hóa chất &amp; Kiểm kê (4 bảng)</option>
+                <option value="4">4. Chất lượng IQC &amp; EQA (5 bảng)</option>
+                <option value="5">5. Thiết bị, MT, CAPA &amp; Nhân sự (5 bảng)</option>
+                <option value="6">6. Tài liệu &amp; Hồ sơ DMS/RMS (10 bảng)</option>
+                <option value="9">9. Hệ thống &amp; RBAC (3 bảng)</option>
+              </select>
+              <input id="dbAdminSearchInput" type="text" class="form-control" placeholder="Tìm tên bảng, khóa chính, phân hệ..." style="width:230px;height:30px;font-size:11.8px;" oninput="renderMasterDbLiveInspector()" />
             </div>
-            <div style="background:#f0fdf4;border:1.5px solid #a7f3d0;border-radius:10px;padding:10px 12px;">
-              <div style="font-size:10.5px;font-weight:800;color:#047857;text-transform:uppercase;">TẦNG 2: BỘ ĐỆM GIAO DIỆN (WRITE-THROUGH)</div>
-              <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-top:2px;">MasterDB Client Engine</div>
-              <div style="font-size:11px;color:#334155;margin-top:2px;">Mọi thao tác thêm/sửa/xóa trên WebApp đều ghi tức thời vào <code>LocalStorage DB Store</code> (không mất khi F5) &amp; xếp hàng đợi đẩy Cloud.</div>
-            </div>
-            <div style="background:#faf5ff;border:1.5px solid #e9d5ff;border-radius:10px;padding:10px 12px;">
-              <div style="font-size:10.5px;font-weight:800;color:#6d28d9;text-transform:uppercase;">TẦNG 3: BACKEND API &amp; ORM</div>
-              <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-top:2px;">Máy chủ API &amp; Xác thực (Backend)</div>
-              <div style="font-size:11px;color:#334155;margin-top:2px;">Cổng RESTful <code>doGet(?action=pullAll)</code> &amp; <code>doPost(SYNC_TABLE / UPSERT_ROW)</code> kèm nhật ký kiểm toán bảo mật.</div>
-            </div>
-            <div style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;padding:10px 12px;">
-              <div style="font-size:10.5px;font-weight:800;color:#b45309;text-transform:uppercase;">TẦNG 4: CƠ SỞ DỮ LIỆU TRUNG TÂM (SSOT)</div>
-              <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-top:2px;">CSDL Trung tâm MasterDB (19 Bảng)</div>
-              <div style="font-size:11px;color:#334155;margin-top:2px;">Lưu trữ tập trung toàn bộ 19 bảng lõi chuẩn 3NF trên máy chủ đám mây bảo mật.</div>
-            </div>
+            <div id="masterDbLastWriteTime" style="font-size:11.2px;color:#64748b;font-weight:600;">Sẵn sàng đồng bộ</div>
           </div>
 
-          <!-- LIVE STATUS BAR -->
-          <div id="masterDbSyncStatusBar" style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:8px;padding:8px 12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11.8px;color:#065f46;font-weight:700;">
-            <span id="masterDbSyncStatusText">Trạng thái CSDL: Đã kết nối CSDL Trung tâm MasterDB • Đang đồng bộ 19 bảng lõi</span>
-            <span id="masterDbLastWriteTime" style="font-size:11px;color:#047857;">Cập nhật cuối: Vừa xong (Write-Through Active)</span>
-          </div>
-
-          <!-- 21-TABLE LIVE INSPECTOR -->
-          <div class="table-wrap" style="max-height:380px;overflow-y:auto;border:1px solid #cbd5e1;border-radius:10px;">
-            <table style="font-size:11.3px;">
-              <thead style="position:sticky;top:0;z-index:4;">
-                <tr style="background:#0f2942;color:#fff;">
-                  <th style="text-align:center;">STT</th>
-                  <th>Tên Bảng trong CSDL MasterDB</th>
+          <div class="table-wrap" style="max-height:540px;overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:44px;text-align:center;">STT</th>
+                  <th>Tên Bảng (MasterDB)</th>
                   <th>Phân hệ Nghiệp vụ</th>
-                  <th>Khóa chính (Primary Key)</th>
-                  <th style="text-align:center;">Số Bản ghi Hiện tại</th>
-                  <th>Cơ chế Lưu trữ &amp; Công thức CSDL</th>
-                  <th>Trạng thái Đồng bộ</th>
-                  <th>Thao tác CSDL</th>
+                  <th>Khóa chính (Cột A)</th>
+                  <th style="text-align:center;">Số Bản ghi</th>
+                  <th>Vai trò &amp; Liên kết Khóa ngoại</th>
+                  <th>Trạng thái</th>
+                  <th style="min-width:155px;">Thao tác</th>
                 </tr>
               </thead>
               <tbody id="masterDbLiveTablesInspectorBody"></tbody>
             </table>
-          </div>
-        </div>
-
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">Bộ Công thức AppSheet (Expressions) Cốt lõi Toàn Khoa (5 Bộ phận)</div>
-              <button id="btnCopyAppSheetFormulas" class="btn btn-outline btn-xs" onclick="copyTextFromId('codeBlockAppSheetFormulas')">Copy Công thức</button>
-            </div>
-            <pre id="codeBlockAppSheetFormulas" class="mono" style="background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;font-size:11.5px;overflow-x:auto;max-height:420px;line-height:1.55;">// 1. SECURITY FILTER THEO 5 BỘ PHẬN &amp; PHÂN QUYỀN (MaNV LÀ KHÓA CHÍNH)
-OR(
-  IN(LOOKUP(USEREMAIL(), "SYS_USERS", "Email", "Role_Level"), LIST("Admin", "TruongKhoa", "QLCL_ToanKhoa")),
-  AND(
-    LOOKUP(USEREMAIL(), "SYS_USERS", "Email", "Role_Level") = "PhuTrach_BoPhan",
-    [Bo_Phan] = LOOKUP(USEREMAIL(), "SYS_USERS", "Email", "Bo_Phan")
-  ),
-  [Nguoi_Thuc_Hien] = LOOKUP(USEREMAIL(), "SYS_USERS", "Email", "MaNV")
-)
-
-// 2. CÔNG THỨC TÍNH TỰ ĐỘNG MEAN LAB, SD LAB, CV% &amp; SIX SIGMA TRONG BẢNG IQC_LOT_STATS
-// Mean_Lab (Loại trừ các điểm Outlier có [Exclude_From_MeanLab] = TRUE):
-AVERAGE(
-  SELECT(IQC_RESULTS[Gia_Tri_Do],
-    AND(
-      [Equip_ID] = [_THISROW].[Equip_ID],
-      [Test_Code] = [_THISROW].[Test_Code],
-      [QC_Lot_ID] = [_THISROW].[QC_Lot_ID],
-      [Exclude_From_MeanLab] = FALSE
-    )
-  )
-)
-
-// Sigma_Metric = (TEa% - ABS(Bias%)) / CV%_Lab:
-([TEa_Pct] - ABS(([Mean_Lab] - [Target_Mean]) / [Target_Mean] * 100.0)) / (([SD_Lab] / [Mean_Lab]) * 100.0)
-
-// 3. VALID_IF NGHIÊM NGẶT CHO ĐÁNH GIÁ LÔ MỚI (LOT-TO-LOT VERIFICATION BM08.QTQL.11)
-AND(
-  [Trang_Thai_CQA] = "Đạt",
-  [Trang_Thai_Lot_To_Lot] = "Đạt",
-  [Han_Su_Dung] &gt; TODAY(),
-  IN([Equip_ID], SPLIT(LOOKUP(USEREMAIL(), "SYS_USERS", "Email", "May_Uy_Quyen"), ","))
-)</pre>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">Mã Google Apps Script Webhook: Nhận API Nội kiểm Tự động từ 17 Máy XN</div>
-              <button id="btnCopyAppsScript" class="btn btn-outline btn-xs" onclick="copyTextFromId('codeBlockAppsScript')">Copy Apps Script</button>
-            </div>
-            <pre id="codeBlockAppsScript" class="mono" style="background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;font-size:11.5px;overflow-x:auto;max-height:420px;line-height:1.55;">/**
- * WEBHOOK NHẬN DỮ LIỆU NỘI KIỂM TỰ ĐỘNG (ASTM / HL7 / LIS MIDDLEWARE)
- * Đáp ứng các máy: CA800, Cobas Pro, AIA 2000, DXC 700, Urilyzer 500 Pro, GEM3500,
- * ACL TOP550 CTS, Celltac G, XN1000, miniiSED, UD-500, Eflexis, VITEK2, BACT/ALERT 3D, CFX Opus 96 Dx
- */
-function doPost(e) {
-  const ss = SpreadsheetApp.openById("1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k");
-  const sheetIqc = ss.getSheetByName("IQC_RESULTS");
-  const payload = JSON.parse(e.postData.contents);
-
-  const zScore = (payload.value - payload.targetMean) / payload.targetSd;
-  let westgard = "Pass (Đạt)";
-  if (Math.abs(zScore) &gt; 3.0) westgard = "Vi phạm 1-3s (Loại bỏ)";
-  else if (Math.abs(zScore) &gt; 2.0) westgard = "Cảnh báo 1-2s";
-
-  sheetIqc.appendRow([
-    "IQC-API-" + Utilities.formatDate(new Date(), "GMT+7", "yyyyMMddHHmmss"),
-    Utilities.formatDate(new Date(), "GMT+7", "dd/MM/yyyy HH:mm"),
-    payload.department,
-    payload.analyzerCode,
-    payload.equipId,
-    payload.testName,
-    payload.qcLot,
-    payload.qcLevel,
-    payload.targetMean,
-    payload.targetSd,
-    payload.value,
-    zScore.toFixed(2),
-    westgard,
-    "API Tự động (" + payload.protocol + ")",
-    payload.operatorId || "NHIHN000674",
-    false,
-    "Đồng bộ tự động từ máy " + payload.analyzerCode
-  ]);
-
-  return ContentService.createTextOutput(JSON.stringify({status: "OK", zScore: zScore, rule: westgard}))
-    .setMimeType(ContentService.MimeType.JSON);
-}</pre>
           </div>
         </div>
       </section>
@@ -8413,7 +8309,7 @@ function doPost(e) {
                   </div>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;align-items:center;">
-                  <button type="submit" class="btn btn-primary btn-xs">Lưu trực tiếp vào SYS_USERS_RBAC</button>
+                  <button type="submit" class="btn btn-primary btn-xs">Lưu tài khoản (9A_SYS_Users_RBAC)</button>
                   <button type="button" class="btn btn-outline btn-xs" onclick="extendUserOneYear()">Gia hạn +1 Năm</button>
                   <button type="button" class="btn btn-outline btn-xs" onclick="fetchSafeUsersFromServer(true)">Tải lại từ CSDL</button>
                 </div>
@@ -8484,7 +8380,7 @@ function doPost(e) {
               <span class="kpi-label">CHỮ KÝ SỐ &amp; MÃ PIN 2 LỚP</span>
               <div class="kpi-icon"></div>
             </div>
-            <div class="kpi-value" style="font-size:21px;">PIN + SHA-256</div>
+            <div class="kpi-value" style="font-size:21px;">PIN 2FA (Server)</div>
             <div class="kpi-sub">Bắt buộc khi Duyệt KQ &amp; Mean Lab</div>
           </div>
           <div class="kpi-card kpi-amber">
@@ -8505,53 +8401,7 @@ function doPost(e) {
           </div>
         </div>
 
-        <!-- ARCHITECTURE COMPARISON: WHY STANDALONE WEB APP / PWA + APPSHEET HYBRID -->
-        <div class="card" style="border:2px solid #0284c7;background:linear-gradient(135deg,#f8fafc,#f0f9ff);">
-          <div class="card-header">
-            <div>
-              <div class="card-title">GIẢI ĐÁP KIẾN TRÚC: CÓ CẦN APPSHEET KHÔNG? SO SÁNH WEB APP / PWA ĐỘC LẬP VS. APPSHEET</div>
-            </div>
-            <span class="badge b-pass">Khuyến nghị: Chạy Web App / PWA Độc lập hoặc Hybrid trên cùng 1 Google Sheet</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Tiêu chí Kỹ thuật &amp; Quản lý</th>
-                  <th>Phương án 1: Phần mềm Web App / PWA Độc lập (Bản đang chạy + Google Apps Script)</th>
-                  <th>Phương án 2: Chỉ dùng AppSheet Thuần túy</th>
-                  <th>Phương án 3 (Tối ưu nhất): Hybrid (Web App/PWA + AppSheet chung CSDL Trung tâm)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>1. Chi phí bản quyền (52 Nhân sự Khoa XN)</strong></td>
-                  <td><span class="badge b-pass">MIỄN PHÍ 100% (0 VNĐ/năm)</span> Chạy trực tiếp trên Google Workspace / Google Apps Script của Khoa.</td>
-                  <td><span class="badge b-warn">$5 – $10 / user / tháng</span> (~78 – 156 triệu VNĐ/năm cho 52 nhân sự nếu vượt giới hạn bản miễn phí).</td>
-                  <td><span class="badge b-pass">Tiết kiệm tối đa</span> 52 nhân sự dùng Web App/PWA miễn phí; chỉ 2–3 tài khoản Admin dùng AppSheet nếu cần.</td>
-                </tr>
-                <tr>
-                  <td><strong>2. Biểu đồ Levey-Jennings (±1SD, ±2SD, ±3SD) &amp; Khay 96 Giếng PCR</strong></td>
-                  <td><span class="badge b-pass">Hỗ trợ Tuyệt đối</span> Vẽ trực tiếp đường ±1s, ±2s, ±3s, bắt lỗi Westgard tự động và hiển thị sơ đồ 8×12 giếng trực quan.</td>
-                  <td><span class="badge b-fail">Rất hạn chế</span> AppSheet không có biểu đồ Levey-Jennings chuẩn và không vẽ được lưới Plate 96 giếng tương tác.</td>
-                  <td><span class="badge b-pass">Hoàn hảo</span> Xem biểu đồ LJ, tính Mean Lab và sơ đồ Plate 96 ngay trên Web App/Mobile PWA.</td>
-                </tr>
-                <tr>
-                  <td><strong>3. Đăng nhập bằng MaNV + Mật khẩu + Mã PIN Ký số 2 lớp</strong></td>
-                  <td><span class="badge b-pass">Đầy đủ 100%</span> Đăng nhập bằng <code>MaNV</code>, tự khóa phiên sau 15 phút, ký duyệt bằng Mã PIN cá nhân &amp; tạo mã băm SHA-256.</td>
-                  <td><span class="badge b-warn">Phụ thuộc Gmail</span> Chỉ nhận diện qua <code>USEREMAIL()</code>, không có hộp thoại nhập lại PIN ký số khi duyệt kết quả.</td>
-                  <td><span class="badge b-pass">Đạt chuẩn ISO 15189:2022</span> Đáp ứng trọn vẹn Điều khoản 7.6 (Kiểm soát dữ liệu &amp; Chữ ký điện tử).</td>
-                </tr>
-                <tr>
-                  <td><strong>4. Trải nghiệm trên Điện thoại (Mobile) &amp; Máy tính (Desktop)</strong></td>
-                  <td><span class="badge b-pass">Chuẩn PWA Đa nền tảng</span> Trên Desktop hiển thị đa cột rộng rãi; trên Điện thoại iOS/Android cài ra màn hình chính như App gốc.</td>
-                  <td><span class="badge b-info">Tốt trên Mobile</span> Cần cài ứng dụng AppSheet từ AppStore/Google Play.</td>
-                  <td><span class="badge b-pass">Linh hoạt 2 trong 1</span> Nhân viên dùng điện thoại hay máy tính trạm xét nghiệm đều thao tác mượt mà.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        
 
         <!-- RBAC PERMISSION MATRIX & USER DIRECTORY -->
         <div class="grid-2">
@@ -8655,7 +8505,7 @@ function doPost(e) {
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">Nhật ký Truy vết Bảo mật &amp; Chữ ký Điện tử Bất biến (Audit Trail Log)</div>
+                <div class="card-title">Nhật ký Truy vết Bảo mật &amp; Truy vết Bảo mật & Ký số 2FA (9B_SYS_Audit_Log)</div>
               </div>
               <button class="btn btn-outline btn-xs" onclick="exportAuditLogCsv()">⬇ Xuất Nhật ký Audit (.CSV)</button>
             </div>
@@ -8677,297 +8527,7 @@ function doPost(e) {
         </div>
 
         <!-- STEP-BY-STEP DEPLOYMENT GUIDE FOR WEB & MOBILE + BACKEND CODE -->
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-title">HƯỚNG DẪN TRIỂN KHAI CHI TIẾT TRÊN NỀN TẢNG WEB (DESKTOP) &amp; MOBILE (iOS / ANDROID)</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <h4>Bước 1: Triển khai thành Web App Chính thức trên Google Cloud / Google Apps Script (5 Phút - Miễn phí 100%)</h4>
-              <p style="font-size:12.2px;color:#334155;">
-                1. Mở bảng tính <a href="https://docs.google.com/spreadsheets/d/1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k/edit" target="_blank" style="font-weight:700;color:#0284c7;" rel="noopener noreferrer">TTA_QMS_LIMS_ISO15189_2022_MasterDB</a> trên Google Drive.<br>
-                2. Trên thanh menu, chọn <strong>Tiện ích mở rộng (Extensions) → Apps Script</strong>.<br>
-                3. Dán đoạn mã <code>Code.gs</code> ở khung bên phải vào file <code>Code.gs</code>, sau đó bấm dấu <strong>(+) → HTML</strong> đặt tên là <code>Index</code> và dán toàn bộ file <code>TTA_QMS_LIMS_ISO15189_2022_App.html</code> vào.<br>
-                4. Bấm <strong>Triển khai (Deploy) → Tùy chọn triển khai mới (New deployment) → Ứng dụng Web (Web app)</strong>, chọn <em>Execute as: Me</em> và <em>Who has access: Anyone within Hospital / Anyone with link</em> → Bấm <strong>Deploy</strong> để nhận đường link Web App chính thức!
-              </p>
-            </div>
-            <div class="step-card" style="border-left-color:#059669;">
-              <h4>Bước 2: Cài đặt thành Ứng dụng Di động (Mobile App PWA) trên iPhone / iPad &amp; Android</h4>
-              <p style="font-size:12.2px;color:#334155;">
-                • <strong>Trên iPhone / iPad (Safari):</strong> Mở đường link Web App vừa tạo → Bấm nút <strong>Chia sẻ (Share)</strong> ở thanh dưới cùng → Chọn <strong>"Thêm vào Màn hình chính" (Add to Home Screen)</strong> → Đặt tên <code>TTA-QMS Nhi HN</code>. Biểu tượng phần mềm sẽ xuất hiện trên màn hình điện thoại, mở toàn màn hình kèm thanh điều hướng đáy (Bottom Navigation) và camera quét QR thiết bị.<br>
-                • <strong>Trên Điện thoại Android (Chrome):</strong> Mở đường link Web App → Bấm biểu tượng <strong>3 chấm (⋮)</strong> góc phải trên → Chọn <strong>"Cài đặt ứng dụng" (Install App / Add to Home Screen)</strong>.
-              </p>
-            </div>
-            <div class="step-card" style="border-left-color:#7c3aed;">
-              <h4>Bước 3: Tích hợp Song song với AppSheet Editor (Nếu muốn dùng song song cả 2 nền tảng)</h4>
-              <p style="font-size:12.2px;color:#334155;">
-                • Trong CSDL Trung tâm <a href="https://docs.google.com/spreadsheets/d/1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k/edit" target="_blank" style="font-weight:700;color:#7c3aed;" rel="noopener noreferrer">TTA_QMS_LIMS_ISO15189_2022_MasterDB</a>, chọn <strong>Tiện ích mở rộng (Extensions) → AppSheet → Tạo ứng dụng (Create an App)</strong>.<br>
-                • AppSheet sẽ tự động đọc toàn bộ các sheet đã chuẩn hóa (<code>0A_DM_ThietBi</code>, <code>4A_IQC_NoiKiem_Westgard</code>, <code>4E_EQA_NgoaiKiem</code>, <code>3A_Kho_TonTheoLot</code>, <code>9A_SYS_Users_RBAC</code>, <code>9B_SYS_Audit_Log</code>) với <code>MaNV</code> là khóa chính và <code>Label_HienThi</code> là nhãn hiển thị!
-              </p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-title">Mã Nguồn Backend <code>Code.gs</code>: Triển khai Web App + Xác thực Đăng nhập + Đồng bộ CSDL Trung tâm</div>
-              </div>
-              <button class="btn btn-outline btn-xs" onclick="copyTextFromId('codeBlockDeployGas')">Copy Mã Triển khai Code.gs</button>
-            </div>
-            <pre id="codeBlockDeployGas" class="mono" style="background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;font-size:11.3px;overflow-x:auto;max-height:430px;line-height:1.55;">/**
- * ============================================================================
- * TTA-QMS &amp; LIMS ISO 15189:2022 — PRODUCTION BACKEND ORM &amp; REST API (Code.gs)
- * Khoa Xét nghiệm — Bệnh viện Nhi Hà Nội
- * Cơ sở dữ liệu trung tâm (Single Source of Truth):
- * Mã CSDL MasterDB: 1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k
- * ============================================================================
- */
-const SPREADSHEET_ID = &quot;1kHMKruMnxKQHN3GnBaDTlZOOvCvPKKKJFQ641lgSX9k&quot;;
-
-// Định nghĩa Schema chuẩn 21 bảng quan hệ (3NF) trong CSDL MasterDB
-const MASTER_DB_SCHEMA = {
-  &quot;5D_NS_HoSoNhanSu&quot;: [&quot;MaNV&quot;, &quot;Label_HienThi&quot;, &quot;Email_DangNhap&quot;, &quot;HoTen&quot;, &quot;HocHam_HocVi&quot;, &quot;DonVi_BoPhan&quot;, &quot;VaiTro_HeThong&quot;, &quot;So_CCHN_GPHN&quot;, &quot;PhamVi_HanhNghe&quot;, &quot;Tong_Gio_CME&quot;, &quot;KetQua_DGNL_GanNhat&quot;, &quot;Han_DGNL_TiepTheo&quot;, &quot;TrangThai_LamViec&quot;, &quot;Nguon_HoSo_URL&quot;],
-  &quot;5E_NS_UyQuyen_DGNL&quot;: [&quot;ID_UyQuyen&quot;, &quot;Label_HienThi&quot;, &quot;MaNV&quot;, &quot;Nguoi_DanhGia_PheDuyet&quot;, &quot;Ngay_DanhGia&quot;, &quot;Diem_LyThuyet&quot;, &quot;Diem_ThucHanh&quot;, &quot;Diem_ATSH&quot;, &quot;Diem_QLCL&quot;, &quot;Tong_Diem&quot;, &quot;KetLuan_NangLuc&quot;, &quot;Loai_UyQuyen&quot;, &quot;DS_ThietBi_DuocPhep&quot;, &quot;DS_KyThuatXN_DuocPhep&quot;, &quot;Ngay_HetHan&quot;, &quot;TrangThai_HieuLuc&quot;, &quot;TaiLieu_ThamChieu_URL&quot;],
-  &quot;0A_DM_ThietBi&quot;: [&quot;ID_ThietBi&quot;, &quot;Label_HienThi&quot;, &quot;STT&quot;, &quot;Ten_ThietBi&quot;, &quot;DonVi_BoPhan&quot;, &quot;ViTri_LapDat&quot;, &quot;Model&quot;, &quot;So_Serial&quot;, &quot;MaNV_PhuTrach&quot;, &quot;Han_HieuChuan_TiepTheo&quot;, &quot;SoNgay_ConLai_HC&quot;, &quot;TrangThai_VanHanh&quot;, &quot;TrangThai_HoSo_ISO&quot;, &quot;Link_ThuMuc_Drive_HoSo&quot;, &quot;Ghi_Chu&quot;],
-  &quot;5A_TB_BaoTri_HieuChuan&quot;: [&quot;ID_SuKien_TB&quot;, &quot;Label_HienThi&quot;, &quot;ID_ThietBi&quot;, &quot;Loai_CongViec&quot;, &quot;MaNV_BaoCao&quot;, &quot;ThoiDiem_BatDau&quot;, &quot;Da_KhuNhiem_BM08&quot;, &quot;HoaChat_KhuNhiem&quot;, &quot;Ten_KySu_DonVi&quot;, &quot;Da_Ky_CamKetBaoMat&quot;, &quot;GiaTri_Chuan&quot;, &quot;GiaTri_Do_ThucTe&quot;, &quot;SaiSo_Bias&quot;, &quot;DoKhongDamBaoDo_U&quot;, &quot;SaiSo_ChoPhep_MPE&quot;, &quot;ID_MeIQC_NghiemThu&quot;, &quot;KetLuan_SauNghiemThu_BM09&quot;, &quot;MaNV_QLKT_PheDuyet&quot;, &quot;ThoiDiem_HoanTat_ChayLai&quot;, &quot;So_Gio_Downtime&quot;, &quot;TrangThai_Phieu&quot;, &quot;Nguon_QuyTrinh_URL&quot;],
-  &quot;5B_MT_NhatKy_MoiTruong&quot;: [&quot;ID_NhatKy_MT&quot;, &quot;Label_HienThi&quot;, &quot;ID_ThietBi&quot;, &quot;MaNV_ThucHien&quot;, &quot;ThoiDiem_GhiNhan&quot;, &quot;Nguong_Min&quot;, &quot;Nguong_Max&quot;, &quot;NhietDo_ThucTe&quot;, &quot;DoAm_PhanTram&quot;, &quot;SoGio_DenUV_CongDon&quot;, &quot;DanhGia_Nguong&quot;, &quot;HanhDong_XuLy_TucThoi&quot;, &quot;Nguon_SOP_URL&quot;],
-  &quot;3A_Kho_TonTheoLot&quot;: [&quot;ID_Lot&quot;, &quot;Label_HienThi&quot;, &quot;ID_HoaChat&quot;, &quot;Ten_HoaChat&quot;, &quot;Ma_QTXN_LienKet&quot;, &quot;So_Lot&quot;, &quot;Han_Su_Dung&quot;, &quot;SoNgay_ConLai&quot;, &quot;CanhBao_CanDate&quot;, &quot;ViTri_LuuKho_ThietBi&quot;, &quot;Ton_Cuoi_Ky&quot;, &quot;Test_Kit_Dang_Mo_4C&quot;, &quot;TrangThai_SuDung&quot;],
-  &quot;4A_IQC_NoiKiem_Westgard&quot;: [&quot;ID_KetQua_IQC&quot;, &quot;ThoiDiem_Chay&quot;, &quot;Bo_Phan&quot;, &quot;Ma_May_XN&quot;, &quot;ID_ThietBi&quot;, &quot;Ten_XetNghiem&quot;, &quot;So_Lot_QC&quot;, &quot;Muc_QC&quot;, &quot;Mean_Dich&quot;, &quot;SD_Dich&quot;, &quot;GiaTri_Do&quot;, &quot;ChiSo_Z_Score&quot;, &quot;QuyTac_Westgard&quot;, &quot;Nguon_Du_Lieu&quot;, &quot;MaNV_ThucHien&quot;, &quot;Loai_Tru_Ngoai_Lai&quot;, &quot;Ghi_Chu&quot;],
-  &quot;4B_IQC_SHPT_DinhLuong&quot;: [&quot;ID_BanGhi&quot;, &quot;Ma_XetNghiem&quot;, &quot;Ten_XetNghiem&quot;, &quot;He_Thong_May&quot;, &quot;So_Me&quot;, &quot;Ngay_Chay&quot;, &quot;Ma_Me_Chay&quot;, &quot;Lot_SinhPham&quot;, &quot;Lot_QC&quot;, &quot;Don_Vi&quot;, &quot;Mean_Target_Low_Log10&quot;, &quot;SD_Target_Low&quot;, &quot;KQ_Tho_Low&quot;, &quot;Log10_Low_Auto&quot;, &quot;Do_Lech_Low_d&quot;, &quot;Z_Score_Low&quot;, &quot;Mean_Target_High_Log10&quot;, &quot;SD_Target_High&quot;, &quot;KQ_Tho_High&quot;, &quot;Log10_High_Auto&quot;, &quot;Do_Lech_High_d&quot;, &quot;Z_Score_High&quot;, &quot;Mau_Trang_NTC&quot;, &quot;Chung_Am_Tach_NEC&quot;, &quot;Ct_Chung_Noi_IC&quot;, &quot;Quy_Tac_Westgard&quot;, &quot;Ket_Luan_Me&quot;, &quot;Nguoi_Thuc_Hien&quot;],
-  &quot;4C_IQC_SHPT_Multiplex&quot;: [&quot;ID_BanGhi&quot;, &quot;Ma_Panel&quot;, &quot;Ten_Panel_Seegene&quot;, &quot;He_Thong_May&quot;, &quot;So_Me&quot;, &quot;Ngay_Chay&quot;, &quot;Ma_Me_Chay&quot;, &quot;Lot_Kit_Seegene&quot;, &quot;Lot_PC&quot;, &quot;Kenh_FAM_Dich&quot;, &quot;Ct_PC_FAM&quot;, &quot;Target_FAM&quot;, &quot;Delta_Ct_FAM&quot;, &quot;Kenh_HEX_Dich&quot;, &quot;Ct_PC_HEX&quot;, &quot;Target_HEX&quot;, &quot;Delta_Ct_HEX&quot;, &quot;Kenh_ROX_Dich&quot;, &quot;Ct_PC_ROX&quot;, &quot;Target_ROX&quot;, &quot;Delta_Ct_ROX&quot;, &quot;Kenh_Cy5_IC&quot;, &quot;Ct_PC_Cy5_IC&quot;, &quot;Target_Cy5_IC&quot;, &quot;Mau_Trang_NTC&quot;, &quot;Mean_Ct_IC_Mau_BN&quot;, &quot;Danh_Gia_Kenh_Westgard_10x&quot;, &quot;Ket_Luan_Me&quot;, &quot;Nguoi_Thuc_Hien&quot;],
-  &quot;4E_EQA_NgoaiKiem&quot;: [&quot;ID_KetQua_EQA&quot;, &quot;Label_HienThi&quot;, &quot;ToChuc_NgoaiKiem&quot;, &quot;Ma_Dot_Sample&quot;, &quot;ID_QTXN&quot;, &quot;ID_ThietBi_ChayMau&quot;, &quot;ID_Lot_HoaChat&quot;, &quot;Ngay_NhanMau&quot;, &quot;HanChot_GuiKQ&quot;, &quot;Ngay_GuiKQ&quot;, &quot;MaNV_ThucHien&quot;, &quot;KetQua_Lab&quot;, &quot;GiaTri_Target_PeerGroup&quot;, &quot;SD_PeerGroup&quot;, &quot;ChiSo_SDI&quot;, &quot;PhanTram_Bias&quot;, &quot;KetLuan_EQA&quot;, &quot;Nguon_HoSo_URL&quot;],
-  &quot;5C_QMS_SuCo_CAPA&quot;: [&quot;ID_CAPA&quot;, &quot;Label_HienThi&quot;, &quot;Nguon_PhatSinh&quot;, &quot;ThoiDiem_PhatHien&quot;, &quot;MaNV_PhatHien&quot;, &quot;ID_ThietBi_LienQuan&quot;, &quot;ID_Lot_LienQuan&quot;, &quot;MoTa_SuKhongPhuHop&quot;, &quot;MucDo_NghiemTrong_S&quot;, &quot;KhaNang_XayRa_L&quot;, &quot;Diem_RuiRo&quot;, &quot;PhanTang_RuiRo&quot;, &quot;XuLy_TucThoi_Correction&quot;, &quot;Nhom_NguyenNhan_6M&quot;, &quot;PhanTich_5Whys_RootCause&quot;, &quot;HanhDong_KhacPhuc_CAPA&quot;, &quot;MaNV_ChiuTrachNhiem&quot;, &quot;Han_HoanThanh&quot;, &quot;DanhGia_HieuQua_SauKhacPhuc&quot;, &quot;TrangThai_CAPA&quot;, &quot;Nguon_QuyTrinh_URL&quot;],
-  &quot;1A_LIMS_LIS_Data&quot;: [&quot;ID_ChiDinh&quot;, &quot;SID_Rieng&quot;, &quot;Benh_Nhan&quot;, &quot;Khoa_Chi_Dinh&quot;, &quot;Nguoi_Lay_Mau&quot;, &quot;TG_Lay_Mau_T0&quot;, &quot;TG_Giao_Mau_T1&quot;, &quot;Nguoi_Giao_Mau&quot;, &quot;Nguoi_Nhan_Mau&quot;, &quot;TG_Nhan_Mau_T2&quot;, &quot;Ma_Nhom&quot;, &quot;Ten_Xet_Nghiem&quot;, &quot;TG_May_Download_T3&quot;, &quot;TG_Co_KQ_T4&quot;, &quot;TG_Hoan_Thanh_VAL_T5&quot;, &quot;Nguoi_Duyet&quot;, &quot;TG_T2_T1&quot;, &quot;TG_T3_T2&quot;, &quot;TG_T4_T3&quot;, &quot;TG_T4_T2&quot;, &quot;TG_T5_T4&quot;, &quot;TG_T5_T2&quot;, &quot;Ma_QTXN&quot;, &quot;Ma_IC&quot;, &quot;Ten_IC&quot;, &quot;Trang_Thai_LIMS&quot;, &quot;ID_Me_Tach&quot;, &quot;ID_Me_PCR&quot;, &quot;Gieng_Plate_96&quot;],
-  &quot;1B_LIMS_MeTachChiet&quot;: [&quot;ID_Me_Tach&quot;, &quot;Thoi_Gian_Tao&quot;, &quot;Nguoi_Thuc_Hien&quot;, &quot;Ma_May_Tach&quot;, &quot;Ten_Thiet_Bi_Tach&quot;, &quot;Bo_Kit_Tach&quot;, &quot;So_Lot_Kit&quot;, &quot;HSD_Kit&quot;, &quot;Vol_ProteinaseK_uL&quot;, &quot;Vol_CarrierRNA_uL&quot;, &quot;Trang_Thai_Me&quot;, &quot;Ho_So_PDF&quot;],
-  &quot;1C_LIMS_MeChayPCR&quot;: [&quot;ID_Me_PCR&quot;, &quot;Thoi_Gian_Chay&quot;, &quot;Ma_QTXN&quot;, &quot;Ma_Thiet_Bi_PCR&quot;, &quot;Ten_May_PCR&quot;, &quot;Lot_Dang_Dung&quot;, &quot;Ton_Lot_Dang_Dung&quot;, &quot;Lot_Moi_Goi&quot;, &quot;Toa_Do_Bat_Dau&quot;, &quot;Chieu_Sap_Xep&quot;, &quot;Vi_Tri_Chung&quot;, &quot;So_Mau_Chung&quot;, &quot;So_Gieng_Bu_Hao_Hut&quot;, &quot;Nguoi_Thuc_Hien&quot;, &quot;Trang_Thai_Me&quot;, &quot;Ho_So_PDF&quot;],
-  &quot;LIMS_5A_DanhMuc_QTXN_IC&quot;: [&quot;Ma_QTXN&quot;, &quot;Ten_Xet_Nghiem_LienKet_LIS&quot;, &quot;Ten_Quy_Trinh_Chuan_ISO&quot;, &quot;Phan_Nhom_Moi&quot;, &quot;Ma_IC&quot;, &quot;Ten_Chung_Noi_IC&quot;, &quot;Tong_Vol_Rxn_uL&quot;, &quot;Vol_Template_DNA_uL&quot;, &quot;Bo_Kit_PCR_Chuan&quot;, &quot;Lot_Kit_MacDinh&quot;, &quot;HSD_Kit_MacDinh&quot;, &quot;Cong_Thuc_Pha_MasterMix&quot;, &quot;Dinh_Muc_Vat_Tu&quot;],
-  &quot;9A_SYS_Users_RBAC&quot;: [&quot;MaNV&quot;, &quot;Label_HienThi&quot;, &quot;Ho_Va_Ten&quot;, &quot;Email_Dang_Nhap&quot;, &quot;Bo_Phan_RLS&quot;, &quot;Role_RBAC&quot;, &quot;Mat_Khau_Hash&quot;, &quot;Ma_PIN_Ky_So&quot;, &quot;Quyen_Xem&quot;, &quot;Quyen_Nhap_IQC&quot;, &quot;Quyen_Sua_MeanLab&quot;, &quot;Quyen_Duyet_LotMoi&quot;, &quot;Quyen_Ky_Duyet_KQ_LIS&quot;, &quot;Quyen_Dong_CAPA&quot;, &quot;Trang_Thai_Tai_Khoan&quot;],
-  &quot;9B_SYS_Audit_Log&quot;: [&quot;Audit_ID&quot;, &quot;Thoi_Gian&quot;, &quot;MaNV_Thuc_Hien&quot;, &quot;Ho_Ten&quot;, &quot;Bo_Phan&quot;, &quot;Loai_Thao_Tac&quot;, &quot;Chi_Tiet_Truoc_Sau&quot;, &quot;Thiet_Bi_Nen_Tang&quot;, &quot;Xac_Thuc_PIN_Ky_So&quot;, &quot;Ma_Bam_Toan_Ven_SHA256&quot;]
-};
-
-// 1. Khởi tạo tự động toàn bộ cấu trúc 17+ bảng chuẩn trong CSDL Trung tâm nếu chưa có
-function setupMasterDatabaseSchema() {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  Object.keys(MASTER_DB_SCHEMA).forEach(sheetName =&gt; {
-    let sh = ss.getSheetByName(sheetName);
-    if (!sh) {
-      sh = ss.insertSheet(sheetName);
-      sh.appendRow(MASTER_DB_SCHEMA[sheetName]);
-      sh.setFrozenRows(1);
-    }
-  });
-  return { status: &quot;OK&quot;, spreadsheetId: SPREADSHEET_ID, tablesCreated: Object.keys(MASTER_DB_SCHEMA).length };
-}
-
-// 2. Endpoint GET: Phục vụ cả Giao diện HTML VÀ API đọc dữ liệu từ CSDL Trung tâm (?action=pullAll | ?action=ping)
-function doGet(e) {
-  const action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) ? e.parameter.action : &quot;&quot;;
-  if (action === &quot;ping&quot;) {
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    return jsonResponse({
-      status: &quot;OK&quot;,
-      spreadsheetId: SPREADSHEET_ID,
-      spreadsheetTitle: ss.getName(),
-      sheetNames: ss.getSheets().map(s =&gt; s.getName()),
-      serverTime: Utilities.formatDate(new Date(), &quot;GMT+7&quot;, &quot;yyyy-MM-dd HH:mm:ss&quot;)
-    });
-  }
-  if (action === &quot;pullAll&quot;) {
-    return jsonResponse(pullAllMasterTables());
-  }
-  if (action === &quot;getTable&quot; &amp;&amp; e.parameter.table) {
-    return jsonResponse({ status: &quot;OK&quot;, table: e.parameter.table, rows: readSheetAsObjects(e.parameter.table) });
-  }
-  return HtmlService.createHtmlOutputFromFile(&quot;Index&quot;)
-    .setTitle(&quot;TTA-QMS &amp; LIMS ISO 15189:2022 - Khoa Xét nghiệm BV Nhi Hà Nội&quot;)
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
-    .addMetaTag(&quot;viewport&quot;, &quot;width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no&quot;);
-}
-
-// 3. Endpoint POST: Ghi / Cập nhật / Đồng bộ 2 chiều từ WebApp &amp; Máy Xét nghiệm vào CSDL Trung tâm
-function doPost(e) {
-  try {
-    const payload = JSON.parse(e.postData.contents || &quot;{}&quot;);
-    const action = payload.action || &quot;API_ANALYZER_WEBHOOK&quot;;
-
-    if (action === &quot;SYNC_TABLE&quot;) {
-      const res = syncTableToMasterDB(payload.tableName, payload.headers, payload.rows, payload.actor || &quot;NHIHN000674&quot;);
-      return jsonResponse(res);
-    }
-    if (action === &quot;UPSERT_ROW&quot;) {
-      const res = upsertRowByPrimaryKey(payload.tableName, payload.primaryKeyVal, payload.rowValues, payload.actor || &quot;NHIHN000674&quot;);
-      return jsonResponse(res);
-    }
-    if (action === &quot;SYNC_ALL_TABLES&quot;) {
-      const tables = payload.tables || {};
-      const summary = {};
-      Object.keys(tables).forEach(tName =&gt; {
-        const t = tables[tName];
-        syncTableToMasterDB(tName, t.headers, t.rows, payload.actor || &quot;NHIHN000674&quot;);
-        summary[tName] = (t.rows || []).length;
-      });
-      writeAuditLog(payload.actor || &quot;NHIHN000674&quot;, &quot;SYNC_ALL_TABLES&quot;, &quot;Đồng bộ toàn bộ các bảng lên CSDL MasterDB&quot;, &quot;VERIFIED&quot;);
-      return jsonResponse({ status: &quot;OK&quot;, syncedTables: summary });
-    }
-
-    // Mặc định: Webhook nhận dữ liệu IQC tự động từ Máy xét nghiệm (ASTM / HL7 / CFX Maestro / QuantStudio 5 Dx)
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    let sheetIqc = ss.getSheetByName(&quot;4A_IQC_NoiKiem_Westgard&quot;);
-    if (!sheetIqc) {
-      setupMasterDatabaseSchema();
-      sheetIqc = ss.getSheetByName(&quot;4A_IQC_NoiKiem_Westgard&quot;);
-    }
-    const zScore = (Number(payload.value) - Number(payload.targetMean)) / (Number(payload.targetSd) || 1);
-    let westgard = &quot;Đạt (In-Control)&quot;;
-    if (Math.abs(zScore) &gt; 3.0) westgard = &quot;Vi phạm 1-3s (Loại bỏ)&quot;;
-    else if (Math.abs(zScore) &gt; 2.0) westgard = &quot;Cảnh báo 1-2s&quot;;
-
-    const recId = &quot;IQC-API-&quot; + Utilities.formatDate(new Date(), &quot;GMT+7&quot;, &quot;yyyyMMddHHmmss&quot;);
-    sheetIqc.appendRow([
-      recId,
-      Utilities.formatDate(new Date(), &quot;GMT+7&quot;, &quot;dd/MM/yyyy HH:mm&quot;),
-      payload.department || &quot;Di truyền &amp; SHPT&quot;,
-      payload.analyzerCode || &quot;QuantStudio 5 Dx&quot;,
-      payload.equipId || &quot;TTB.KXN.SHPT.09&quot;,
-      payload.testName || &quot;GeneProof HBV Log10 (IU/mL)&quot;,
-      payload.qcLot || &quot;QCMD-HBV-26&quot;,
-      payload.qcLevel || &quot;Level 1 (Normal)&quot;,
-      payload.targetMean,
-      payload.targetSd,
-      payload.value,
-      zScore.toFixed(2),
-      westgard,
-      &quot;API Tự động (&quot; + (payload.protocol || &quot;HL7&quot;) + &quot;)&quot;,
-      payload.operatorId || &quot;NHIHN000674&quot;,
-      false,
-      &quot;Đồng bộ tự động từ máy &quot; + (payload.analyzerCode || &quot;&quot;)
-    ]);
-    writeAuditLog(payload.operatorId || &quot;SYSTEM_API&quot;, &quot;API_IQC_INGEST&quot;, recId + &quot; | Z=&quot; + zScore.toFixed(2), &quot;AUTO&quot;);
-    return jsonResponse({ status: &quot;OK&quot;, id: recId, zScore: zScore, rule: westgard });
-  } catch (err) {
-    return jsonResponse({ status: &quot;ERROR&quot;, message: String(err) });
-  }
-}
-
-function pullAllMasterTables() {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  const out = {};
-  ss.getSheets().forEach(sh =&gt; {
-    const name = sh.getName();
-    const vals = sh.getDataRange().getDisplayValues();
-    if (vals.length &gt;= 1) {
-      out[name] = { headers: vals[0], rows: vals.slice(1) };
-    }
-  });
-  return {
-    status: &quot;OK&quot;,
-    spreadsheetId: SPREADSHEET_ID,
-    pulledAt: Utilities.formatDate(new Date(), &quot;GMT+7&quot;, &quot;yyyy-MM-dd HH:mm:ss&quot;),
-    tables: out
-  };
-}
-
-function readSheetAsObjects(sheetName) {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  const sh = ss.getSheetByName(sheetName);
-  if (!sh) return [];
-  const vals = sh.getDataRange().getDisplayValues();
-  if (vals.length &lt; 2) return [];
-  const headers = vals[0];
-  return vals.slice(1).map(r =&gt; {
-    const obj = {};
-    headers.forEach((h, idx) =&gt; { obj[h] = r[idx]; });
-    return obj;
-  });
-}
-
-function syncTableToMasterDB(tableName, headers, rows, actor) {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  let sh = ss.getSheetByName(tableName);
-  if (!sh) {
-    sh = ss.insertSheet(tableName);
-  } else {
-    sh.clearContents();
-  }
-  const finalHeaders = headers || MASTER_DB_SCHEMA[tableName] || [];
-  const matrix = [finalHeaders].concat(rows || []);
-  if (matrix.length &gt; 0 &amp;&amp; finalHeaders.length &gt; 0) {
-    sh.getRange(1, 1, matrix.length, finalHeaders.length).setValues(matrix);
-    sh.setFrozenRows(1);
-  }
-  writeAuditLog(actor || &quot;NHIHN000674&quot;, &quot;SYNC_TABLE_&quot; + tableName, &quot;Cập nhật &quot; + (rows ? rows.length : 0) + &quot; dòng vào bảng &quot; + tableName, &quot;VERIFIED&quot;);
-  return { status: &quot;OK&quot;, tableName: tableName, rowCount: rows ? rows.length : 0 };
-}
-
-function upsertRowByPrimaryKey(tableName, primaryKeyVal, rowValues, actor) {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  let sh = ss.getSheetByName(tableName);
-  if (!sh) {
-    sh = ss.insertSheet(tableName);
-    if (MASTER_DB_SCHEMA[tableName]) sh.appendRow(MASTER_DB_SCHEMA[tableName]);
-  }
-  const data = sh.getDataRange().getValues();
-  let updated = false;
-  for (let i = 1; i &lt; data.length; i++) {
-    if (String(data[i][0]).trim() === String(primaryKeyVal).trim()) {
-      sh.getRange(i + 1, 1, 1, rowValues.length).setValues([rowValues]);
-      updated = true;
-      break;
-    }
-  }
-  if (!updated) {
-    sh.appendRow(rowValues);
-  }
-  writeAuditLog(actor || &quot;NHIHN000674&quot;, (updated ? &quot;UPDATE_&quot; : &quot;INSERT_&quot;) + tableName, &quot;Key=&quot; + primaryKeyVal, &quot;VERIFIED&quot;);
-  return { status: &quot;OK&quot;, action: updated ? &quot;UPDATED&quot; : &quot;INSERTED&quot;, key: primaryKeyVal };
-}
-
-function authenticateUser(maNV, password, pinCode) {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  const sheetUsers = ss.getSheetByName(&quot;9A_SYS_Users_RBAC&quot;);
-  const data = sheetUsers.getDataRange().getValues();
-  for (let i = 1; i &lt; data.length; i++) {
-    if (String(data[i][0]).trim() === String(maNV).trim()) {
-      const storedHash = String(data[i][6]).trim();
-      const storedPin = String(data[i][7]).trim();
-      if (storedHash &amp;&amp; password === storedHash) {
-        writeAuditLog(maNV, &quot;LOGIN_SUCCESS&quot;, &quot;Đăng nhập hệ thống thành công&quot;, &quot;PIN:&quot; + (pinCode === storedPin));
-        return {
-          status: &quot;SUCCESS&quot;,
-          maNV: data[i][0],
-          fullName: data[i][2],
-          department: data[i][4],
-          roleCode: data[i][5]
-        };
-      }
-    }
-  }
-  writeAuditLog(maNV, &quot;LOGIN_FAILED&quot;, &quot;Sai mật khẩu hoặc mã nhân viên&quot;, &quot;REJECTED&quot;);
-  return { status: &quot;ERROR&quot;, message: &quot;Sai Mã nhân viên (MaNV) hoặc Mật khẩu!&quot; };
-}
-
-function writeAuditLog(maNV, actionType, detailChange, signatureVerify) {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  let sheetAudit = ss.getSheetByName(&quot;9B_SYS_Audit_Log&quot;);
-  if (!sheetAudit) {
-    sheetAudit = ss.insertSheet(&quot;9B_SYS_Audit_Log&quot;);
-    sheetAudit.appendRow(MASTER_DB_SCHEMA[&quot;9B_SYS_Audit_Log&quot;]);
-  }
-  const ts = Utilities.formatDate(new Date(), &quot;GMT+7&quot;, &quot;dd/MM/yyyy HH:mm:ss&quot;);
-  const rawDigest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, ts + &quot;|&quot; + maNV + &quot;|&quot; + actionType + &quot;|&quot; + detailChange);
-  const shaHex = rawDigest.map(b =&gt; (&#x27;0&#x27; + (b &amp; 0xFF).toString(16)).slice(-2)).join(&#x27;&#x27;).substring(0, 16).toUpperCase();
-  sheetAudit.appendRow([&quot;AUD-&quot; + Date.now(), ts, maNV, maNV, &quot;Khoa Xét nghiệm&quot;, actionType, detailChange, &quot;WebApp/GAS&quot;, signatureVerify, &quot;AUDIT_LOG_&quot; + shaHex]);
-  return shaHex;
-}
-
-function jsonResponse(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
-}
-</pre>
-          </div>
-        </div>
+        
       </section>
 
     </main>
@@ -9001,7 +8561,7 @@ function jsonResponse(obj) {
             </div>
             <div class="form-group">
               <label>Đơn vị / Kỹ sư thực hiện:</label>
-              <input id="maintEngineerInput" type="text" class="form-control" value="KS. Hãng thiết bị &amp; Tổ QLKT Khoa XN" required="">
+              <input id="maintEngineerInput" type="text" class="form-control" list="v42StaffDatalist" value="" placeholder="VD: KS. Hãng thiết bị &amp; Tổ QLKT Khoa XN" required="">
             </div>
           </div>
           <div class="form-group">
@@ -9105,8 +8665,14 @@ function jsonResponse(obj) {
       <form id="formReceiveLot" onsubmit="handleReceiveLot(event)">
         <div class="modal-body">
           <div class="form-group">
+            <label>Chọn từ Danh mục Gốc (<code>0B_DM_HoaChat_VatTu</code> — Khóa ngoại FK):</label>
+            <select id="lotCatalogSelect" class="form-control" onchange="onSelectLotCatalogFk(this.value)">
+              <option value="">-- Chọn Hóa chất / Vật tư từ Danh mục 0B (hoặc gõ mới bên dưới) --</option>
+            </select>
+          </div>
+          <div class="form-group">
             <label>Tên Hóa chất / Sinh phẩm:</label>
-            <input id="lotNameInput" type="text" class="form-control" value="" placeholder="Nhập tên hóa chất / sinh phẩm..." required="">
+            <input id="lotNameInput" type="text" class="form-control" value="" placeholder="Tự động điền khi chọn từ 0B hoặc nhập mới..." required="">
           </div>
           <div class="grid-2" style="gap:8px;">
             <div class="form-group">
@@ -9205,12 +8771,12 @@ function jsonResponse(obj) {
           </div>
           <div class="form-group">
             <label>Mã Mẫu Ngoại kiểm &amp; Tên Chương trình:</label>
-            <input id="eqaSampleCode" type="text" class="form-control" value="RIQAS-CYC73-S01 (Clinical Chemistry)" required="">
+            <input id="eqaSampleCode" type="text" class="form-control" value="" placeholder="VD: RIQAS-CYC73-S01 (Clinical Chemistry)" required="">
           </div>
           <div class="grid-3" style="gap:8px;">
             <div class="form-group">
               <label>Kết quả của Lab:</label>
-              <input id="eqaLabVal" type="number" step="0.01" class="form-control" value="6.12" required="">
+              <input id="eqaLabVal" type="number" step="0.01" class="form-control" value="" placeholder="VD: 6.12" required="">
             </div>
             <div class="form-group">
               <label>Giá trị Nhóm (Peer Mean):</label>
@@ -9234,7 +8800,7 @@ function jsonResponse(obj) {
   <div id="modalCapa" class="modal-backdrop">
     <div class="modal-box" style="max-width:680px;">
       <div class="modal-header">
-        <h3>Phát hành Phiếu Sự không phù hợp (NC) &amp; CAPA (QMS_SuCo_CAPA — 11 trường)</h3>
+        <h3>Phát hành Phiếu Sự không phù hợp (NC) &amp; CAPA (5C_QMS_SuCo_CAPA — 11 trường)</h3>
         <button type="button" class="btn btn-xs btn-danger" onclick="closeModal('modalCapa')">×</button>
       </div>
       <form id="formAddCapa" onsubmit="handleAddCapa(event)">
@@ -9263,7 +8829,7 @@ function jsonResponse(obj) {
             </div>
             <div class="form-group">
               <label>Người phụ trách xử lý (Nguoi_PhuTrach):</label>
-              <input id="capaOwnerInput" type="text" class="form-control" value="" placeholder="Để trống sẽ tự lấy người đang đăng nhập">
+              <input id="capaOwnerInput" type="text" class="form-control" list="v42StaffDatalist" value="" placeholder="Để trống sẽ tự lấy người đang đăng nhập">
             </div>
           </div>
           <div class="form-group">
@@ -9482,7 +9048,7 @@ function jsonResponse(obj) {
           </div>
           <div class="form-group">
             <label>Hệ thống Máy được Ủy quyền:</label>
-            <input id="caMachinesInput" type="text" class="form-control" value="" placeholder="VD: CFX Opus 96 Dx, QuantStudio 5 Dx, CA800..." required="">
+            <input id="caMachinesInput" type="text" class="form-control" list="v42AnalyzerDatalist" value="" placeholder="VD: CFX Opus 96 Dx, QuantStudio 5 Dx, CA800..." required="">
           </div>
           <div class="form-group">
             <label>Khóa Đào tạo CME liên kết:</label>
@@ -9609,7 +9175,7 @@ function jsonResponse(obj) {
   <div id="modalEditReagentCatalog" class="modal-backdrop">
     <div class="modal-box" style="max-width:650px;">
       <div class="modal-header">
-        <h3 id="modalEditReagentCatalogTitle">Cập nhật Danh mục Hóa chất &amp; Định mức Tiêu hao Theo Xét nghiệm (Bảng 4.1 &amp; 5E)</h3>
+        <h3 id="modalEditReagentCatalogTitle">Cập nhật Danh mục Hóa chất &amp; Định mức Tiêu hao Theo Xét nghiệm (Bảng 0B_DM_HoaChat_VatTu)</h3>
         <button type="button" class="btn btn-xs btn-danger" onclick="closeModal('modalEditReagentCatalog')">×</button>
       </div>
       <form onsubmit="handleSaveReagentCatalogModalSubmit(event)">
@@ -9648,11 +9214,11 @@ function jsonResponse(obj) {
             </div>
             <div class="form-group">
               <label>Hệ thống Máy Xét nghiệm:</label>
-              <input id="editCatAnalyzerInput" type="text" class="form-control" value="CFX Opus 96 Dx" required="">
+              <input id="editCatAnalyzerInput" type="text" class="form-control" list="v42AnalyzerDatalist" value="CFX Opus 96 Dx" required="">
             </div>
             <div class="form-group">
               <label>Mã Quy trình Xét nghiệm:</label>
-              <input id="editCatQtxnInput" type="text" class="form-control" value="RP Panel 1" required="">
+              <input id="editCatQtxnInput" type="text" class="form-control" list="v42QtxnDatalist" value="RP Panel 1" required="">
             </div>
           </div>
           <div class="grid-3" style="gap:8px;">
@@ -10130,7 +9696,7 @@ function jsonResponse(obj) {
           <div class="grid-3" style="gap:8px;">
             <div class="form-group">
               <label>Người Phụ trách:</label>
-              <input id="editEqPicInput" type="text" class="form-control" placeholder="Nhập họ tên người phụ trách..." required="">
+              <input id="editEqPicInput" type="text" class="form-control" list="v42StaffDatalist" placeholder="Nhập họ tên người phụ trách..." required="">
             </div>
             <div class="form-group">
               <label>Trạng thái Vận hành:</label>
@@ -10466,7 +10032,7 @@ function jsonResponse(obj) {
             </div>
             <div class="form-group">
               <label>Người nhận mẫu tại Khoa Xét nghiệm:</label>
-              <input id="eqaRecvReceiverInput" type="text" class="form-control" value="" placeholder="Nhập MaNV & họ tên người nhận mẫu" required="">
+              <input id="eqaRecvReceiverInput" type="text" class="form-control" list="v42StaffDatalist" value="" placeholder="Nhập MaNV & họ tên người nhận mẫu" required="">
             </div>
           </div>
           <div class="grid-3" style="gap:8px;">
@@ -11982,26 +11548,21 @@ function jsonResponse(obj) {
       if (auditBody) {
         auditBody.innerHTML = filteredLots.map((l, idx) => {
           const openRxn = Number(l.openKitRxn || 0);
+          const safeLot = String(l.lot || "").replace(/"/g, "&quot;").replace(/'/g, "\'");
           return `
-          <tr data-stk-lot="${String(l.lot || "").replace(/"/g,"&quot;")}">
-            <td><code>${l.lot}</code></td>
-            <td><strong>${l.name}</strong><div style="font-size:10.5px;color:#64748b;">Kit đang mở sổ sách: <b>${openRxn}</b> ${l.unit}</div></td>
+          <tr data-stk-lot="${String(l.lot || "").replace(/"/g, "&quot;")}">
+            <td><code>${l.lot}</code><div style="font-size:10px;color:#64748b;">${l.id41 || l.maDuoc || ""}</div></td>
+            <td><strong>${l.name}</strong></td>
             <td>${l.dept}</td>
-            <td><strong id="sysStock-${idx}">${l.stock}</strong> ${l.unit}</td>
-            <td>
-              <div style="display:flex;flex-direction:column;gap:4px;">
-                <input id="actualStock-${idx}" type="number" step="any" class="form-control" style="width:115px;font-weight:700;" value="${l.stock}" title="Tồn Kho Chẵn thực tế" oninput="updateAuditDiff(${idx}, ${l.stock}, this.value, ${openRxn})" />
-                <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:#475569;">
-                  <span>Mở:</span>
-                  <input id="actualOpen-${idx}" type="number" step="any" class="form-control" style="width:82px;height:26px;font-size:11.5px;font-weight:700;" value="${openRxn}" title="Tồn Kit Đang Mở thực tế (Rxn)" oninput="updateAuditDiff(${idx}, ${l.stock}, document.getElementById('actualStock-${idx}').value, ${openRxn})" />
-                </div>
-              </div>
+            <td><strong id="sysStock-${idx}">${l.stock}</strong> | <span style="color:#0284c7;font-weight:700;">${openRxn}</span> <span style="font-size:10.5px;color:#64748b;">${l.unit}</span></td>
+            <td><input id="actualStock-${idx}" type="number" step="any" class="form-control" style="width:92px;font-weight:700;" value="${l.stock}" oninput="updateAuditDiff(${idx}, ${l.stock}, this.value, ${openRxn})" /></td>
+            <td><input id="actualOpen-${idx}" type="number" step="any" class="form-control" style="width:86px;font-weight:700;" value="${openRxn}" oninput="updateAuditDiff(${idx}, ${l.stock}, document.getElementById('actualStock-${idx}').value, ${openRxn})" /></td>
+            <td><span id="auditDiffBadge-${idx}" class="badge b-pass">0 (Khớp)</span></td>
+            <td><input id="auditNote-${idx}" type="text" class="form-control" style="min-width:165px;" placeholder="Lý do nếu có chênh lệch..." value="" /></td>
+            <td style="white-space:nowrap;">
+              <span id="auditRowState-${idx}" class="badge b-info" style="margin-right:4px;">Chờ chốt</span>
+              <button type="button" class="btn btn-outline btn-xs" style="color:#059669;border-color:#6ee7b7;font-weight:700;" onclick="applySingleLotStocktake('${safeLot}', ${idx})">Chốt lô</button>
             </td>
-            <td><span id="auditDiffBadge-${idx}" class="badge b-pass">0 (Khớp 100%)</span></td>
-            <td>
-              <input id="auditNote-${idx}" type="text" class="form-control" placeholder="Nhập lý do nếu có chênh lệch..." value="Khớp biên bản kiểm kê thực tế tại tủ bảo quản" />
-            </td>
-            <td><span id="auditRowState-${idx}" class="badge b-info">Chờ chốt</span></td>
           </tr>`;
         }).join("");
       }
@@ -15252,8 +14813,24 @@ function jsonResponse(obj) {
         <div class="dms-form-grid">
           <div class="dms-field"><label>Mã QTXN (Khóa chính duy nhất)</label><input id="catIdQtxn" class="dms-input" value="${e(a.idQtxn)}" placeholder="VD: RP Panel 5 / EBV / CMV" ${isEdit ? "readonly style='background:#f1f5f9;font-weight:700;'" : ""} /></div>
           <div class="dms-field"><label>Nhóm Mồi / Loại Xét nghiệm</label><input id="catType" class="dms-input" value="${e(a.type)}" placeholder="VD: Đa mồi (7 VK Hô hấp)" /></div>
-          <div class="dms-field"><label>Mã Chứng nội IC</label><input id="catIdIc" class="dms-input" value="${e(a.idIc)}" placeholder="VD: IC-03" /></div>
-          <div class="dms-field"><label>Tên Chứng nội IC</label><input id="catTenIc" class="dms-input" value="${e(a.tenIc)}" placeholder="VD: RP-B IC" /></div>
+          <div class="dms-field"><label>Mã Chứng nội IC (FK: <code>0D_DM_ChungNoi_IC</code>)</label>
+            <select id="catIdIc" class="dms-select" onchange="onSelectLimsIcFk(this.value, 'catTenIc')">
+              ${(() => {
+                const icList = [];
+                const seenIc = new Set();
+                (window.V42_DM_CHUNGNOI_IC || []).forEach(r => {
+                  const id = String(r.ID_IC || "").trim();
+                  if (id && !seenIc.has(id)) { seenIc.add(id); icList.push({ id, name: String(r.Ten_ChungNoi_IC || id), vol: Number(r.The_Tich_Chuan_uL || 10) }); }
+                });
+                Object.entries(typeof LIMS_IC_CATALOG !== "undefined" && LIMS_IC_CATALOG ? LIMS_IC_CATALOG : {}).forEach(([k, v]) => {
+                  if (k && !seenIc.has(k)) { seenIc.add(k); icList.push({ id: k, name: String((v && (v.name || v.tenIc)) || k), vol: Number((v && (v.volPerTest || v.volIc)) || 10) }); }
+                });
+                if (a.idIc && !seenIc.has(a.idIc)) icList.unshift({ id: a.idIc, name: a.tenIc || a.idIc, vol: Number(a.volIc || 10) });
+                return icList.map(ic => `<option value="${e(ic.id)}" ${String(a.idIc||"")===ic.id ? "selected" : ""}>[${e(ic.id)}] ${e(ic.name)} (${ic.vol}µL)</option>`).join("");
+              })()}
+            </select>
+          </div>
+          <div class="dms-field"><label>Tên Chứng nội IC (Tự điền từ 0D)</label><input id="catTenIc" class="dms-input" value="${e(a.tenIc)}" readonly style="background:#f8fafc;color:#475569;" /></div>
           <div class="dms-field"><label>Thể tích IC / mẫu (µL)</label><input id="catVolIc" class="dms-input" type="number" step="0.5" value="${e(a.volIc != null ? a.volIc : 10)}" /></div>
           <div class="dms-field"><label>Tổng Vol (µL) / Vol Mẫu (µL)</label>
             <div style="display:flex;gap:6px;">
@@ -15266,14 +14843,20 @@ function jsonResponse(obj) {
         <div class="dms-field"><label>Tên Quy trình chuẩn ISO</label><input id="catSopName" class="dms-input" value="${e(a.fullSopName)}" placeholder="QUY TRÌNH PHÁT HIỆN..." /></div>
         <div class="dms-field"><label>Công thức Master Mix (mỗi dòng 1 thành phần: <code>Tên thành phần: Thể tích µL</code>)</label><textarea id="catMix" class="dms-input" rows="3" placeholder="RNase-free Water: 7&#10;5X MOM: 5&#10;EM2: 5">${e(mixStr)}</textarea></div>
         <div class="dms-form-grid">
-          <div class="dms-field"><label>Mã Hóa chất Liên kết (Kho_HoaChat_Lot)</label>
+          <div class="dms-field"><label>Mã Hóa chất Kho Liên kết (0B / 3A)</label>
             <select id="catReagentCode" class="dms-select">
-              <option value="">-- Tự động khớp theo Mã QTXN --</option>
-              ${(typeof REAGENT_LOTS !== "undefined" ? REAGENT_LOTS : []).filter(l => String(l.dept || "").includes("SHPT") || String(l.dept || "").includes("Di truyền")).map(l => {
-                const val = l.code || l.lot;
-                const sel = (String(a.reagentCode || "").toUpperCase() === String(val).toUpperCase() || String(l.maQtxnLienKet || "").toUpperCase() === String(a.idQtxn || "").toUpperCase()) ? "selected" : "";
-                return `<option value="${e(val)}" ${sel}>[${e(val)}] ${e(l.name)} (Lô ${e(l.lot)})</option>`;
-              }).join("")}
+              <option value="">-- Chọn mã hóa chất chuẩn --</option>
+              ${(() => {
+                const lkCur = (typeof resolveLinkedReagentForAssay === "function") ? resolveLinkedReagentForAssay(a) : null;
+                const targetCode = String(a.reagentCode || (lkCur && (lkCur.id41 || lkCur.code || lkCur.lot)) || "").trim().toUpperCase();
+                return (typeof REAGENT_LOTS !== "undefined" ? REAGENT_LOTS : [])
+                  .filter(l => String(l.dept || "").includes("SHPT") || String(l.dept || "").includes("Di truyền"))
+                  .map(l => {
+                    const val = String(l.id41 || l.code || l.lot || "").trim();
+                    const sel = (targetCode && (targetCode === val.toUpperCase() || targetCode === String(l.lot || "").toUpperCase())) ? "selected" : "";
+                    return `<option value="${e(val)}" ${sel}>[${e(val)}] ${e(l.name)} (Lô ${e(l.lot)})</option>`;
+                  }).join("");
+              })()}
             </select>
           </div>
           <div class="dms-field"><label>Định mức Vật tư / 1 Rxn (Tips • Ống PCR)</label>
@@ -20044,8 +19627,9 @@ function jsonResponse(obj) {
         try {
           google.script.run.writeAuditLog((window.CURRENT_USER_ID || (typeof CURRENT_AUTH_USER !== "undefined" && CURRENT_AUTH_USER && CURRENT_AUTH_USER.id ? CURRENT_AUTH_USER.id : "NHIHN000674")), "DB_WRITE_" + tableName, actionDesc, "AUTO");
         } catch (err) {}
-      } else if (typeof DEFAULT_GAS_API_URL === "string" && DEFAULT_GAS_API_URL.startsWith("https://script.google.com/macros/s/") && !DEFAULT_GAS_API_URL.includes("HNH_EXEC")) {
-        fetch(DEFAULT_GAS_API_URL, {
+      } else if (((typeof getActiveAuthGasUrl === "function" ? getActiveAuthGasUrl() : DEFAULT_GAS_API_URL) || "").startsWith("https://script.google.com/macros/s/") && !((typeof getActiveAuthGasUrl === "function" ? getActiveAuthGasUrl() : DEFAULT_GAS_API_URL) || "").includes("HNH_EXEC")) {
+        const _postUrl = (typeof getActiveAuthGasUrl === "function" ? getActiveAuthGasUrl() : DEFAULT_GAS_API_URL);
+        fetch(_postUrl, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -23224,8 +22808,8 @@ function jsonResponse(obj) {
     // Complete 21-table serializer matching the exact 21 sheets in TTA_QMS_LIMS_ISO15189_2022_MasterDB
     const _baseSerializeTableV11 = serializeTableForGoogleSheets;
     serializeTableForGoogleSheets = function(sheetName) {
-      if ((sheetName === "2A_LuuMau_Hop" || sheetName === "2B_LuuMau_ViTri") && typeof window.serializeTableForCloudSync === "function") {
-        return window.serializeTableForCloudSync(sheetName);
+      if ((sheetName === "2A_LuuMau_Hop" || sheetName === "2B_LuuMau_ViTri") && typeof window.serializeTableForGoogleSheets === "function") {
+        return window.serializeTableForGoogleSheets(sheetName);
       }
       if (sheetName === "4B_IQC_SHPT_DinhLuong" || sheetName === "4C_IQC_SHPT_Multiplex") {
         return _baseSerializeTableV11(sheetName);
@@ -28752,7 +28336,7 @@ function jsonResponse(obj) {
       renderReagentCatalogTable();
       renderInventoryAll();
       populateConsumeAssaySelects();
-      commitDatabaseTransaction("3A_Kho_TonTheoLot", `Thêm danh mục hóa chất & định mức mới [${idHc}] ${name} (QTXN: ${qtxn}, Lot: ${newLotCode})`, idHc, "ADD_CATALOG");
+      commitDatabaseTransaction("0B_DM_HoaChat_VatTu", `Thêm danh mục hóa chất & định mức mới [${idHc}] ${name} (QTXN: ${qtxn}, Lot: ${newLotCode})`, idHc, "ADD_CATALOG");
       showToast(`Đã thêm danh mục hóa chất <strong>[${idHc}] ${name}</strong> (Liên kết XN: <code>${qtxn}</code>) và khởi tạo lô tồn kho <code>${newLotCode}</code>!`, "#059669");
     }
 
@@ -28780,7 +28364,7 @@ function jsonResponse(obj) {
       const titleEl = document.getElementById("modalEditReagentCatalogTitle");
       if (!idHc) {
         IS_ADDING_NEW_REAGENT_CATALOG = true;
-        if (titleEl) titleEl.textContent = "Thêm Danh mục Hóa chất & Định mức Tiêu hao Mới (Bảng 4.1 & 5E)";
+        if (titleEl) titleEl.textContent = "Thêm Danh mục Hóa chất & Định mức Tiêu hao Mới (Bảng 0B_DM_HoaChat_VatTu)";
         document.getElementById("editCatIdInput").value = "HC-KXN-" + (REAGENT_MASTER_CATALOG.length + 1);
         document.getElementById("editCatMaDuocInput").value = "HC.DT.CFX96.0105";
         document.getElementById("editCatGroupSelect").value = "A. Hóa chất, thuốc thử";
@@ -28859,7 +28443,7 @@ function jsonResponse(obj) {
       renderInventoryAll();
       populateConsumeAssaySelects();
       closeModal("modalEditReagentCatalog");
-      commitDatabaseTransaction("3A_Kho_TonTheoLot", `Lưu danh mục hóa chất & định mức [${idHc}] ${name} (QTXN: ${qtxn})`, idHc, "UPSERT_CATALOG");
+      commitDatabaseTransaction("0B_DM_HoaChat_VatTu", `Lưu danh mục hóa chất & định mức [${idHc}] ${name} (QTXN: ${qtxn})`, idHc, "UPSERT_CATALOG");
       showToast(`Đã lưu danh mục hóa chất <strong>[${idHc}] ${name}</strong> và đồng bộ CSDL!`, "#059669");
     }
 
@@ -28870,7 +28454,7 @@ function jsonResponse(obj) {
       const rem = REAGENT_MASTER_CATALOG.splice(idx, 1)[0];
       renderReagentCatalogTable();
       populateConsumeAssaySelects();
-      commitDatabaseTransaction("3A_Kho_TonTheoLot", `Xóa danh mục hóa chất [${rem.idHc}] ${rem.name}`, idHc, "DEL_CATALOG");
+      commitDatabaseTransaction("0B_DM_HoaChat_VatTu", `Xóa danh mục hóa chất [${rem.idHc}] ${rem.name}`, idHc, "DEL_CATALOG"); if (typeof pushSingleTableToMasterDB === "function") pushSingleTableToMasterDB("0B_DM_HoaChat_VatTu");
       showToast(`Đã xóa danh mục hóa chất <strong>[${rem.idHc}] ${rem.name}</strong>!`, "#dc2626");
       return true;
     }
@@ -33063,14 +32647,14 @@ function jsonResponse(obj) {
       <div class="modal-header" style="background:linear-gradient(135deg,#0f172a,#0f4c81);color:#fff;">
         <div>
           <h3 id="modalLiveDbBrowserTitle" style="color:#fff;margin:0;font-size:15px;">Trình Duyệt Bảng Cơ sở Dữ liệu Quan hệ (Relational Table Inspector)</h3>
-          <div id="modalLiveDbBrowserSub" style="font-size:11.5px;color:#bae6fd;margin-top:2px;">Dữ liệu đồng bộ 2 chiều với CSDL Trung tâm MasterDB (19 bảng lõi)</div>
+          <div id="modalLiveDbBrowserSub" style="font-size:11.5px;color:#bae6fd;margin-top:2px;">Dữ liệu đồng bộ 2 chiều với CSDL Trung tâm MasterDB (39 bảng chuẩn V42)</div>
         </div>
         <button type="button" class="modal-close" style="color:#fff;background:rgba(255,255,255,0.2);" onclick="closeModal('modalLiveDbTableBrowser')">×</button>
       </div>
       <div class="modal-body">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <label style="font-weight:800;font-size:12px;color:#0f4c81;margin:0;">Chọn Bảng CSDL (21 Bảng):</label>
+            <label style="font-weight:800;font-size:12px;color:#0f4c81;margin:0;">Chọn Bảng CSDL (39 Bảng chuẩn V42):</label>
             <select id="liveDbBrowserTableSelect" class="form-control" style="min-width:290px;font-weight:800;" onchange="renderLiveDbBrowserGrid(this.value)"></select>
             <input id="liveDbBrowserSearchInput" type="text" class="form-control" style="width:240px;" placeholder="Tìm nhanh theo Mã mẻ, SID, Lot..." oninput="renderLiveDbBrowserGrid()">
           </div>
@@ -40258,7 +39842,7 @@ function jsonResponse(obj) {
           <div class="grid-2" style="gap:8px;">
             <div class="form-group" style="margin-bottom:0;">
               <label>Tủ bảo quản / Vị trí đặt:</label>
-              <input id="arcNewBoxFreezer" type="text" class="form-control" required value="Tủ âm sâu -80°C #01 — Ngăn 1">
+              <input id="arcNewBoxFreezer" type="text" class="form-control" list="v42ArchiveFreezerList" required value="Tủ âm sâu -80°C #01 — Ngăn 1"><datalist id="v42ArchiveFreezerList"></datalist>
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Điều kiện nhiệt độ lưu:</label>
@@ -41429,8 +41013,8 @@ function jsonResponse(obj) {
   }
 
   // Register LIMS_6A_HopLuuMau & LIMS_6B_ViTri_LuuMau serializers for MasterDB sync
-  if (typeof window.serializeTableForCloudSync === "function" && !window.serializeTableForCloudSync.__ttaArchiveWrapped) {
-    const _origSer = window.serializeTableForCloudSync;
+  if (typeof window.serializeTableForGoogleSheets === "function" && !window.serializeTableForGoogleSheets.__ttaArchiveWrapped) {
+    const _origSer = window.serializeTableForGoogleSheets;
     const wrappedSer = function(tableName) {
       if (tableName === "2A_LuuMau_Hop") {
         return (window.ARCHIVE_BOXES || []).map(b => ({
@@ -41475,7 +41059,7 @@ function jsonResponse(obj) {
       return _origSer.apply(this, arguments);
     };
     wrappedSer.__ttaArchiveWrapped = true;
-    window.serializeTableForCloudSync = wrappedSer;
+    window.serializeTableForGoogleSheets = wrappedSer;
   }
 
   // Hydrate ARCHIVE_BOXES & ARCHIVE_SAMPLES whenever MasterDB tables are loaded
@@ -43777,6 +43361,19 @@ window.switchLimsStatsView = function(mode) {
     const _wrappedS = function(sheetName) {
       if (sheetName === "0B_DM_HoaChat_VatTu") {
         const seen = new Set(), out = [];
+        if (typeof REAGENT_MASTER_CATALOG !== "undefined" && Array.isArray(REAGENT_MASTER_CATALOG) && REAGENT_MASTER_CATALOG.length) {
+          REAGENT_MASTER_CATALOG.forEach((c, i) => {
+            const id = String(c.idHc || c.id41 || `HC-${i+1}`).trim();
+            if (!id || seen.has(id)) return; seen.add(id);
+            const isVt = /vật tư|tip|tube|vt-|strip|plate|ống|đầu côn/i.test(`${id} ${c.cat||""} ${c.name||""}`);
+            out.push({
+              ID_HoaChat: id, Ten_HoaChat_VatTu: c.name || "", Phan_Nhom: isVt ? "Vật tư tiêu hao" : "Hóa chất / Kit thuốc thử",
+              Bo_Phan: c.dept || "Đơn nguyên Di truyền & SHPT", Hang_SanXuat: c.supplier || "",
+              Don_Vi_Tinh: c.unit || "Rxn", Quy_Cach_DongGoi: c.pack || 100, DieuKien_BaoQuan: c.temp || "2-8°C / -20°C",
+              Ton_ToiThieu: Number(c.minStock || 20), Don_Gia_VND: Number(c.unitPrice || 0), Ghi_Chu: c.qtxn || c.formula || ""
+            });
+          });
+        }
         (typeof REAGENT_LOTS !== "undefined" ? REAGENT_LOTS : []).forEach((l, i) => {
           const id = String(l.id41 || l.code || l.lot || `HC-${i+1}`).trim();
           if (seen.has(id)) return; seen.add(id);
@@ -43844,6 +43441,562 @@ window.switchLimsStatsView = function(mode) {
     };
     _wrappedS.__v42FlatWired = true;
     window.serializeTableForGoogleSheets = _wrappedS;
+  }
+})();
+</script>
+
+<datalist id="v42AnalyzerDatalist"></datalist>
+<datalist id="v42QtxnDatalist"></datalist>
+<script>
+// === V42.6: Inventory FK Dropdowns (0B/0A/0C) & Full 3A+3B+0B Write Sync ===
+(function() {
+  window.populateInventoryFkPickers = function() {
+    // 1. Populate lotCatalogSelect from 0B_DM_HoaChat_VatTu / REAGENT_MASTER_CATALOG / REAGENT_LOTS
+    const sel = document.getElementById("lotCatalogSelect");
+    if (sel) {
+      const items = [];
+      const seen = new Set();
+      (window.V42_DM_HOACHAT_VATTU || []).forEach(r => {
+        const id = String(r.ID_HoaChat || "").trim();
+        if (id && !seen.has(id)) { seen.add(id); items.push({ id, name: r.Ten_HoaChat_VatTu || "", dept: r.Bo_Phan || "", unit: r.Don_Vi_Tinh || "Rxn", temp: r.DieuKien_BaoQuan || "2-8°C", minStock: r.Ton_ToiThieu || 20, unitPrice: r.Don_Gia_VND || 0 }); }
+      });
+      (typeof REAGENT_MASTER_CATALOG !== "undefined" ? REAGENT_MASTER_CATALOG : []).forEach(c => {
+        const id = String(c.idHc || "").trim();
+        if (id && !seen.has(id)) { seen.add(id); items.push({ id, name: c.name || "", dept: c.dept || "", unit: c.unit || "Rxn", temp: c.temp || "2-8°C", minStock: c.minStock || 20, unitPrice: c.unitPrice || 0 }); }
+      });
+      (typeof REAGENT_LOTS !== "undefined" ? REAGENT_LOTS : []).forEach(l => {
+        const id = String(l.id41 || l.lot || "").trim();
+        if (id && !seen.has(id)) { seen.add(id); items.push({ id, name: l.name || "", dept: l.dept || "", unit: l.unit || "Rxn", temp: l.temp || "2-8°C", minStock: l.minStock || 20, unitPrice: l.unitPrice || 0 }); }
+      });
+      window._V42_LOT_CAT_CACHE = items;
+      sel.innerHTML = '<option value="">-- Chọn Hóa chất / Vật tư từ Danh mục 0B (hoặc gõ mới bên dưới) --</option>' +
+        items.map(it => `<option value="${String(it.id).replace(/"/g,"&quot;")}">[${it.id}] ${String(it.name).replace(/</g,"&lt;")} (${it.dept || "KXN"})</option>`).join("");
+    }
+    // 2. Populate v42AnalyzerDatalist from 0A_DM_ThietBi (EQUIPMENTS)
+    const dlEq = document.getElementById("v42AnalyzerDatalist");
+    if (dlEq && typeof EQUIPMENTS !== "undefined") {
+      const eqNames = [...new Set(EQUIPMENTS.map(e => String(e.name || e.model || e.id || "").trim()).filter(Boolean))];
+      dlEq.innerHTML = eqNames.map(n => `<option value="${n.replace(/"/g,"&quot;")}"></option>`).join("");
+    }
+    // 3. Populate v42QtxnDatalist from 0C_DM_XN_SHPT (LIMS_ASSAY_CATALOG)
+    const dlQ = document.getElementById("v42QtxnDatalist");
+    if (dlQ && typeof LIMS_ASSAY_CATALOG !== "undefined") {
+      dlQ.innerHTML = LIMS_ASSAY_CATALOG.map(a => `<option value="${String(a.idQtxn||"").replace(/"/g,"&quot;")}">${String(a.lisLinkName||"").replace(/</g,"&lt;")}</option>`).join("");
+    }
+  };
+
+  window.onSelectLotCatalogFk = function(selectedId) {
+    if (!selectedId) return;
+    const it = (window._V42_LOT_CAT_CACHE || []).find(x => x.id === selectedId);
+    if (!it) return;
+    const nEl = document.getElementById("lotNameInput");
+    const tEl = document.getElementById("lotTempInput");
+    if (nEl) nEl.value = it.name;
+    if (tEl && it.temp) tEl.value = it.temp;
+  };
+
+  // Hook openModal so FK pickers refresh every time modalReceiveLot or modalEditReagentCatalog opens
+  if (typeof window.openModal === "function" && !window.openModal.__v42FkHooked) {
+    const _origOpen = window.openModal;
+    const _wrappedOpen = function(modalId) {
+      const r = _origOpen.apply(this, arguments);
+      if (modalId === "modalReceiveLot" || modalId === "modalEditReagentCatalog") {
+        window.populateInventoryFkPickers();
+      }
+      return r;
+    };
+    _wrappedOpen.__v42FkHooked = true;
+    window.openModal = _wrappedOpen;
+  }
+
+  // Hook handleReceiveLot to bind FK id41 from 0B, log IN-LOT-* into 3B_Kho_NhatKy_GiaoDich, and sync 0B + 3B
+  if (typeof window.handleReceiveLot === "function" && !window.handleReceiveLot.__v42FkHooked) {
+    const _origRecv = window.handleReceiveLot;
+    const _wrappedRecv = function(e) {
+      const selId = (document.getElementById("lotCatalogSelect")?.value || "").trim();
+      const beforeLen = (typeof REAGENT_LOTS !== "undefined") ? REAGENT_LOTS.length : 0;
+      const res = _origRecv.apply(this, arguments);
+      if (typeof REAGENT_LOTS !== "undefined" && REAGENT_LOTS.length > beforeLen) {
+        const added = REAGENT_LOTS[0];
+        if (added) {
+          const catItem = (window._V42_LOT_CAT_CACHE || []).find(x => x.id === selId);
+          if (selId) added.id41 = selId;
+          if (catItem) {
+            if (catItem.dept) added.dept = catItem.dept;
+            if (catItem.unit) added.unit = catItem.unit;
+            if (catItem.minStock) added.minStock = Number(catItem.minStock);
+            if (catItem.unitPrice) added.unitPrice = Number(catItem.unitPrice);
+          }
+          // Record IN-LOT-* entry in 3B_Kho_NhatKy_GiaoDich
+          if (typeof LIMS_DEDUCTION_LOGS !== "undefined") {
+            const actor = (typeof getActiveUserAccount === "function" && getActiveUserAccount()) ? getActiveUserAccount().hoTen : "Thủ kho";
+            LIMS_DEDUCTION_LOGS.unshift({
+              txId: `IN-LOT-${String(LIMS_DEDUCTION_LOGS.length + 1).padStart(3, "0")}`,
+              time: new Date().toLocaleString("vi-VN"),
+              batchType: "Nhập kho Lô mới (3A)",
+              batchId: added.lot,
+              protocolOrEquip: `${added.dept || "KXN"} • ${actor}`,
+              reagentName: added.name,
+              lotCode: added.lot,
+              backupLot: added.id41 || "",
+              tonDauMo: 0, nMau: 0, nChung: 0, nHaoHut: 0,
+              totalDeducted: -Number(added.inQty || added.stock || 0),
+              usedLot1: 0, usedLot2: 0, autoOpenedRxn: 0,
+              tonCuoiMo: 0, tonKhoChanDau: 0, tonKhoChanCuoi: Number(added.stock || 0),
+              status: `Nhập kho đạt CQA (FK: ${added.id41 || added.lot})`
+            });
+          }
+          if (typeof commitDatabaseTransaction === "function") {
+            commitDatabaseTransaction("3A_Kho_TonTheoLot", `Nhập lô mới [${added.lot}] liên kết FK [${added.id41 || added.lot}]`);
+            commitDatabaseTransaction("3B_Kho_NhatKy_GiaoDich", `Ghi sổ nhập kho lô [${added.lot}]`);
+            commitDatabaseTransaction("0B_DM_HoaChat_VatTu", `Đồng bộ danh mục gốc 0B sau nhập lô [${added.lot}]`);
+          }
+        }
+      }
+      return res;
+    };
+    _wrappedRecv.__v42FkHooked = true;
+    window.handleReceiveLot = _wrappedRecv;
+  }
+})();
+</script>
+<script>
+// === V42.7: Module 2 LIMS & PCR Dynamic FK Pickers (0A_DM_ThietBi, 0D_DM_ChungNoi_IC, 0E_DinhMuc_KitTach) ===
+(function() {
+  window.onSelectLimsIcFk = function(icId, nameElId) {
+    let found = (window.V42_DM_CHUNGNOI_IC || []).find(r => String(r.ID_IC || "").trim() === String(icId || "").trim());
+    let name = found ? String(found.Ten_ChungNoi_IC || icId) : "";
+    let vol = found ? Number(found.The_Tich_Chuan_uL || 10) : 10;
+    if (!name && typeof LIMS_IC_CATALOG !== "undefined" && LIMS_IC_CATALOG && LIMS_IC_CATALOG[icId]) {
+      const v = LIMS_IC_CATALOG[icId];
+      name = String(v.name || v.tenIc || icId);
+      vol = Number(v.volPerTest || v.volIc || 10);
+    }
+    const nEl = document.getElementById(nameElId || "catTenIc");
+    const vEl = document.getElementById("catVolIc");
+    if (nEl && name) nEl.value = name;
+    if (vEl && !isNaN(vol)) vEl.value = vol;
+  };
+
+  window.populateLimsExtFkPickers = function() {
+    const mSel = document.getElementById("newExtMachineSelect");
+    if (mSel && typeof EQUIPMENTS !== "undefined" && Array.isArray(EQUIPMENTS) && EQUIPMENTS.length) {
+      const extMachines = EQUIPMENTS.filter(eq => {
+        const hay = `${eq.name || ""} ${eq.model || ""} ${eq.dept || ""}`.toLowerCase();
+        return /tách chiết|seeprep|kingfisher|autopure|generotex|nimbus|ez32|extraction|magna/i.test(hay);
+      });
+      if (extMachines.length) {
+        const curVal = mSel.value;
+        mSel.innerHTML = extMachines.map(eq => {
+          const id = String(eq.id || eq.code || "").trim();
+          const nm = String(eq.name || eq.model || id).trim();
+          const val = `${id} | ${nm}`;
+          return `<option value="${val.replace(/"/g,"&quot;")}">${id} — ${nm}</option>`;
+        }).join("");
+        if (curVal && Array.from(mSel.options).some(o => o.value === curVal)) mSel.value = curVal;
+      }
+    }
+    const kSel = document.getElementById("newExtKitSelect");
+    if (kSel && typeof REAGENT_LOTS !== "undefined" && Array.isArray(REAGENT_LOTS)) {
+      const kitLots = REAGENT_LOTS.filter(l => {
+        const hay = `${l.id41 || ""} ${l.lot || ""} ${l.name || ""}`.toLowerCase();
+        return /kt-|tách chiết|extraction|starmag|toppure|tianlong/i.test(hay);
+      });
+      if (kitLots.length) {
+        kSel.innerHTML = kitLots.map(l => {
+          const fk = l.id41 || l.lot;
+          const val = `${l.lot} | ${l.name}`;
+          return `<option value="${val.replace(/"/g,"&quot;")}">[${fk} • Lô ${l.lot}] ${l.name} (Mở: ${l.openKitRxn ?? 0} | Chẵn: ${l.stock ?? 0})</option>`;
+        }).join("");
+      }
+    }
+  };
+
+  if (typeof window.openModal === "function" && !window.openModal.__v42LimsExtHooked) {
+    const _prevOpen = window.openModal;
+    const _wrapOpen = function(modalId) {
+      const res = _prevOpen.apply(this, arguments);
+      if (modalId === "modalCreateExtBatch") window.populateLimsExtFkPickers();
+      return res;
+    };
+    _wrapOpen.__v42LimsExtHooked = true;
+    window.openModal = _wrapOpen;
+  }
+})();
+</script>
+<datalist id="v42ArchiveLisSidList"></datalist>
+<script>
+// === V42.8: Module 3 Biobank FK Pickers (0A_DM_ThietBi, 1A_LIMS_LIS_Data) & Admin Delete CRUD ===
+(function() {
+  window.populateArchiveFkDatalists = function() {
+    const dlF = document.getElementById("v42ArchiveFreezerList");
+    if (dlF && typeof EQUIPMENTS !== "undefined" && Array.isArray(EQUIPMENTS)) {
+      const freezers = EQUIPMENTS.filter(eq => /tủ|lạnh|âm sâu|freezer|fridge|-80|-20|2-8/i.test(`${eq.name||""} ${eq.model||""} ${eq.dept||""}`));
+      if (freezers.length) {
+        dlF.innerHTML = freezers.map(eq => {
+          const label = `[${eq.id || eq.code || ""}] ${eq.name || eq.model || ""}`.trim();
+          return `<option value="${label.replace(/"/g,"&quot;")}"></option>`;
+        }).join("");
+      }
+    }
+    const dlS = document.getElementById("v42ArchiveLisSidList");
+    if (dlS && typeof LIMS_LIS_ORDERS !== "undefined" && Array.isArray(LIMS_LIS_ORDERS)) {
+      dlS.innerHTML = LIMS_LIS_ORDERS.slice(0, 200).map(o => {
+        const sid = String(o.sid || "").trim();
+        return sid ? `<option value="${sid.replace(/"/g,"&quot;")}">${String(o.patientName||"").replace(/</g,"&lt;")} • ${String(o.maQtxn||"").replace(/</g,"&lt;")}</option>` : "";
+      }).join("");
+    }
+  };
+
+  window.deleteArchiveSampleRecord = function(maLuuMau) {
+    if (typeof isCurrentUserAdmin === "function" && !isCurrentUserAdmin()) {
+      showToast("Chỉ Quản trị viên (Admin) mới có quyền xóa mẫu lưu nhập nhầm.", "#dc2626");
+      return;
+    }
+    const idx = (window.ARCHIVE_SAMPLES || []).findIndex(x => x.maLuuMau === maLuuMau);
+    if (idx === -1) return;
+    const rem = window.ARCHIVE_SAMPLES.splice(idx, 1)[0];
+    if (typeof persistArchiveTables === "function") {
+      persistArchiveTables(`Admin xóa mẫu lưu [${rem.maLuuMau}] (SID: ${rem.sid}) khỏi hộp ${rem.idHop}`);
+    }
+    if (typeof renderArchiveModule === "function") renderArchiveModule();
+    showToast(`Đã xóa mẫu lưu <strong>${rem.maLuuMau}</strong> và cập nhật bảng <code>2B_LuuMau_ViTri</code>!`, "#dc2626");
+  };
+
+  window.deleteEmptyArchiveBox = function(idHop) {
+    if (typeof isCurrentUserAdmin === "function" && !isCurrentUserAdmin()) {
+      showToast("Chỉ Quản trị viên (Admin) mới có quyền xóa hộp lưu mẫu.", "#dc2626");
+      return;
+    }
+    const boxIdx = (window.ARCHIVE_BOXES || []).findIndex(b => b.idHop === idHop);
+    if (boxIdx === -1) return;
+    const box = window.ARCHIVE_BOXES[boxIdx];
+    const usedCount = (window.ARCHIVE_SAMPLES || []).filter(s => s.idHop === idHop).length;
+    if (usedCount > 0 || box.trangThai === "LOCKED") {
+      showToast(`Không thể xóa hộp ${idHop}: hộp đang chứa ${usedCount} mẫu hoặc đã chốt khóa.`, "#d97706");
+      return;
+    }
+    window.ARCHIVE_BOXES.splice(boxIdx, 1);
+    if (typeof persistArchiveTables === "function") {
+      persistArchiveTables(`Admin xóa hộp lưu mẫu rỗng [${idHop}]`);
+    }
+    if (typeof renderArchiveModule === "function") renderArchiveModule();
+    showToast(`Đã xóa hộp rỗng <strong>${idHop}</strong> và cập nhật bảng <code>2A_LuuMau_Hop</code>!`, "#dc2626");
+  };
+
+  // Refresh FK datalists whenever create box or add manual sample modal opens
+  ["openCreateArchiveBoxModal", "openAddManualArchiveSampleModal"].forEach(fnName => {
+    if (typeof window[fnName] === "function" && !window[fnName].__v42ArcFkHooked) {
+      const _orig = window[fnName];
+      const _wrap = function() {
+        const r = _orig.apply(this, arguments);
+        window.populateArchiveFkDatalists();
+        return r;
+      };
+      _wrap.__v42ArcFkHooked = true;
+      window[fnName] = _wrap;
+    }
+  });
+})();
+</script>
+<datalist id="v42StaffDatalist"></datalist>
+<script>
+// === V42.9: Module 4 & 5 IQC/EQA FK Pickers (0A_DM_ThietBi & 5D_NS_HoSoNhanSu) ===
+(function() {
+  window.populateEqaFkPickers = function() {
+    const dlSt = document.getElementById("v42StaffDatalist");
+    if (dlSt && typeof STAFF_LIST !== "undefined" && Array.isArray(STAFF_LIST)) {
+      dlSt.innerHTML = STAFF_LIST.map(s => {
+        const val = `[${s.maNV || s.id || ""}] ${s.hoTen || s.name || ""}`.trim();
+        return `<option value="${val.replace(/"/g,"&quot;")}">${String(s.dept || "").replace(/</g,"&lt;")}</option>`;
+      }).join("");
+    }
+    const eqSel = document.getElementById("eqaDeptEquipSelect");
+    if (eqSel && typeof EQUIPMENTS !== "undefined" && Array.isArray(EQUIPMENTS) && EQUIPMENTS.length && eqSel.options.length <= 1) {
+      eqSel.innerHTML = EQUIPMENTS.map(eq => {
+        const val = `${eq.dept || "Khoa XN"} | ${eq.id || ""} — ${eq.name || eq.model || ""}`;
+        return `<option value="${val.replace(/"/g,"&quot;")}">${val.replace(/</g,"&lt;")}</option>`;
+      }).join("");
+    }
+  };
+  if (typeof window.openModal === "function" && !window.openModal.__v42EqaHooked) {
+    const _prev = window.openModal;
+    const _wrap = function(id) {
+      const r = _prev.apply(this, arguments);
+      if (id === "modalEqa" || id === "modalEqaReceiveSample" || id === "modalEditEquip" || id === "modalMaint" || id === "modalCapa" || id === "modalAddCompetency") { window.populateEqaFkPickers(); if (typeof window.populateInventoryFkPickers === "function") window.populateInventoryFkPickers(); }
+      return r;
+    };
+    _wrap.__v42EqaHooked = true;
+    window.openModal = _wrap;
+  }
+})();
+</script>
+<script>
+// === V42.12: Unified 39-Table MasterDB Catalog & Inspector (0 undefined, 100% live rows) ===
+(function() {
+  function getDmsRowsByTable(sheet) {
+    const S = window.DMS_STATE || {};
+    const map = {
+      "6A_DMS_DanhMuc_TaiLieu": S.docs,
+      "6B_DMS_PhienBan_TaiLieu": S.versions,
+      "6C_DMS_YeuCau_SuaDoi": S.changeReqs,
+      "6D_DMS_PhanTich_TacDong": S.impacts,
+      "6E_DMS_PhanPhoi_DocHieu": S.readAcks,
+      "6F_DMS_VanBan_HanhChinh": S.dispatches,
+      "6G_DMS_HoSo_MinhChung": S.records,
+      "6H_DMS_HoSo_VatLy_MuonTra": S.physicalLogs,
+      "6I_DMS_LichSu_SuaDoi_HoSo": S.amendLogs,
+      "6J_DMS_NhatKy_TruyCap": S.accessLogs
+    };
+    return Array.isArray(map[sheet]) ? map[sheet] : [];
+  }
+
+  function safeGetRows(sheet) {
+    if (sheet.startsWith("6") && sheet.includes("_DMS_")) return getDmsRowsByTable(sheet);
+    if (sheet === "9A_SYS_Users_RBAC") return (typeof ALLOWED_USERS_DB !== "undefined" && Array.isArray(ALLOWED_USERS_DB)) ? ALLOWED_USERS_DB : [];
+    if (typeof window.serializeTableForGoogleSheets === "function") {
+      try {
+        const rows = window.serializeTableForGoogleSheets(sheet);
+        if (Array.isArray(rows)) return rows;
+      } catch (e) {}
+    }
+    return [];
+  }
+
+  const V42_TABLE_META = [
+    // 0. Danh mục & Định mức Gốc
+    { g:"0", sheet:"0A_DM_ThietBi", module:"0. Danh mục Gốc", pk:"ID_ThietBi", desc:"Danh mục thiết bị & tủ bảo quản toàn Khoa (FK nguồn cho LIMS, IQC, EQA, Bảo trì, Lưu mẫu)" },
+    { g:"0", sheet:"0B_DM_HoaChat_VatTu", module:"0. Danh mục Gốc", pk:"ID_HoaChat", desc:"Danh mục gốc Hóa chất & Vật tư tiêu hao (FK nguồn cho 3A, 0C, 0E, 0F, 0G)" },
+    { g:"0", sheet:"0C_DM_XN_SHPT", module:"0. Định mức SHPT", pk:"Ma_QTXN", desc:"18 quy trình xét nghiệm SHPT chuẩn ISO (FK: ID_HoaChat_FK → 0B, ID_IC → 0D)" },
+    { g:"0", sheet:"0D_DM_ChungNoi_IC", module:"0. Định mức SHPT", pk:"ID_IC", desc:"Danh mục 9 Chứng nội chuẩn (IC-01 → IC-09) & thể tích chuẩn (µL)" },
+    { g:"0", sheet:"0E_DinhMuc_KitTach", module:"0. Định mức SHPT", pk:"ID_DinhMuc_Tach", desc:"Định mức Kit tách chiết, Proteinase K, Carrier RNA (FK → 0B & 3A)" },
+    { g:"0", sheet:"0F_DinhMuc_HoaChat_PCR", module:"0. Định mức SHPT", pk:"ID_DinhMuc_PCR", desc:"Chi tiết thành phần Master Mix theo từng QTXN (FK → 0C & 0B)" },
+    { g:"0", sheet:"0G_DinhMuc_VatTu", module:"0. Định mức SHPT", pk:"ID_DinhMuc_VT", desc:"Định mức đầu côn lọc (VT-TIP10) & ống PCR (VT-TUBE) trên mỗi Rxn" },
+    // 1. LIMS & PCR
+    { g:"1", sheet:"1A_LIMS_LIS_Data", module:"1. LIMS & PCR", pk:"ID_ChiDinh", desc:"Chỉ định HIS/LIS 27 cột & theo dõi TAT (FK: Ma_QTXN → 0C, ID_MeTach → 1B, ID_MePCR → 1C)" },
+    { g:"1", sheet:"1B_LIMS_MeTachChiet", module:"1. LIMS & PCR", pk:"idMeTach", desc:"Hồ sơ mẻ tách chiết DNA/RNA & bảng pha IC (FK: idMayTach → 0A, idKitTach → 3A)" },
+    { g:"1", sheet:"1C_LIMS_MeChayPCR", module:"1. LIMS & PCR", pk:"idMePcr", desc:"Hồ sơ mẻ chạy Real-time PCR & sơ đồ Plate 96 (FK: maQtxn → 0C, idThietBi → 0A)" },
+    // 2. Lưu mẫu Biobank
+    { g:"2", sheet:"2A_LuuMau_Hop", module:"2. Lưu mẫu", pk:"ID_HopLuu", desc:"Danh mục hộp/khay lưu mẫu Biobank 13 cột (FK: Tu_BaoQuan → 0A)" },
+    { g:"2", sheet:"2B_LuuMau_ViTri", module:"2. Lưu mẫu", pk:"Ma_LuuMau", desc:"Tọa độ vị trí từng ống mẫu 19 cột (FK: ID_HopLuu → 2A, SID → 1A)" },
+    // 3. Kho Hóa chất & Kiểm kê
+    { g:"3", sheet:"3A_Kho_TonTheoLot", module:"3. Kho Hóa chất", pk:"So_Lot", desc:"Tồn kho Chẵn & Kit Đang Mở (4C), hạn dùng FEFO (FK: ID_HoaChat_4_1 → 0B)" },
+    { g:"3", sheet:"3B_Kho_NhatKy_GiaoDich", module:"3. Kho Hóa chất", pk:"txId", desc:"Sổ giao dịch Nhập (IN-LOT), Mở hộp (ISS-OPEN), Khấu trừ LIMS (DED) & Kiểm kê (ADJ)" },
+    { g:"3", sheet:"3C_Kho_Phieu_KiemKe", module:"3. Kiểm kê Kho", pk:"ID_Phieu_KK", desc:"Phiếu tổng hợp các đợt kiểm kê định kỳ Khoa / Bệnh viện" },
+    { g:"3", sheet:"3D_Kho_ChiTiet_KiemKe", module:"3. Kiểm kê Kho", pk:"ID_CT_KK", desc:"Chi tiết chênh lệch & lý do hiệu chỉnh theo từng lô (FK → 3C & 3A)" },
+    // 4. IQC & EQA
+    { g:"4", sheet:"4A_IQC_NoiKiem_Westgard", module:"4. Nội kiểm IQC", pk:"ID_KetQua_IQC", desc:"Điểm nội kiểm thường quy 5 bộ phận, Levey-Jennings & Westgard (FK → 0A)" },
+    { g:"4", sheet:"4B_IQC_SHPT_DinhLuong", module:"4. Nội kiểm SHPT", pk:"ID_BanGhi", desc:"Nội kiểm SHPT định lượng 30 ngày (Log10 High/Low, NTC/NEC, Z-score)" },
+    { g:"4", sheet:"4C_IQC_SHPT_Multiplex", module:"4. Nội kiểm SHPT", pk:"ID_BanGhi", desc:"Nội kiểm SHPT đa mồi Seegene 4 kênh màu Ct (FAM, HEX, ROX, Cy5)" },
+    { g:"4", sheet:"4D_IQC_MucTieu_Sigma", module:"4. Nội kiểm IQC", pk:"Ma_MT", desc:"Mục tiêu chất lượng TEa%, CV%, Bias% & chỉ số Six Sigma" },
+    { g:"4", sheet:"4E_EQA_NgoaiKiem", module:"4. Ngoại kiểm EQA", pk:"ID_KetQua_EQA", desc:"Chương trình Ngoại kiểm EQA/SSLP 6 giai đoạn, SDI & đánh giá rủi ro" },
+    // 5. Thiết bị, MT, CAPA & Nhân sự
+    { g:"5", sheet:"5A_TB_BaoTri_HieuChuan", module:"5. Thiết bị", pk:"ID_SuKien_TB", desc:"Nhật ký bảo dưỡng 7 bước, sửa chữa 9 bước & nghiệm thu BM09 (FK → 0A)" },
+    { g:"5", sheet:"5B_MT_NhatKy_MoiTruong", module:"5. Môi trường", pk:"ID_NhatKy_MT", desc:"Giám sát nhiệt độ, độ ẩm phòng XN & tủ bảo quản (FK → 0A)" },
+    { g:"5", sheet:"5C_QMS_SuCo_CAPA", module:"5. Sự cố CAPA", pk:"ID_CAPA", desc:"Phiếu sự không phù hợp (NC), nguyên nhân gốc & hành động khắc phục (FK → 5D)" },
+    { g:"5", sheet:"5D_NS_HoSoNhanSu", module:"5. Nhân sự", pk:"MaNV", desc:"Hồ sơ nhân sự toàn Khoa, CCHN, giờ CME & phạm vi hành nghề" },
+    { g:"5", sheet:"5E_NS_UyQuyen_DGNL", module:"5. Đào tạo ĐGNL", pk:"ID_UyQuyen", desc:"Đánh giá năng lực 6 trụ cột, đào tạo CME & ủy quyền vận hành máy (FK → 5D, 0A)" },
+    // 6. Tài liệu & Hồ sơ DMS/RMS
+    { g:"6", sheet:"6A_DMS_DanhMuc_TaiLieu", module:"6. Tài liệu DMS", pk:"doc_id", desc:"Danh mục tài liệu kiểm soát ISO 15189 (Tầng 1–4, 5 Bộ phận)" },
+    { g:"6", sheet:"6B_DMS_PhienBan_TaiLieu", module:"6. Tài liệu DMS", pk:"ver_id", desc:"Quản lý phiên bản vòng đời 6 bước (DRAFT → EFFECTIVE → OBSOLETE)" },
+    { g:"6", sheet:"6C_DMS_YeuCau_SuaDoi", module:"6. Tài liệu DMS", pk:"req_id", desc:"Đề xuất soạn mới / sửa đổi tài liệu gắn CAPA" },
+    { g:"6", sheet:"6D_DMS_PhanTich_TacDong", module:"6. Tài liệu DMS", pk:"impact_id", desc:"Phân tích tác động thay đổi tài liệu đến quy trình, đào tạo, thiết bị" },
+    { g:"6", sheet:"6E_DMS_PhanPhoi_DocHieu", module:"6. Tài liệu DMS", pk:"dist_id", desc:"Phân phối tài liệu hiệu lực & xác nhận đọc hiểu nhân sự" },
+    { g:"6", sheet:"6F_DMS_VanBan_HanhChinh", module:"6. Văn bản HC", pk:"vb_id", desc:"Sổ văn bản hành chính đến/đi, phân công xử lý & kết quả" },
+    { g:"6", sheet:"6G_DMS_HoSo_MinhChung", module:"6. Hồ sơ RMS", pk:"rec_id", desc:"Danh mục hồ sơ minh chứng lưu trữ điện tử & hạn lưu ISO" },
+    { g:"6", sheet:"6H_DMS_HoSo_VatLy_MuonTra", module:"6. Hồ sơ RMS", pk:"phy_id", desc:"Quản lý vị trí tủ/hộp hồ sơ bản giấy & theo dõi mượn/trả" },
+    { g:"6", sheet:"6I_DMS_LichSu_SuaDoi_HoSo", module:"6. Hồ sơ RMS", pk:"amend_id", desc:"Nhật ký đính chính hồ sơ (Append-Only, xác thực 2FA)" },
+    { g:"6", sheet:"6J_DMS_NhatKy_TruyCap", module:"6. Hồ sơ RMS", pk:"log_id", desc:"Nhật ký truy cập, xem, tải & in tài liệu/hồ sơ (Append-Only)" },
+    // 9. Hệ thống & RBAC
+    { g:"9", sheet:"9A_SYS_Users_RBAC", module:"9. Hệ thống RBAC", pk:"MaNV", desc:"Tài khoản đăng nhập 2FA & phân quyền RLS (chỉ quản trị qua API xác thực)" },
+    { g:"9", sheet:"9B_SYS_Audit_Log", module:"9. Hệ thống Audit", pk:"Audit_ID", desc:"Nhật ký truy vết thao tác toàn hệ thống chuẩn ISO 15189" },
+    { g:"9", sheet:"9C_SYS_Catalog_Config", module:"9. Cấu hình", pk:"Config_Key", desc:"Cấu hình kỹ thuật hệ thống & danh mục chỉ tiêu IQC" }
+  ];
+
+  window.getMasterDbTableCatalog = function() {
+    return V42_TABLE_META.map((m, idx) => {
+      const getRowsFn = () => safeGetRows(m.sheet);
+      const rows = getRowsFn();
+      return {
+        stt: idx + 1,
+        g: m.g,
+        sheet: m.sheet,
+        module: m.module,
+        pk: m.pk,
+        desc: m.desc,
+        count: Array.isArray(rows) ? rows.length : 0,
+        getRows: getRowsFn
+      };
+    });
+  };
+
+  window.renderMasterDbLiveInspector = function() {
+    const tbody = document.getElementById("masterDbLiveTablesInspectorBody");
+    if (!tbody) return;
+    const gFilter = document.getElementById("dbAdminGroupFilter")?.value || "ALL";
+    const q = (document.getElementById("dbAdminSearchInput")?.value || "").trim().toLowerCase();
+    const syncDate = (typeof DB_LAST_SYNC_TIME === "string" && DB_LAST_SYNC_TIME) ? DB_LAST_SYNC_TIME.split(" ")[0] : new Date().toLocaleDateString("vi-VN");
+
+    const catalog = window.getMasterDbTableCatalog().filter(t => {
+      if (gFilter !== "ALL" && t.g !== gFilter) return false;
+      if (q) {
+        const hay = `${t.sheet} ${t.module} ${t.pk} ${t.desc}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (!catalog.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:18px;">Không tìm thấy bảng phù hợp bộ lọc.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = catalog.map(t => {
+      const isReadOnlyPush = (t.sheet === "9A_SYS_Users_RBAC" || t.g === "6");
+      return `<tr>
+        <td style="text-align:center;font-weight:800;color:#0f4c81;">${t.stt}</td>
+        <td><code style="font-weight:800;color:#0f172a;font-size:11.5px;">${t.sheet}</code></td>
+        <td><span class="badge b-info">${t.module}</span></td>
+        <td><code style="font-size:11px;">${t.pk}</code></td>
+        <td style="text-align:center;"><strong style="font-size:12.5px;color:#0284c7;">${t.count} dòng</strong></td>
+        <td class="wrap-cell" style="font-size:11px;color:#334155;">${t.desc}</td>
+        <td><span class="badge b-pass">Sẵn sàng (${syncDate})</span></td>
+        <td>
+          <div style="display:flex;gap:4px;flex-wrap:nowrap;">
+            <button type="button" class="btn btn-primary btn-xs" onclick="openLiveDbTableBrowser('${t.sheet}')">Xem</button>
+            ${isReadOnlyPush ? '' : `<button type="button" class="btn btn-outline btn-xs" onclick="pushSingleTableToMasterDB('${t.sheet}')">Push</button>`}
+            <button type="button" class="btn btn-outline btn-xs" onclick="exportSingleDbTableCsv('${t.sheet}')">CSV</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join("");
+  };
+})();
+</script>
+<script>
+// === V42.14: Complete Stocktake Single-Lot & 3C/3D Voucher History Sync ===
+(function() {
+  window.applySingleLotStocktake = function(lotCode, idx) {
+    const u = (typeof getActiveUserAccount === "function") ? getActiveUserAccount() : null;
+    if (u && u.scope === "SCOPE_TRAINEE") {
+      showToast("Tài khoản Học viên không có quyền hiệu chỉnh tồn kho kiểm kê.", "#dc2626");
+      return false;
+    }
+    const l = (typeof REAGENT_LOTS !== "undefined" ? REAGENT_LOTS : []).find(x => String(x.lot) === String(lotCode));
+    if (!l) return false;
+    const rawS = document.getElementById("actualStock-" + idx)?.value;
+    const rawO = document.getElementById("actualOpen-" + idx)?.value;
+    const note = (document.getElementById("auditNote-" + idx)?.value || "").trim();
+    const newStock = parseFloat(rawS);
+    const newOpen = parseFloat(rawO);
+    if (isNaN(newStock) || isNaN(newOpen) || newStock < 0 || newOpen < 0) {
+      showToast(`Số liệu kiểm đếm lô ${lotCode} phải là số không âm.`, "#dc2626");
+      return false;
+    }
+    const oldStock = Number(l.stock || 0);
+    const oldOpen = Number(l.openKitRxn || 0);
+    const diffStock = Number((newStock - oldStock).toFixed(2));
+    const diffOpen = Number((newOpen - oldOpen).toFixed(2));
+    if ((diffStock !== 0 || diffOpen !== 0) && !note) {
+      const nEl = document.getElementById("auditNote-" + idx);
+      if (nEl) { nEl.style.borderColor = "#dc2626"; nEl.focus(); }
+      showToast(`Lô ${lotCode} có chênh lệch (${diffStock}/${diffOpen}) — bắt buộc nhập Lý do hiệu chỉnh!`, "#dc2626");
+      return false;
+    }
+    const actor = u ? `${u.hoTen} (${u.maNV})` : "Thủ kho";
+    const nowStr = new Date().toLocaleString("vi-VN");
+    l.stock = newStock;
+    l.openKitRxn = newOpen;
+
+    if (diffStock !== 0 || diffOpen !== 0) {
+      if (typeof LIMS_DEDUCTION_LOGS !== "undefined") {
+        LIMS_DEDUCTION_LOGS.unshift({
+          txId: `ADJ-STK-${String(LIMS_DEDUCTION_LOGS.length + 1).padStart(3, "0")}`,
+          time: nowStr,
+          batchType: "Kiểm kê từng lô (3D)",
+          batchId: `KK-${new Date().toISOString().slice(0,10)}`,
+          protocolOrEquip: `${l.dept || "KXN"} • ${actor}`,
+          reagentName: l.name,
+          lotCode: l.lot,
+          backupLot: l.id41 || "",
+          tonDauMo: oldOpen, nMau: 0, nChung: 0, nHaoHut: Math.abs(diffOpen),
+          totalDeducted: Number((-(diffStock + diffOpen)).toFixed(2)),
+          usedLot1: 0, usedLot2: 0, autoOpenedRxn: 0,
+          tonCuoiMo: newOpen, tonKhoChanDau: oldStock, tonKhoChanCuoi: newStock,
+          status: `Hiệu chỉnh lẻ: ${note}`
+        });
+      }
+      window.V42_KHO_CHITIET_KIEMKE = window.V42_KHO_CHITIET_KIEMKE || [];
+      window.V42_KHO_CHITIET_KIEMKE.unshift({
+        ID_CT_KK: `CTKK-${Date.now().toString().slice(-6)}`,
+        ID_Phieu_KK_FK: `KK-${new Date().toISOString().slice(0,10).replace(/-/g,"")}-LE`,
+        So_Lot_FK: l.lot, Ten_HoaChat: l.name, Bo_Phan: l.dept || "",
+        Ton_SoSach_Chan: oldStock, Ton_ThucTe_Chan: newStock,
+        Ton_SoSach_Mo: oldOpen, Ton_ThucTe_Mo: newOpen,
+        Chenh_Lech_Tong: Number((diffStock + diffOpen).toFixed(2)),
+        Ly_Do_HieuChinh: note
+      });
+    }
+
+    if (typeof syncCatalogStockTotalsFromLots === "function") syncCatalogStockTotalsFromLots();
+    if (typeof renderInventoryAll === "function") renderInventoryAll();
+    if (typeof commitDatabaseTransaction === "function") {
+      commitDatabaseTransaction("3A_Kho_TonTheoLot", `Chốt kiểm kê lô ${l.lot}: Chẵn ${oldStock}→${newStock}, Mở ${oldOpen}→${newOpen}`);
+      if (diffStock !== 0 || diffOpen !== 0) {
+        commitDatabaseTransaction("3B_Kho_NhatKy_GiaoDich", `Ghi hiệu chỉnh kiểm kê lô ${l.lot}`);
+        commitDatabaseTransaction("3D_Kho_ChiTiet_KiemKe", `Lưu chi tiết chênh lệch kiểm kê lô ${l.lot}`);
+      }
+    }
+    showToast(`Đã chốt kiểm kê lô <strong>${l.lot}</strong> (Chẵn: ${newStock} | Mở: ${newOpen}) &amp; đồng bộ MasterDB!`, "#059669");
+    return true;
+  };
+
+  window.renderStocktakeVoucherHistory = function() {
+    const tbody = document.getElementById("stocktakeVoucherHistoryBody");
+    if (!tbody) return;
+    const list = (Array.isArray(window.V42_KHO_PHIEU_KIEMKE) && window.V42_KHO_PHIEU_KIEMKE.length)
+      ? window.V42_KHO_PHIEU_KIEMKE
+      : [];
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:12px;">Chưa có phiếu kiểm kê tổng nào được chốt trên bảng <code>3C_Kho_Phieu_KiemKe</code>.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map((v, idx) => `
+      <tr>
+        <td><code style="font-weight:700;color:#065f46;">${v.ID_Phieu_KK || v.id || ""}</code></td>
+        <td>${v.Ngay_KiemKe || v.date || ""}</td>
+        <td>${v.Hoi_Dong_KiemKe || v.auditor || ""}</td>
+        <td><strong>${v.Tong_Lo_Kiem ?? v.totalLots ?? 0} lô</strong></td>
+        <td><span class="badge ${(Number(v.So_Lo_ChenhLech || 0) > 0) ? "b-warn" : "b-pass"}">${v.So_Lo_ChenhLech ?? 0} lô chênh lệch</span></td>
+        <td>${v.Ket_Luan_XuLy || v.note || ""}</td>
+        <td style="white-space:nowrap;">
+          <span class="badge b-pass" style="margin-right:4px;">${v.Trang_Thai || "Đã chốt"}</span>
+          <button type="button" class="btn btn-outline btn-xs" style="color:#dc2626;border-color:#fca5a5;" onclick="deleteStocktakeVoucher(${idx})">Xóa</button>
+        </td>
+      </tr>
+    `).join("");
+  };
+
+  window.deleteStocktakeVoucher = function(idx) {
+    if (!Array.isArray(window.V42_KHO_PHIEU_KIEMKE) || !window.V42_KHO_PHIEU_KIEMKE[idx]) return;
+    const rem = window.V42_KHO_PHIEU_KIEMKE.splice(idx, 1)[0];
+    window.renderStocktakeVoucherHistory();
+    if (typeof commitDatabaseTransaction === "function") {
+      commitDatabaseTransaction("3C_Kho_Phieu_KiemKe", `Xóa phiếu kiểm kê [${rem.ID_Phieu_KK || idx}]`);
+    }
+    showToast(`Đã xóa phiếu kiểm kê <strong>${rem.ID_Phieu_KK || ""}</strong> khỏi <code>3C_Kho_Phieu_KiemKe</code>.`, "#dc2626");
+  };
+
+  // Ensure saveStocktakeAudit refreshes renderStocktakeVoucherHistory after committing 3C/3D
+  if (typeof window.saveStocktakeAudit === "function" && !window.saveStocktakeAudit.__v42StkHistHooked) {
+    const _prevStk = window.saveStocktakeAudit;
+    const _wrapStk = function() {
+      const r = _prevStk.apply(this, arguments);
+      setTimeout(() => { if (typeof window.renderStocktakeVoucherHistory === "function") window.renderStocktakeVoucherHistory(); }, 50);
+      return r;
+    };
+    _wrapStk.__v42StkHistHooked = true;
+    window.saveStocktakeAudit = _wrapStk;
   }
 })();
 </script>
