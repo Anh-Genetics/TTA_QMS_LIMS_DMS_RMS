@@ -43732,8 +43732,10 @@ window.switchLimsStatsView = function(mode) {
 })();
 </script>
 <script>
-// === V42.12: Unified 39-Table MasterDB Catalog & Inspector (0 undefined, 100% live rows) ===
+// === V42.15: Zero-Lag, Recursion-Proof 39-Table MasterDB Catalog & Inspector ===
 (function() {
+  let _inSafeGetRows = false;
+
   function getDmsRowsByTable(sheet) {
     const S = window.DMS_STATE || {};
     const map = {
@@ -43751,20 +43753,62 @@ window.switchLimsStatsView = function(mode) {
     return Array.isArray(map[sheet]) ? map[sheet] : [];
   }
 
+  // O(1) instant row count directly from live memory arrays (NEVER triggers serialization!)
+  function getFastRowCount(sheet) {
+    switch (sheet) {
+      case "0A_DM_ThietBi": return (typeof EQUIPMENTS !== "undefined" && Array.isArray(EQUIPMENTS)) ? EQUIPMENTS.length : 0;
+      case "0B_DM_HoaChat_VatTu": return (window.V42_DM_HOACHAT_VATTU && window.V42_DM_HOACHAT_VATTU.length) || ((typeof REAGENT_MASTER_CATALOG !== "undefined" && REAGENT_MASTER_CATALOG.length) ? REAGENT_MASTER_CATALOG.length : ((typeof REAGENT_LOTS !== "undefined") ? REAGENT_LOTS.length : 0));
+      case "0C_DM_XN_SHPT": return (typeof LIMS_ASSAY_CATALOG !== "undefined" && Array.isArray(LIMS_ASSAY_CATALOG)) ? LIMS_ASSAY_CATALOG.length : 0;
+      case "0D_DM_ChungNoi_IC": return (window.V42_DM_CHUNGNOI_IC && window.V42_DM_CHUNGNOI_IC.length) || ((typeof LIMS_IC_CATALOG !== "undefined" && LIMS_IC_CATALOG) ? Object.keys(LIMS_IC_CATALOG).length : 0);
+      case "0E_DinhMuc_KitTach": return (window.V42_DINHMUC_KITTACH && window.V42_DINHMUC_KITTACH.length) ? window.V42_DINHMUC_KITTACH.length : 3;
+      case "0F_DinhMuc_HoaChat_PCR": return (window.V42_DINHMUC_HOACHAT_PCR && window.V42_DINHMUC_HOACHAT_PCR.length) ? window.V42_DINHMUC_HOACHAT_PCR.length : ((typeof LIMS_ASSAY_CATALOG !== "undefined") ? LIMS_ASSAY_CATALOG.reduce((s, a) => s + (Array.isArray(a.mixComponents) ? a.mixComponents.length : 1), 0) : 0);
+      case "0G_DinhMuc_VatTu": return (window.V42_DINHMUC_VATTU && window.V42_DINHMUC_VATTU.length) ? window.V42_DINHMUC_VATTU.length : ((typeof LIMS_ASSAY_CATALOG !== "undefined") ? LIMS_ASSAY_CATALOG.length * 2 : 0);
+      case "1A_LIMS_LIS_Data": return (typeof LIMS_LIS_ORDERS !== "undefined" && Array.isArray(LIMS_LIS_ORDERS)) ? LIMS_LIS_ORDERS.length : 0;
+      case "1B_LIMS_MeTachChiet": return (typeof LIMS_EXT_BATCHES !== "undefined" && Array.isArray(LIMS_EXT_BATCHES)) ? LIMS_EXT_BATCHES.length : 0;
+      case "1C_LIMS_MeChayPCR": return (typeof LIMS_PCR_BATCHES !== "undefined" && Array.isArray(LIMS_PCR_BATCHES)) ? LIMS_PCR_BATCHES.length : 0;
+      case "2A_LuuMau_Hop": return (Array.isArray(window.ARCHIVE_BOXES)) ? window.ARCHIVE_BOXES.length : 0;
+      case "2B_LuuMau_ViTri": return (Array.isArray(window.ARCHIVE_SAMPLES)) ? window.ARCHIVE_SAMPLES.length : 0;
+      case "3A_Kho_TonTheoLot": return (typeof REAGENT_LOTS !== "undefined" && Array.isArray(REAGENT_LOTS)) ? REAGENT_LOTS.length : 0;
+      case "3B_Kho_NhatKy_GiaoDich": return (typeof LIMS_DEDUCTION_LOGS !== "undefined" && Array.isArray(LIMS_DEDUCTION_LOGS)) ? LIMS_DEDUCTION_LOGS.length : 0;
+      case "3C_Kho_Phieu_KiemKe": return (Array.isArray(window.V42_KHO_PHIEU_KIEMKE)) ? window.V42_KHO_PHIEU_KIEMKE.length : 0;
+      case "3D_Kho_ChiTiet_KiemKe": return (Array.isArray(window.V42_KHO_CHITIET_KIEMKE)) ? window.V42_KHO_CHITIET_KIEMKE.length : 0;
+      case "4A_IQC_NoiKiem_Westgard": return (typeof IQC_POINTS !== "undefined" && Array.isArray(IQC_POINTS)) ? IQC_POINTS.length : 0;
+      case "4B_IQC_SHPT_DinhLuong": return (typeof MOL_QUANT_30D_DB !== "undefined" && MOL_QUANT_30D_DB) ? Object.values(MOL_QUANT_30D_DB).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0) : 0;
+      case "4C_IQC_SHPT_Multiplex": return (typeof MOL_MULTIPLEX_30D_DB !== "undefined" && MOL_MULTIPLEX_30D_DB) ? Object.values(MOL_MULTIPLEX_30D_DB).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0) : 0;
+      case "4D_IQC_MucTieu_Sigma": return (typeof IQC_SIGMA_GOALS !== "undefined" && Array.isArray(IQC_SIGMA_GOALS)) ? IQC_SIGMA_GOALS.length : 0;
+      case "4E_EQA_NgoaiKiem": return (typeof EQA_PROGRAMS !== "undefined" && Array.isArray(EQA_PROGRAMS)) ? EQA_PROGRAMS.length : 0;
+      case "5A_TB_BaoTri_HieuChuan": return (typeof MAINT_LOGS !== "undefined" && Array.isArray(MAINT_LOGS)) ? MAINT_LOGS.length : 0;
+      case "5B_MT_NhatKy_MoiTruong": return (typeof ENV_LOGS !== "undefined" && Array.isArray(ENV_LOGS)) ? ENV_LOGS.length : 0;
+      case "5C_QMS_SuCo_CAPA": return (typeof CAPA_LIST !== "undefined" && Array.isArray(CAPA_LIST)) ? CAPA_LIST.length : 0;
+      case "5D_NS_HoSoNhanSu": return (typeof STAFF_LIST !== "undefined" && Array.isArray(STAFF_LIST)) ? STAFF_LIST.length : 0;
+      case "5E_NS_UyQuyen_DGNL": return (typeof HR_COMPETENCIES !== "undefined" && Array.isArray(HR_COMPETENCIES)) ? HR_COMPETENCIES.length : 0;
+      case "9A_SYS_Users_RBAC": return (typeof ALLOWED_USERS_DB !== "undefined" && Array.isArray(ALLOWED_USERS_DB)) ? ALLOWED_USERS_DB.length : 0;
+      case "9B_SYS_Audit_Log": return (typeof SECURITY_AUDIT_LOGS !== "undefined" && Array.isArray(SECURITY_AUDIT_LOGS)) ? SECURITY_AUDIT_LOGS.length : 0;
+      case "9C_SYS_Catalog_Config": return 7;
+      default: return (sheet.startsWith("6") && sheet.includes("_DMS_")) ? getDmsRowsByTable(sheet).length : 0;
+    }
+  }
+
+  // Lazy, re-entrancy-guarded row fetcher (only called on explicit Xem / Push / CSV!)
   function safeGetRows(sheet) {
+    if (_inSafeGetRows) return [];
     if (sheet.startsWith("6") && sheet.includes("_DMS_")) return getDmsRowsByTable(sheet);
     if (sheet === "9A_SYS_Users_RBAC") return (typeof ALLOWED_USERS_DB !== "undefined" && Array.isArray(ALLOWED_USERS_DB)) ? ALLOWED_USERS_DB : [];
     if (typeof window.serializeTableForGoogleSheets === "function") {
+      _inSafeGetRows = true;
       try {
         const rows = window.serializeTableForGoogleSheets(sheet);
-        if (Array.isArray(rows)) return rows;
-      } catch (e) {}
+        return Array.isArray(rows) ? rows : [];
+      } catch (e) {
+        return [];
+      } finally {
+        _inSafeGetRows = false;
+      }
     }
     return [];
   }
 
   const V42_TABLE_META = [
-    // 0. Danh mục & Định mức Gốc
     { g:"0", sheet:"0A_DM_ThietBi", module:"0. Danh mục Gốc", pk:"ID_ThietBi", desc:"Danh mục thiết bị & tủ bảo quản toàn Khoa (FK nguồn cho LIMS, IQC, EQA, Bảo trì, Lưu mẫu)" },
     { g:"0", sheet:"0B_DM_HoaChat_VatTu", module:"0. Danh mục Gốc", pk:"ID_HoaChat", desc:"Danh mục gốc Hóa chất & Vật tư tiêu hao (FK nguồn cho 3A, 0C, 0E, 0F, 0G)" },
     { g:"0", sheet:"0C_DM_XN_SHPT", module:"0. Định mức SHPT", pk:"Ma_QTXN", desc:"18 quy trình xét nghiệm SHPT chuẩn ISO (FK: ID_HoaChat_FK → 0B, ID_IC → 0D)" },
@@ -43772,31 +43816,25 @@ window.switchLimsStatsView = function(mode) {
     { g:"0", sheet:"0E_DinhMuc_KitTach", module:"0. Định mức SHPT", pk:"ID_DinhMuc_Tach", desc:"Định mức Kit tách chiết, Proteinase K, Carrier RNA (FK → 0B & 3A)" },
     { g:"0", sheet:"0F_DinhMuc_HoaChat_PCR", module:"0. Định mức SHPT", pk:"ID_DinhMuc_PCR", desc:"Chi tiết thành phần Master Mix theo từng QTXN (FK → 0C & 0B)" },
     { g:"0", sheet:"0G_DinhMuc_VatTu", module:"0. Định mức SHPT", pk:"ID_DinhMuc_VT", desc:"Định mức đầu côn lọc (VT-TIP10) & ống PCR (VT-TUBE) trên mỗi Rxn" },
-    // 1. LIMS & PCR
     { g:"1", sheet:"1A_LIMS_LIS_Data", module:"1. LIMS & PCR", pk:"ID_ChiDinh", desc:"Chỉ định HIS/LIS 27 cột & theo dõi TAT (FK: Ma_QTXN → 0C, ID_MeTach → 1B, ID_MePCR → 1C)" },
     { g:"1", sheet:"1B_LIMS_MeTachChiet", module:"1. LIMS & PCR", pk:"idMeTach", desc:"Hồ sơ mẻ tách chiết DNA/RNA & bảng pha IC (FK: idMayTach → 0A, idKitTach → 3A)" },
     { g:"1", sheet:"1C_LIMS_MeChayPCR", module:"1. LIMS & PCR", pk:"idMePcr", desc:"Hồ sơ mẻ chạy Real-time PCR & sơ đồ Plate 96 (FK: maQtxn → 0C, idThietBi → 0A)" },
-    // 2. Lưu mẫu Biobank
     { g:"2", sheet:"2A_LuuMau_Hop", module:"2. Lưu mẫu", pk:"ID_HopLuu", desc:"Danh mục hộp/khay lưu mẫu Biobank 13 cột (FK: Tu_BaoQuan → 0A)" },
     { g:"2", sheet:"2B_LuuMau_ViTri", module:"2. Lưu mẫu", pk:"Ma_LuuMau", desc:"Tọa độ vị trí từng ống mẫu 19 cột (FK: ID_HopLuu → 2A, SID → 1A)" },
-    // 3. Kho Hóa chất & Kiểm kê
     { g:"3", sheet:"3A_Kho_TonTheoLot", module:"3. Kho Hóa chất", pk:"So_Lot", desc:"Tồn kho Chẵn & Kit Đang Mở (4C), hạn dùng FEFO (FK: ID_HoaChat_4_1 → 0B)" },
     { g:"3", sheet:"3B_Kho_NhatKy_GiaoDich", module:"3. Kho Hóa chất", pk:"txId", desc:"Sổ giao dịch Nhập (IN-LOT), Mở hộp (ISS-OPEN), Khấu trừ LIMS (DED) & Kiểm kê (ADJ)" },
     { g:"3", sheet:"3C_Kho_Phieu_KiemKe", module:"3. Kiểm kê Kho", pk:"ID_Phieu_KK", desc:"Phiếu tổng hợp các đợt kiểm kê định kỳ Khoa / Bệnh viện" },
     { g:"3", sheet:"3D_Kho_ChiTiet_KiemKe", module:"3. Kiểm kê Kho", pk:"ID_CT_KK", desc:"Chi tiết chênh lệch & lý do hiệu chỉnh theo từng lô (FK → 3C & 3A)" },
-    // 4. IQC & EQA
     { g:"4", sheet:"4A_IQC_NoiKiem_Westgard", module:"4. Nội kiểm IQC", pk:"ID_KetQua_IQC", desc:"Điểm nội kiểm thường quy 5 bộ phận, Levey-Jennings & Westgard (FK → 0A)" },
     { g:"4", sheet:"4B_IQC_SHPT_DinhLuong", module:"4. Nội kiểm SHPT", pk:"ID_BanGhi", desc:"Nội kiểm SHPT định lượng 30 ngày (Log10 High/Low, NTC/NEC, Z-score)" },
     { g:"4", sheet:"4C_IQC_SHPT_Multiplex", module:"4. Nội kiểm SHPT", pk:"ID_BanGhi", desc:"Nội kiểm SHPT đa mồi Seegene 4 kênh màu Ct (FAM, HEX, ROX, Cy5)" },
     { g:"4", sheet:"4D_IQC_MucTieu_Sigma", module:"4. Nội kiểm IQC", pk:"Ma_MT", desc:"Mục tiêu chất lượng TEa%, CV%, Bias% & chỉ số Six Sigma" },
     { g:"4", sheet:"4E_EQA_NgoaiKiem", module:"4. Ngoại kiểm EQA", pk:"ID_KetQua_EQA", desc:"Chương trình Ngoại kiểm EQA/SSLP 6 giai đoạn, SDI & đánh giá rủi ro" },
-    // 5. Thiết bị, MT, CAPA & Nhân sự
     { g:"5", sheet:"5A_TB_BaoTri_HieuChuan", module:"5. Thiết bị", pk:"ID_SuKien_TB", desc:"Nhật ký bảo dưỡng 7 bước, sửa chữa 9 bước & nghiệm thu BM09 (FK → 0A)" },
     { g:"5", sheet:"5B_MT_NhatKy_MoiTruong", module:"5. Môi trường", pk:"ID_NhatKy_MT", desc:"Giám sát nhiệt độ, độ ẩm phòng XN & tủ bảo quản (FK → 0A)" },
     { g:"5", sheet:"5C_QMS_SuCo_CAPA", module:"5. Sự cố CAPA", pk:"ID_CAPA", desc:"Phiếu sự không phù hợp (NC), nguyên nhân gốc & hành động khắc phục (FK → 5D)" },
     { g:"5", sheet:"5D_NS_HoSoNhanSu", module:"5. Nhân sự", pk:"MaNV", desc:"Hồ sơ nhân sự toàn Khoa, CCHN, giờ CME & phạm vi hành nghề" },
     { g:"5", sheet:"5E_NS_UyQuyen_DGNL", module:"5. Đào tạo ĐGNL", pk:"ID_UyQuyen", desc:"Đánh giá năng lực 6 trụ cột, đào tạo CME & ủy quyền vận hành máy (FK → 5D, 0A)" },
-    // 6. Tài liệu & Hồ sơ DMS/RMS
     { g:"6", sheet:"6A_DMS_DanhMuc_TaiLieu", module:"6. Tài liệu DMS", pk:"doc_id", desc:"Danh mục tài liệu kiểm soát ISO 15189 (Tầng 1–4, 5 Bộ phận)" },
     { g:"6", sheet:"6B_DMS_PhienBan_TaiLieu", module:"6. Tài liệu DMS", pk:"ver_id", desc:"Quản lý phiên bản vòng đời 6 bước (DRAFT → EFFECTIVE → OBSOLETE)" },
     { g:"6", sheet:"6C_DMS_YeuCau_SuaDoi", module:"6. Tài liệu DMS", pk:"req_id", desc:"Đề xuất soạn mới / sửa đổi tài liệu gắn CAPA" },
@@ -43807,27 +43845,22 @@ window.switchLimsStatsView = function(mode) {
     { g:"6", sheet:"6H_DMS_HoSo_VatLy_MuonTra", module:"6. Hồ sơ RMS", pk:"phy_id", desc:"Quản lý vị trí tủ/hộp hồ sơ bản giấy & theo dõi mượn/trả" },
     { g:"6", sheet:"6I_DMS_LichSu_SuaDoi_HoSo", module:"6. Hồ sơ RMS", pk:"amend_id", desc:"Nhật ký đính chính hồ sơ (Append-Only, xác thực 2FA)" },
     { g:"6", sheet:"6J_DMS_NhatKy_TruyCap", module:"6. Hồ sơ RMS", pk:"log_id", desc:"Nhật ký truy cập, xem, tải & in tài liệu/hồ sơ (Append-Only)" },
-    // 9. Hệ thống & RBAC
     { g:"9", sheet:"9A_SYS_Users_RBAC", module:"9. Hệ thống RBAC", pk:"MaNV", desc:"Tài khoản đăng nhập 2FA & phân quyền RLS (chỉ quản trị qua API xác thực)" },
     { g:"9", sheet:"9B_SYS_Audit_Log", module:"9. Hệ thống Audit", pk:"Audit_ID", desc:"Nhật ký truy vết thao tác toàn hệ thống chuẩn ISO 15189" },
     { g:"9", sheet:"9C_SYS_Catalog_Config", module:"9. Cấu hình", pk:"Config_Key", desc:"Cấu hình kỹ thuật hệ thống & danh mục chỉ tiêu IQC" }
   ];
 
   window.getMasterDbTableCatalog = function() {
-    return V42_TABLE_META.map((m, idx) => {
-      const getRowsFn = () => safeGetRows(m.sheet);
-      const rows = getRowsFn();
-      return {
-        stt: idx + 1,
-        g: m.g,
-        sheet: m.sheet,
-        module: m.module,
-        pk: m.pk,
-        desc: m.desc,
-        count: Array.isArray(rows) ? rows.length : 0,
-        getRows: getRowsFn
-      };
-    });
+    return V42_TABLE_META.map((m, idx) => ({
+      stt: idx + 1,
+      g: m.g,
+      sheet: m.sheet,
+      module: m.module,
+      pk: m.pk,
+      desc: m.desc,
+      count: getFastRowCount(m.sheet),
+      getRows: () => safeGetRows(m.sheet)
+    }));
   };
 
   window.renderMasterDbLiveInspector = function() {
